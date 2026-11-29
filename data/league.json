@@ -824,10 +824,10 @@
      "inj": null
     },
     {
-     "id": "12507",
-     "name": "Omarion Hampton",
+     "id": "9509",
+     "name": "Bijan Robinson",
      "pos": "RB",
-     "team": "LAC",
+     "team": "ATL",
      "inj": null
     },
     {
@@ -859,10 +859,10 @@
      "inj": null
     },
     {
-     "id": "12499",
-     "name": "Elic Ayomanor",
-     "pos": "WR",
-     "team": "TEN",
+     "id": "12506",
+     "name": "Harold Fannin Jr.",
+     "pos": "TE",
+     "team": "CLE",
      "inj": null
     },
     {
@@ -917,10 +917,17 @@
      "inj": null
     },
     {
-     "id": "12506",
-     "name": "Harold Fannin Jr.",
-     "pos": "TE",
-     "team": "CLE",
+     "id": "12499",
+     "name": "Elic Ayomanor",
+     "pos": "WR",
+     "team": "TEN",
+     "inj": null
+    },
+    {
+     "id": "12507",
+     "name": "Omarion Hampton",
+     "pos": "RB",
+     "team": "LAC",
      "inj": null
     },
     {
@@ -950,13 +957,6 @@
      "pos": "WR",
      "team": "NE",
      "inj": "IR"
-    },
-    {
-     "id": "9509",
-     "name": "Bijan Robinson",
-     "pos": "RB",
-     "team": "ATL",
-     "inj": null
     },
     {
      "id": "9511",
