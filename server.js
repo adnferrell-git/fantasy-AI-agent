@@ -78,13 +78,19 @@ async function scoreboard(week) {
     const sd = Math.sqrt(a.vr + b.vr);
     const win = sd < 0.5 ? (a.proj > b.proj ? 1 : a.proj < b.proj ? 0 : 0.5) : phi((a.proj - b.proj) / sd);
     delete a.vr; delete b.vr;
-    return { a, b, win: Math.round(win * 100), mine: a.mine };
+    return { a, b, win: Math.round(win * 100), mine: a.mine, live: !past && (a.live || b.live) };
   }).sort((p, q) => q.mine - p.mine);
   const scored = games.some(x => x.a.pts + x.b.pts > 0);
-  const status = past ? 'final' : anyLive || (scored && anyLeft) ? 'live' : scored ? 'final' : 'upcoming';
+  // 'live' only while a starter's game is on right now. Between game windows (Thursday night to Sunday, or Sunday
+  // night to Monday) the week is 'between': points are in, more games to come, but nothing is being played.
+  // Without kickoff times (ESPN down) we can't tell, so it stays 'live' like before.
+  const known = Object.keys(kickMap).length > 0;
+  const status = past ? 'final' : anyLive ? 'live' : scored && anyLeft ? (known ? 'between' : 'live') : scored ? 'final' : 'upcoming';
+  if (!known && status === 'live') games.forEach(x => { x.live = true; });
+  const next = past ? null : Object.values(kickMap).map(k => new Date(k).getTime()).filter(t => t > now).sort((p, q) => p - q)[0];
   const standings = LG.rosters.map(r => { const st = r.settings || {}; return { owner: LG.owner[r.roster_id], mine: r.owner_id === LG.uid, w: st.wins || 0, l: st.losses || 0, t: st.ties || 0,
     pf: Math.round(((st.fpts || 0) + (st.fpts_decimal || 0) / 100) * 10) / 10 }; }).sort((p, q) => q.w - p.w || p.l - q.l || q.pf - p.pf);
-  const data = { week: wk, current: cur, status, games, standings, updated: new Date().toISOString() };
+  const data = { week: wk, current: cur, status, next: next ? new Date(next).toISOString() : null, games, standings, updated: new Date().toISOString() };
   sbCache[wk] = { at: Date.now(), data };
   return data;
 }

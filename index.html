@@ -538,6 +538,8 @@ const PAINT={
   g.fillStyle='#ffffff';L.forEach((l,i)=>g.fillText(l,X+18,90+lh+2+i*lh))}};
 // ---- the jumbotron: this week's live scoreboard (from /api/scoreboard) ----
 let SBD=null,GAME_ON=false;
+// short kickoff time like "Sun 1:00 PM", for the jumbotron between game windows
+const kickAt=t=>new Date(t).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});
 // team pictures: loaded with CORS so the canvas stays usable; if the host says no, the initials badge stays
 const AVI={},AVC2=['#ff7a2f','#5ef38c','#3a9bff','#c77dff','#ffd23f','#ff6b9a','#4de8e0','#ffb84d','#9be36d','#ff6b6b'];
 function avatar(g,t,x,y,sz){const c=AVC2[[...String(t.owner)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%AVC2.length];
@@ -549,7 +551,7 @@ function avatar(g,t,x,y,sz){const c=AVC2[[...String(t.owner)].reduce((a,ch)=>a+c
 PAINT.sb=function(g,W,H){const d=SBD;g.fillStyle='#04060c';g.fillRect(0,0,W,H);
   g.fillStyle='#ff7a2f';g.fillRect(0,0,W,58);g.fillStyle='#0b0f17';g.textBaseline='middle';g.font=PXF(26);g.textAlign='left';g.fillText('THE DYNASTY'+(d&&!d.error?' · WEEK '+d.week:''),20,31);
   if(!d||d.error||!d.games){lines(g,'SCOREBOARD WARMING UP…',40,250,W-80,30,40,2,'#8a9ab3');g.textBaseline='alphabetic';return}
-  const st=d.status==='live'?'● LIVE':d.status==='final'?'FINAL':'KICKOFF SOON';g.textAlign='right';g.font=PXF(22);g.fillText(st,W-20,31);
+  const st=d.status==='live'?'● LIVE':d.status==='final'?'FINAL':d.status==='between'?(d.next?'NEXT '+kickAt(d.next).toUpperCase():'IN PROGRESS'):'KICKOFF SOON';g.textAlign='right';g.font=PXF(22);g.fillText(st,W-20,31);
   const m=d.games.find(x=>x.mine)||d.games[0],fin=d.status==='final';
   if(m){const nm=(t,x,al,c)=>{const ax=al==='left'?x:x-58;avatar(g,t,ax,78,58);const tx=al==='left'?x+72:x-72;
       g.textAlign=al;g.font=PXF(fitPx(g,up(t.owner),300,28,12));g.fillStyle=c;g.fillText(up(t.owner),tx,98);
@@ -675,8 +677,8 @@ window.HQ={
   if(m){const prev={};[0,1].forEach(t=>(LINE[t].lineup||[]).forEach(p=>prev[t+p.name]=p.pts));
     LINE=[{name:m.a.owner,lineup:m.a.lineup||[]},{name:m.b.owner,lineup:m.b.lineup||[]}];
     if(SBD&&!SBD.error)[0,1].forEach(t=>LINE[t].lineup.forEach(p=>{const o=prev[t+p.name];if(o!=null&&p.pts>o+.05&&['QB','RB','WR','TE'].includes(p.pos)){G.queue.push({t,name:p.name});if(t)toast(`📣 ${p.name} +${(p.pts-o).toFixed(1)} for ${m.b.owner}`,'bad')}}))}
-  const was=GAME_ON;SBD=d;GAME_ON=!!(m&&d.status==='live'&&d.week===d.current)||!!window.FORCE_LIVE_GAME;if(GAME_ON&&!was)toast('🏟️ Your game is live in the stadium!');
-  if(m)board.querySelector('span').textContent=d.status==='live'?`LIVE ${m.a.pts.toFixed(1)}-${m.b.pts.toFixed(1)}`:d.status==='final'?`FINAL ${m.a.pts.toFixed(1)}-${m.b.pts.toFixed(1)}`:`WK ${d.week} · ${m.win}% WIN`;
+  const was=GAME_ON;SBD=d;GAME_ON=!!(m&&d.week===d.current&&(m.live!=null?m.live:d.status==='live'))||!!window.FORCE_LIVE_GAME;if(GAME_ON&&!was)toast('🏟️ Your game is live in the stadium!');
+  if(m)board.querySelector('span').textContent=d.status==='live'||d.status==='between'?`${m.live===false?'WK '+d.week:'LIVE'} ${m.a.pts.toFixed(1)}-${m.b.pts.toFixed(1)}`:d.status==='final'?`FINAL ${m.a.pts.toFixed(1)}-${m.b.pts.toFixed(1)}`:`WK ${d.week} · ${m.win}% WIN`;
   paintOne('sb');paintOne('sb2')},
  tasks(items){TASKS=items||[];if(FP.target&&!TASKS.some(x=>x.id===FP.target&&!x.done))FP.target=null;renderTodo()},
  lessons(L){LESS=L},
@@ -1155,11 +1157,12 @@ function sbSide(t,fin,won,mine){return `<div class="sbs ${t.mine?'me':''} ${fin&
   <div class="pt"><b>${f1(t.pts)}</b><span>${fin?'final':'proj '+f1(t.proj)}</span></div></div>`}
 function renderSB(){const d=SBD,el=$('#sb');if(!d)return;if(d.error){el.textContent=d.error;return}
   const fin=d.status==='final';
-  $('#sbstat').textContent=`Week ${d.week} · ${fin?'final scores':d.status==='live'?'games live · auto-refreshing':'kickoff soon'}${d.week===d.current&&!fin?'':''}`;
+  const nk=d.next?new Date(d.next).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'}):'';
+  $('#sbstat').textContent=`Week ${d.week} · ${fin?'final scores':d.status==='live'?'games live · auto-refreshing':d.status==='between'?'no games on right now'+(nk?' · next kickoff '+nk:''):'kickoff soon'+(nk?' · '+nk:'')}`;
   el.classList.remove('mu');
   el.innerHTML=d.games.map(g=>{const tie=g.a.pts===g.b.pts,aw=fin&&!tie&&g.a.pts>g.b.pts,bw=fin&&!tie&&g.b.pts>g.a.pts;
     const tot=g.a.pts+g.b.pts,share=fin?(tot?Math.round(g.a.pts/tot*100):50):g.win;
-    const st=fin?'<span class="st fin">FINAL</span>':d.status==='live'?'<span class="st live">LIVE</span>':'<span class="st">WIN CHANCE</span>';
+    const st=fin?'<span class="st fin">FINAL</span>':(g.live!=null?g.live:d.status==='live')?'<span class="st live">LIVE</span>':'<span class="st">WIN CHANCE</span>';
     return `<div class="sbt ${g.mine?'mine':''}">${sbSide(g.a,fin,aw)}<div class="wp" title="${fin?'Share of points':'Win chance from live points + projections'}"><i style="width:${share}%"></i></div>
       <div class="wpl"><span>${fin?f1(g.a.pts):g.win+'%'}</span>${st}<span>${fin?f1(g.b.pts):(100-g.win)+'%'}</span></div>${sbSide(g.b,fin,bw)}</div>`}).join('')||'<div class="mu">No matchups this week.</div>';
   $('#stand').innerHTML='<tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th></tr>'+(d.standings||[]).map((t,i)=>`<tr class="${t.mine?'me':''}"><td>${i+1}</td><td>${esc(t.owner)}</td><td>${t.w}-${t.l}${t.t?'-'+t.t:''}</td><td>${f1(t.pf)}</td></tr>`).join('');
@@ -1167,8 +1170,9 @@ function renderSB(){const d=SBD,el=$('#sb');if(!d)return;if(d.error){el.textCont
   sel.value=d.week;$('#wkp').disabled=d.week<=1;$('#wkn').disabled=d.week>=d.current}
 async function loadSB(){clearTimeout(sbT);try{const d=await(await fetch('/api/scoreboard'+(SBW?'?week='+SBW:''))).json();if(d.error&&SBD&&!SBD.error){}else SBD=d;renderSB()}catch(e){if(!SBD)$('#sb').textContent='Could not reach the scoreboard.'}
   if(SBD&&!SBD.error&&SBD.week===SBD.current)try{window.HQ&&HQ.scoreboard&&HQ.scoreboard(SBD)}catch(e){console.error(e)}
-  // live: every 30s; this week but not live: every 5 min; past weeks are final and never change
-  const cur=!SBD||SBD.error||SBD.week===SBD.current;if(cur)sbT=setTimeout(loadSB,SBD&&SBD.status==='live'?3e4:3e5)}
+  // live: every 30s; this week but not live: every 5 min (or right at the next kickoff if sooner); past weeks never change
+  const cur=!SBD||SBD.error||SBD.week===SBD.current,tn=SBD&&SBD.next?new Date(SBD.next)-Date.now()+1e4:Infinity;
+  if(cur)sbT=setTimeout(loadSB,SBD&&SBD.status==='live'?3e4:Math.max(3e4,Math.min(3e5,tn)))}
 const goWk=w=>{if(!SBD||SBD.error)return;w=Math.min(Math.max(w,1),SBD.current);SBW=w===SBD.current?null:w;$('#sb').style.opacity=.5;loadSB().then(()=>$('#sb').style.opacity='')};
 $('#wksel').onchange=e=>goWk(+e.target.value);$('#wkp').onclick=()=>SBD&&goWk(SBD.week-1);$('#wkn').onclick=()=>SBD&&goWk(SBD.week+1);
 loadSB();
