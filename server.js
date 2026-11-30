@@ -44,7 +44,10 @@ const phi = z => { const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2), e =
 async function scoreboard(week) {
   if (!LG) return { error: 'Still loading the league. Try again in a minute.' };
   const cur = LG.week, wk = Math.min(Math.max(+week || cur, 1), cur), past = wk < cur;
-  const c = sbCache[wk]; if (c && (past || Date.now() - c.at < 25e3)) return c.data;
+  // A copy saved while this was still the current week (live, projections) is not reused once the week is over:
+  // past weeks are fetched again as finals, then kept for 6 hours (Sleeper's stat corrections land a day or two later).
+  const c = sbCache[wk];
+  if (c && c.past === past && Date.now() - c.at < (past ? 6 * 36e5 : 25e3)) return { ...c.data, current: cur };
   const mu = await get(`/league/${LG.id}/matchups/${wk}`);
   const user = {}; LG.users.forEach(x => user[x.user_id] = x);
   const ros = {}; LG.rosters.forEach(r => ros[r.roster_id] = r);
@@ -91,7 +94,7 @@ async function scoreboard(week) {
   const standings = LG.rosters.map(r => { const st = r.settings || {}; return { owner: LG.owner[r.roster_id], mine: r.owner_id === LG.uid, w: st.wins || 0, l: st.losses || 0, t: st.ties || 0,
     pf: Math.round(((st.fpts || 0) + (st.fpts_decimal || 0) / 100) * 10) / 10 }; }).sort((p, q) => q.w - p.w || p.l - q.l || q.pf - p.pf);
   const data = { week: wk, current: cur, status, next: next ? new Date(next).toISOString() : null, games, standings, updated: new Date().toISOString() };
-  sbCache[wk] = { at: Date.now(), data };
+  sbCache[wk] = { at: Date.now(), past, data };
   return data;
 }
 
