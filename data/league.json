@@ -838,11 +838,8 @@
      "inj": "Questionable"
     },
     {
-     "id": "2449",
-     "name": "Stefon Diggs",
-     "pos": "WR",
-     "team": "WAS",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "8144",
@@ -866,11 +863,8 @@
      "inj": null
     },
     {
-     "id": "13279",
-     "name": "Carnell Tate",
-     "pos": "WR",
-     "team": "TEN",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "6650",
@@ -924,17 +918,17 @@
      "inj": null
     },
     {
+     "id": "12501",
+     "name": "Matthew Golden",
+     "pos": "WR",
+     "team": "GB",
+     "inj": null
+    },
+    {
      "id": "12507",
      "name": "Omarion Hampton",
      "pos": "RB",
      "team": "LAC",
-     "inj": null
-    },
-    {
-     "id": "13274",
-     "name": "Germie Bernard",
-     "pos": "WR",
-     "team": "PIT",
      "inj": null
     },
     {
@@ -957,6 +951,13 @@
      "pos": "WR",
      "team": "NE",
      "inj": "IR"
+    },
+    {
+     "id": "9500",
+     "name": "Josh Downs",
+     "pos": "WR",
+     "team": "KC",
+     "inj": null
     },
     {
      "id": "9511",
@@ -1802,11 +1803,8 @@
      "inj": null
     },
     {
-     "id": "12501",
-     "name": "Matthew Golden",
-     "pos": "WR",
-     "team": "GB",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "7569",
@@ -1867,10 +1865,24 @@
      "inj": null
     },
     {
-     "id": "13293",
-     "name": "Ja'Kobi Lane",
+     "id": "13274",
+     "name": "Germie Bernard",
      "pos": "WR",
-     "team": "BAL",
+     "team": "PIT",
+     "inj": null
+    },
+    {
+     "id": "13279",
+     "name": "Carnell Tate",
+     "pos": "WR",
+     "team": "TEN",
+     "inj": null
+    },
+    {
+     "id": "2449",
+     "name": "Stefon Diggs",
+     "pos": "WR",
+     "team": "WAS",
      "inj": null
     },
     {
@@ -1907,13 +1919,6 @@
      "pos": "WR",
      "team": "JAX",
      "inj": "Out"
-    },
-    {
-     "id": "9500",
-     "name": "Josh Downs",
-     "pos": "WR",
-     "team": "KC",
-     "inj": null
     },
     {
      "id": "TB",
