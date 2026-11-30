@@ -41,7 +41,7 @@
      "name": "Mike Evans",
      "pos": "WR",
      "team": "SF",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5844",
@@ -141,7 +141,7 @@
      "name": "Zach Charbonnet",
      "pos": "RB",
      "team": "SEA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "CHI",
@@ -544,7 +544,7 @@
      "name": "Antonio Williams",
      "pos": "WR",
      "team": "WAS",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12961",
@@ -609,7 +609,7 @@
      "name": "Mack Hollins",
      "pos": "WR",
      "team": "NE",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "7567",
@@ -686,7 +686,7 @@
      "name": "Tee Higgins",
      "pos": "WR",
      "team": "CIN",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "12526",
@@ -835,7 +835,7 @@
      "name": "Cam Skattebo",
      "pos": "RB",
      "team": "NYG",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "2449",
@@ -907,7 +907,7 @@
      "name": "Brock Bowers",
      "pos": "TE",
      "team": "LV",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "11630",
@@ -1033,7 +1033,7 @@
      "name": "Kimani Vidal",
      "pos": "RB",
      "team": "LAC",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "6083",
@@ -1105,7 +1105,7 @@
      "name": "Rashod Bateman",
      "pos": "WR",
      "team": "BAL",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9493",
@@ -1310,7 +1310,7 @@
      "name": "Zonovan Knight",
      "pos": "RB",
      "team": "ARI",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "7594",
@@ -1622,7 +1622,7 @@
      "name": "Joe Burrow",
      "pos": "QB",
      "team": "CIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "11584",
@@ -1636,7 +1636,7 @@
      "name": "Ollie Gordon II",
      "pos": "RB",
      "team": "MIA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "6786",
@@ -1657,7 +1657,7 @@
      "name": "Brenton Strange",
      "pos": "TE",
      "team": "JAX",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "3214",
@@ -1715,7 +1715,7 @@
      "name": "Tyler Shough",
      "pos": "QB",
      "team": "NO",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13286",
@@ -1729,7 +1729,7 @@
      "name": "Denzel Boston",
      "pos": "WR",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "4454",
@@ -1857,7 +1857,7 @@
      "name": "Malik Washington",
      "pos": "WR",
      "team": "MIA",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "13150",
