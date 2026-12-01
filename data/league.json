@@ -1360,10 +1360,10 @@
      "inj": null
     },
     {
-     "id": "12540",
-     "name": "Chimere Dike",
+     "id": "13296",
+     "name": "Caleb Douglas",
      "pos": "WR",
-     "team": "TEN",
+     "team": "MIA",
      "inj": null
     },
     {
@@ -1411,6 +1411,13 @@
      "inj": "IR"
     },
     {
+     "id": "12524",
+     "name": "Shedeur Sanders",
+     "pos": "QB",
+     "team": "CLE",
+     "inj": null
+    },
+    {
      "id": "12529",
      "name": "TreVeyon Henderson",
      "pos": "RB",
@@ -1418,10 +1425,10 @@
      "inj": "IR"
     },
     {
-     "id": "13296",
-     "name": "Caleb Douglas",
+     "id": "12540",
+     "name": "Chimere Dike",
      "pos": "WR",
-     "team": "MIA",
+     "team": "TEN",
      "inj": null
     },
     {
@@ -1432,17 +1439,17 @@
      "inj": null
     },
     {
+     "id": "2020",
+     "name": "Cairo Santos",
+     "pos": "K",
+     "team": "CHI",
+     "inj": null
+    },
+    {
      "id": "4663",
      "name": "Austin Ekeler",
      "pos": "RB",
      "team": "WAS",
-     "inj": null
-    },
-    {
-     "id": "5849",
-     "name": "Kyler Murray",
-     "pos": "QB",
-     "team": "MIN",
      "inj": null
     },
     {
@@ -1456,13 +1463,6 @@
      "id": "8172",
      "name": "Greg Dulcich",
      "pos": "TE",
-     "team": "MIA",
-     "inj": null
-    },
-    {
-     "id": "MIA",
-     "name": "Miami Dolphins",
-     "pos": "DEF",
      "team": "MIA",
      "inj": null
     }
@@ -1672,11 +1672,11 @@
      "inj": "Out"
     },
     {
-     "id": "3214",
-     "name": "Hunter Henry",
-     "pos": "TE",
-     "team": "NE",
-     "inj": null
+     "id": "13346",
+     "name": "Denzel Boston",
+     "pos": "WR",
+     "team": "CLE",
+     "inj": "Out"
     },
     {
      "id": "4147",
@@ -1693,10 +1693,10 @@
      "inj": null
     },
     {
-     "id": "BAL",
-     "name": "Baltimore Ravens",
+     "id": "PHI",
+     "name": "Philadelphia Eagles",
      "pos": "DEF",
-     "team": "BAL",
+     "team": "PHI",
      "inj": null
     }
    ],
@@ -1737,11 +1737,11 @@
      "inj": null
     },
     {
-     "id": "13346",
-     "name": "Denzel Boston",
-     "pos": "WR",
-     "team": "CLE",
-     "inj": "Out"
+     "id": "3214",
+     "name": "Hunter Henry",
+     "pos": "TE",
+     "team": "NE",
+     "inj": null
     },
     {
      "id": "4454",
@@ -1779,10 +1779,10 @@
      "inj": "IR"
     },
     {
-     "id": "PHI",
-     "name": "Philadelphia Eagles",
+     "id": "BAL",
+     "name": "Baltimore Ravens",
      "pos": "DEF",
-     "team": "PHI",
+     "team": "BAL",
      "inj": null
     }
    ]
@@ -1793,11 +1793,11 @@
    "record": "4-8",
    "starters": [
     {
-     "id": "11560",
-     "name": "Caleb Williams",
+     "id": "4943",
+     "name": "Sam Darnold",
      "pos": "QB",
-     "team": "CHI",
-     "inj": "Questionable"
+     "team": "SEA",
+     "inj": null
     },
     {
      "id": "8150",
@@ -1814,8 +1814,11 @@
      "inj": null
     },
     {
-     "id": "0",
-     "name": "0"
+     "id": "13279",
+     "name": "Carnell Tate",
+     "pos": "WR",
+     "team": "TEN",
+     "inj": null
     },
     {
      "id": "7569",
@@ -1832,61 +1835,10 @@
      "inj": null
     },
     {
-     "id": "9501",
-     "name": "DeMario Douglas",
-     "pos": "WR",
-     "team": "NE",
-     "inj": null
-    },
-    {
-     "id": "12527",
-     "name": "Ashton Jeanty",
-     "pos": "RB",
-     "team": "LV",
-     "inj": null
-    },
-    {
-     "id": "12185",
-     "name": "Spencer Shrader",
-     "pos": "K",
-     "team": "IND",
-     "inj": null
-    },
-    {
-     "id": "JAX",
-     "name": "Jacksonville Jaguars",
-     "pos": "DEF",
-     "team": "JAX",
-     "inj": null
-    }
-   ],
-   "bench": [
-    {
-     "id": "11557",
-     "name": "Joe Milton",
-     "pos": "QB",
-     "team": "PHI",
-     "inj": null
-    },
-    {
-     "id": "11610",
-     "name": "Malik Washington",
-     "pos": "WR",
-     "team": "MIA",
-     "inj": "Out"
-    },
-    {
      "id": "13274",
      "name": "Germie Bernard",
      "pos": "WR",
      "team": "PIT",
-     "inj": null
-    },
-    {
-     "id": "13279",
-     "name": "Carnell Tate",
-     "pos": "WR",
-     "team": "TEN",
      "inj": null
     },
     {
@@ -1901,6 +1853,43 @@
      "name": "Jason Myers",
      "pos": "K",
      "team": "SEA",
+     "inj": null
+    },
+    {
+     "id": "TB",
+     "name": "Tampa Bay Buccaneers",
+     "pos": "DEF",
+     "team": "TB",
+     "inj": null
+    }
+   ],
+   "bench": [
+    {
+     "id": "11560",
+     "name": "Caleb Williams",
+     "pos": "QB",
+     "team": "CHI",
+     "inj": "Questionable"
+    },
+    {
+     "id": "12185",
+     "name": "Spencer Shrader",
+     "pos": "K",
+     "team": "IND",
+     "inj": null
+    },
+    {
+     "id": "12527",
+     "name": "Ashton Jeanty",
+     "pos": "RB",
+     "team": "LV",
+     "inj": null
+    },
+    {
+     "id": "13322",
+     "name": "Sam Roush",
+     "pos": "TE",
+     "team": "CHI",
      "inj": null
     },
     {
@@ -1932,10 +1921,17 @@
      "inj": "Out"
     },
     {
-     "id": "TB",
-     "name": "Tampa Bay Buccaneers",
+     "id": "9501",
+     "name": "DeMario Douglas",
+     "pos": "WR",
+     "team": "NE",
+     "inj": null
+    },
+    {
+     "id": "JAX",
+     "name": "Jacksonville Jaguars",
      "pos": "DEF",
-     "team": "TB",
+     "team": "JAX",
      "inj": null
     }
    ]
