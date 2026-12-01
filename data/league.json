@@ -1,12 +1,12 @@
 {
  "season": "2026",
- "week": 12,
+ "week": 13,
  "league": "The dynasty",
  "teams": [
   {
    "owner": "cash50",
    "mine": false,
-   "record": "9-2",
+   "record": "10-2",
    "starters": [
     {
      "id": "11565",
@@ -162,7 +162,7 @@
   {
    "owner": "TWILL4",
    "mine": false,
-   "record": "7-4",
+   "record": "7-5",
    "starters": [
     {
      "id": "3294",
@@ -325,7 +325,7 @@
   {
    "owner": "Ashtonmoore12",
    "mine": false,
-   "record": "2-9",
+   "record": "2-10",
    "starters": [
     {
      "id": "11563",
@@ -488,7 +488,7 @@
   {
    "owner": "garfy135",
    "mine": false,
-   "record": "3-8",
+   "record": "3-9",
    "starters": [
     {
      "id": "9228",
@@ -616,7 +616,7 @@
      "name": "Kenny Gainwell",
      "pos": "RB",
      "team": "TB",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8126",
@@ -658,7 +658,7 @@
   {
    "owner": "AFERR",
    "mine": true,
-   "record": "3-8",
+   "record": "4-8",
    "starters": [
     {
      "id": "13269",
@@ -814,7 +814,7 @@
   {
    "owner": "zaneruth",
    "mine": false,
-   "record": "8-3",
+   "record": "9-3",
    "starters": [
     {
      "id": "11566",
@@ -978,7 +978,7 @@
   {
    "owner": "Cavery11",
    "mine": false,
-   "record": "8-3",
+   "record": "8-4",
    "starters": [
     {
      "id": "4046",
@@ -1134,7 +1134,7 @@
   {
    "owner": "bron123",
    "mine": false,
-   "record": "7-4",
+   "record": "8-4",
    "starters": [
     {
      "id": "3163",
@@ -1297,7 +1297,7 @@
   {
    "owner": "whecar",
    "mine": false,
-   "record": "5-6",
+   "record": "6-6",
    "starters": [
     {
      "id": "7523",
@@ -1307,10 +1307,10 @@
      "inj": null
     },
     {
-     "id": "8122",
-     "name": "Zonovan Knight",
+     "id": "8151",
+     "name": "Kenneth Walker III",
      "pos": "RB",
-     "team": "ARI",
+     "team": "KC",
      "inj": "Out"
     },
     {
@@ -1428,18 +1428,18 @@
      "inj": null
     },
     {
+     "id": "8122",
+     "name": "Zonovan Knight",
+     "pos": "RB",
+     "team": "ARI",
+     "inj": "Out"
+    },
+    {
      "id": "8142",
      "name": "Alec Pierce",
      "pos": "WR",
      "team": "IND",
      "inj": "IR"
-    },
-    {
-     "id": "8151",
-     "name": "Kenneth Walker III",
-     "pos": "RB",
-     "team": "KC",
-     "inj": "Out"
     },
     {
      "id": "8172",
@@ -1460,7 +1460,7 @@
   {
    "owner": "daddyisback8",
    "mine": false,
-   "record": "2-9",
+   "record": "2-10",
    "starters": [
     {
      "id": "4984",
@@ -1616,7 +1616,7 @@
   {
    "owner": "gavinzteam",
    "mine": false,
-   "record": "8-3",
+   "record": "9-3",
    "starters": [
     {
      "id": "6770",
@@ -1779,7 +1779,7 @@
   {
    "owner": "Gooner6967",
    "mine": false,
-   "record": "4-7",
+   "record": "4-8",
    "starters": [
     {
      "id": "11560",
