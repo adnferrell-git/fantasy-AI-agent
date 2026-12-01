@@ -523,11 +523,11 @@
      "inj": null
     },
     {
-     "id": "12517",
-     "name": "Colston Loveland",
+     "id": "1466",
+     "name": "Travis Kelce",
      "pos": "TE",
-     "team": "CHI",
-     "inj": "Out"
+     "team": "KC",
+     "inj": null
     },
     {
      "id": "11620",
@@ -588,18 +588,18 @@
      "inj": "IR"
     },
     {
+     "id": "12517",
+     "name": "Colston Loveland",
+     "pos": "TE",
+     "team": "CHI",
+     "inj": "Out"
+    },
+    {
      "id": "13287",
      "name": "Jeremiyah Love",
      "pos": "RB",
      "team": "ARI",
      "inj": "IR"
-    },
-    {
-     "id": "1466",
-     "name": "Travis Kelce",
-     "pos": "TE",
-     "team": "KC",
-     "inj": null
     },
     {
      "id": "4177",
@@ -1020,17 +1020,17 @@
      "inj": null
     },
     {
-     "id": "4993",
-     "name": "Mike Gesicki",
-     "pos": "TE",
-     "team": "CIN",
-     "inj": null
-    },
-    {
      "id": "7553",
      "name": "Kyle Pitts Sr.",
      "pos": "TE",
      "team": "ATL",
+     "inj": null
+    },
+    {
+     "id": "4993",
+     "name": "Mike Gesicki",
+     "pos": "TE",
+     "team": "CIN",
      "inj": null
     },
     {
@@ -1041,11 +1041,8 @@
      "inj": "Out"
     },
     {
-     "id": "1264",
-     "name": "Justin Tucker",
-     "pos": "K",
-     "team": "KC",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "WAS",
@@ -1071,11 +1068,25 @@
      "inj": "Questionable"
     },
     {
+     "id": "1433",
+     "name": "Brandon McManus",
+     "pos": "K",
+     "team": "LAR",
+     "inj": null
+    },
+    {
      "id": "3271",
      "name": "Tyler Higbee",
      "pos": "TE",
      "team": "LAR",
      "inj": "Out"
+    },
+    {
+     "id": "4039",
+     "name": "Cooper Kupp",
+     "pos": "WR",
+     "team": "SEA",
+     "inj": null
     },
     {
      "id": "5859",
@@ -1089,6 +1100,13 @@
      "name": "Matt Gay",
      "pos": "K",
      "team": "LV",
+     "inj": null
+    },
+    {
+     "id": "6783",
+     "name": "Jerry Jeudy",
+     "pos": "WR",
+     "team": "CLE",
      "inj": null
     },
     {
