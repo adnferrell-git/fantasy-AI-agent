@@ -308,7 +308,7 @@
      "name": "Deshaun Watson",
      "pos": "QB",
      "team": "CLE",
-     "inj": "Out"
+     "inj": "IR"
     },
     {
      "id": "4881",
@@ -1231,6 +1231,13 @@
    ],
    "bench": [
     {
+     "id": "11557",
+     "name": "Joe Milton",
+     "pos": "QB",
+     "team": "PHI",
+     "inj": null
+    },
+    {
      "id": "11631",
      "name": "Brian Thomas Jr.",
      "pos": "WR",
@@ -1271,13 +1278,6 @@
      "pos": "QB",
      "team": "ARI",
      "inj": "IR"
-    },
-    {
-     "id": "6797",
-     "name": "Justin Herbert",
-     "pos": "QB",
-     "team": "LAC",
-     "inj": "Out"
     },
     {
      "id": "6806",
