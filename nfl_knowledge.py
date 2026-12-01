@@ -55,14 +55,29 @@ def build(ps, sn, season):
     ps = ps[ps["position"].isin(POS)].copy()
     last_week = int(ps["week"].max())
 
-    # snap share in each player's most recent game
+    # snap share per player per game, keyed by (name, week) so it lines up with his stat rows.
+    # Only offensive players: a defender with the same name (offense_pct 0) must not overwrite him.
     snaps = {}
     if sn is not None and len(sn):
-        sname, steam = col(sn, "player", "player_name"), col(sn, "team")
-        if sname and "offense_pct" in sn.columns:
-            for _, r in sn.sort_values("week").iterrows():
-                pct = r["offense_pct"]
-                snaps[key(r[sname])] = r2(pct * 100 if pct <= 1 else pct)
+        sname, spos = col(sn, "player", "player_name"), col(sn, "position")
+        if sname and "offense_pct" in sn.columns and "week" in sn.columns:
+            if "game_type" in sn.columns:
+                sn = sn[sn["game_type"] == "REG"]
+            if spos:
+                sn = sn[sn[spos].isin(POS + ["FB"])]
+            for _, r in sn.iterrows():
+                pct = r2(r["offense_pct"])
+                if pct is None:
+                    continue
+                snaps[(key(r[sname]), int(r["week"]))] = r2(pct * 100 if pct <= 1 else pct)
+
+    def snap_share(nm, weeks):
+        """Median snap share over his last 3 games played, so one early injury exit (2% snaps) doesn't stick."""
+        vals = sorted(v for v in (snaps.get((key(nm), int(w))) for w in weeks) if v is not None)
+        if not vals:
+            return None
+        m = len(vals) // 2
+        return r2(vals[m] if len(vals) % 2 else (vals[m - 1] + vals[m]) / 2)
 
     players = {}
     for _, g in ps.sort_values("week").groupby("player_id"):
@@ -81,7 +96,7 @@ def build(ps, sn, season):
             "target_share": avg(col(g, "target_share"), recent),
             "targets_pg": avg(col(g, "targets"), recent),
             "carries_pg": avg(col(g, "carries"), recent),
-            "snap_pct": snaps.get(key(last[name])),
+            "snap_pct": snap_share(last[name], recent["week"]),
         }
         players[key(last[name])] = {k: v for k, v in p.items() if v is not None}
 
@@ -99,7 +114,7 @@ def build(ps, sn, season):
         "made": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "season": season, "through_week": last_week,
         "notes": "ppr_* are PPR fantasy points per game. trend = last 3 games minus season average. "
-                 "ppr_floor/ppr_ceiling are his 20th/80th percentile weeks. defense rank 1 = allows the most points to that position.",
+                 "ppr_floor/ppr_ceiling are his 20th/80th percentile weeks. snap_pct is his median offensive snap share over his last 3 games. defense rank 1 = allows the most points to that position.",
         "players": players, "defense_vs_pos": defense,
     }
 
