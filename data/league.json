@@ -183,10 +183,10 @@
      "inj": null
     },
     {
-     "id": "13337",
-     "name": "Emmett Johnson",
+     "id": "9224",
+     "name": "Chase Brown",
      "pos": "RB",
-     "team": "KC",
+     "team": "CIN",
      "inj": null
     },
     {
@@ -218,10 +218,10 @@
      "inj": null
     },
     {
-     "id": "9224",
-     "name": "Chase Brown",
-     "pos": "RB",
-     "team": "CIN",
+     "id": "8134",
+     "name": "Khalil Shakir",
+     "pos": "WR",
+     "team": "BUF",
      "inj": null
     },
     {
@@ -283,6 +283,13 @@
      "inj": null
     },
     {
+     "id": "13337",
+     "name": "Emmett Johnson",
+     "pos": "RB",
+     "team": "KC",
+     "inj": null
+    },
+    {
      "id": "1479",
      "name": "Keenan Allen",
      "pos": "WR",
@@ -309,20 +316,6 @@
      "pos": "QB",
      "team": "BAL",
      "inj": "IR"
-    },
-    {
-     "id": "8134",
-     "name": "Khalil Shakir",
-     "pos": "WR",
-     "team": "BUF",
-     "inj": null
-    },
-    {
-     "id": "9757",
-     "name": "Kendre Miller",
-     "pos": "RB",
-     "team": "DAL",
-     "inj": null
     }
    ]
   },
@@ -1020,10 +1013,10 @@
      "inj": null
     },
     {
-     "id": "11624",
-     "name": "Xavier Worthy",
+     "id": "11637",
+     "name": "Keon Coleman",
      "pos": "WR",
-     "team": "KC",
+     "team": "BUF",
      "inj": null
     },
     {
@@ -1041,17 +1034,17 @@
      "inj": null
     },
     {
-     "id": "11647",
-     "name": "Kimani Vidal",
+     "id": "5850",
+     "name": "Josh Jacobs",
      "pos": "RB",
-     "team": "LAC",
-     "inj": "Questionable"
+     "team": "GB",
+     "inj": "Out"
     },
     {
-     "id": "6083",
-     "name": "Matt Gay",
+     "id": "1264",
+     "name": "Justin Tucker",
      "pos": "K",
-     "team": "LV",
+     "team": "KC",
      "inj": null
     },
     {
@@ -1064,18 +1057,18 @@
    ],
    "bench": [
     {
-     "id": "11637",
-     "name": "Keon Coleman",
+     "id": "11624",
+     "name": "Xavier Worthy",
      "pos": "WR",
-     "team": "BUF",
+     "team": "KC",
      "inj": null
     },
     {
-     "id": "1264",
-     "name": "Justin Tucker",
-     "pos": "K",
-     "team": "KC",
-     "inj": null
+     "id": "11647",
+     "name": "Kimani Vidal",
+     "pos": "RB",
+     "team": "LAC",
+     "inj": "Questionable"
     },
     {
      "id": "3271",
@@ -1085,18 +1078,18 @@
      "inj": "Out"
     },
     {
-     "id": "5850",
-     "name": "Josh Jacobs",
-     "pos": "RB",
-     "team": "GB",
-     "inj": "Out"
-    },
-    {
      "id": "5859",
      "name": "A.J. Brown",
      "pos": "WR",
      "team": "NE",
      "inj": "IR"
+    },
+    {
+     "id": "6083",
+     "name": "Matt Gay",
+     "pos": "K",
+     "team": "LV",
+     "inj": null
     },
     {
      "id": "6865",
@@ -1176,10 +1169,10 @@
      "inj": null
     },
     {
-     "id": "9997",
-     "name": "Zay Flowers",
+     "id": "5846",
+     "name": "DK Metcalf",
      "pos": "WR",
-     "team": "BAL",
+     "team": "PIT",
      "inj": null
     },
     {
@@ -1190,17 +1183,17 @@
      "inj": null
     },
     {
-     "id": "5846",
-     "name": "DK Metcalf",
-     "pos": "WR",
-     "team": "PIT",
+     "id": "8132",
+     "name": "Tyler Allgeier",
+     "pos": "RB",
+     "team": "ARI",
      "inj": null
     },
     {
-     "id": "6813",
-     "name": "Jonathan Taylor",
+     "id": "7021",
+     "name": "Rico Dowdle",
      "pos": "RB",
-     "team": "IND",
+     "team": "PIT",
      "inj": null
     },
     {
@@ -1211,10 +1204,10 @@
      "inj": null
     },
     {
-     "id": "NE",
-     "name": "New England Patriots",
+     "id": "BUF",
+     "name": "Buffalo Bills",
      "pos": "DEF",
-     "team": "NE",
+     "team": "BUF",
      "inj": null
     }
    ],
@@ -1276,18 +1269,18 @@
      "inj": "Sus"
     },
     {
+     "id": "6813",
+     "name": "Jonathan Taylor",
+     "pos": "RB",
+     "team": "IND",
+     "inj": null
+    },
+    {
      "id": "7002",
      "name": "Juwan Johnson",
      "pos": "TE",
      "team": "NO",
      "inj": "Out"
-    },
-    {
-     "id": "7021",
-     "name": "Rico Dowdle",
-     "pos": "RB",
-     "team": "PIT",
-     "inj": null
     },
     {
      "id": "7042",
@@ -1297,10 +1290,10 @@
      "inj": null
     },
     {
-     "id": "8132",
-     "name": "Tyler Allgeier",
-     "pos": "RB",
-     "team": "ARI",
+     "id": "9997",
+     "name": "Zay Flowers",
+     "pos": "WR",
+     "team": "BAL",
      "inj": null
     }
    ]
