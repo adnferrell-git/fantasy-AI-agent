@@ -665,10 +665,10 @@
    "record": "4-8",
    "starters": [
     {
-     "id": "13269",
-     "name": "Fernando Mendoza",
+     "id": "421",
+     "name": "Matthew Stafford",
      "pos": "QB",
-     "team": "LV",
+     "team": "LAR",
      "inj": null
     },
     {
@@ -686,11 +686,11 @@
      "inj": null
     },
     {
-     "id": "6801",
-     "name": "Tee Higgins",
+     "id": "11635",
+     "name": "Ladd McConkey",
      "pos": "WR",
-     "team": "CIN",
-     "inj": "Out"
+     "team": "LAC",
+     "inj": null
     },
     {
      "id": "12526",
@@ -714,10 +714,10 @@
      "inj": null
     },
     {
-     "id": "11635",
-     "name": "Ladd McConkey",
+     "id": "9502",
+     "name": "Tank Dell",
      "pos": "WR",
-     "team": "LAC",
+     "team": "HOU",
      "inj": null
     },
     {
@@ -744,6 +744,13 @@
      "inj": null
     },
     {
+     "id": "13269",
+     "name": "Fernando Mendoza",
+     "pos": "QB",
+     "team": "LV",
+     "inj": null
+    },
+    {
      "id": "13276",
      "name": "Omar Cooper Jr.",
      "pos": "WR",
@@ -765,11 +772,11 @@
      "inj": "Out"
     },
     {
-     "id": "421",
-     "name": "Matthew Stafford",
-     "pos": "QB",
-     "team": "LAR",
-     "inj": null
+     "id": "6801",
+     "name": "Tee Higgins",
+     "pos": "WR",
+     "team": "CIN",
+     "inj": "Out"
     },
     {
      "id": "8116",
@@ -797,13 +804,6 @@
      "name": "Michael Mayer",
      "pos": "TE",
      "team": "LV",
-     "inj": null
-    },
-    {
-     "id": "9502",
-     "name": "Tank Dell",
-     "pos": "WR",
-     "team": "HOU",
      "inj": null
     },
     {
