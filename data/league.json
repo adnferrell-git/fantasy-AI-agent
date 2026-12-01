@@ -120,7 +120,7 @@
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
      "team": "SF",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "7600",
@@ -297,7 +297,7 @@
      "name": "Deshaun Watson",
      "pos": "QB",
      "team": "CLE",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "4881",
@@ -1793,7 +1793,7 @@
      "name": "Kyren Williams",
      "pos": "RB",
      "team": "LAR",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8228",
