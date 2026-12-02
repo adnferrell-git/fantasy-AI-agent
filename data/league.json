@@ -1033,8 +1033,11 @@
      "inj": "Out"
     },
     {
-     "id": "0",
-     "name": "0"
+     "id": "1433",
+     "name": "Brandon McManus",
+     "pos": "K",
+     "team": "LAR",
+     "inj": null
     },
     {
      "id": "WAS",
@@ -1050,20 +1053,6 @@
      "name": "Xavier Worthy",
      "pos": "WR",
      "team": "KC",
-     "inj": null
-    },
-    {
-     "id": "11647",
-     "name": "Kimani Vidal",
-     "pos": "RB",
-     "team": "LAC",
-     "inj": "Questionable"
-    },
-    {
-     "id": "1433",
-     "name": "Brandon McManus",
-     "pos": "K",
-     "team": "LAR",
      "inj": null
     },
     {
@@ -1099,13 +1088,6 @@
      "name": "Jerry Jeudy",
      "pos": "WR",
      "team": "CLE",
-     "inj": null
-    },
-    {
-     "id": "6865",
-     "name": "Colby Parkinson",
-     "pos": "TE",
-     "team": "LAR",
      "inj": null
     },
     {
@@ -1484,11 +1466,11 @@
      "inj": null
     },
     {
-     "id": "4866",
-     "name": "Saquon Barkley",
+     "id": "7543",
+     "name": "Travis Etienne Jr.",
      "pos": "RB",
-     "team": "PHI",
-     "inj": "Questionable"
+     "team": "NO",
+     "inj": null
     },
     {
      "id": "11586",
@@ -1540,10 +1522,10 @@
      "inj": null
     },
     {
-     "id": "NYJ",
-     "name": "New York Jets",
+     "id": "SEA",
+     "name": "Seattle Seahawks",
      "pos": "DEF",
-     "team": "NYJ",
+     "team": "SEA",
      "inj": null
     }
    ],
@@ -1567,13 +1549,6 @@
      "name": "Will Shipley",
      "pos": "RB",
      "team": "PHI",
-     "inj": null
-    },
-    {
-     "id": "11762",
-     "name": "Anthony Gould",
-     "pos": "WR",
-     "team": "IND",
      "inj": null
     },
     {
@@ -1605,6 +1580,13 @@
      "inj": null
     },
     {
+     "id": "4866",
+     "name": "Saquon Barkley",
+     "pos": "RB",
+     "team": "PHI",
+     "inj": "Questionable"
+    },
+    {
      "id": "5906",
      "name": "Dawson Knox",
      "pos": "TE",
@@ -1612,17 +1594,17 @@
      "inj": null
     },
     {
-     "id": "7543",
-     "name": "Travis Etienne Jr.",
-     "pos": "RB",
-     "team": "NO",
-     "inj": null
-    },
-    {
      "id": "9494",
      "name": "Marvin Mims Jr.",
      "pos": "WR",
      "team": "DEN",
+     "inj": null
+    },
+    {
+     "id": "NYJ",
+     "name": "New York Jets",
+     "pos": "DEF",
+     "team": "NYJ",
      "inj": null
     }
    ]
