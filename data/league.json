@@ -106,10 +106,10 @@
      "inj": null
     },
     {
-     "id": "3634",
-     "name": "Kalif Raymond",
-     "pos": "WR",
-     "team": "CHI",
+     "id": "4972",
+     "name": "Mason Rudolph",
+     "pos": "QB",
+     "team": "PIT",
      "inj": null
     },
     {
@@ -835,21 +835,17 @@
      "inj": "Questionable"
     },
     {
-     "id": "0",
-     "name": "0"
+     "id": "12501",
+     "name": "Matthew Golden",
+     "pos": "WR",
+     "team": "GB",
+     "inj": null
     },
     {
      "id": "8144",
      "name": "Chris Olave",
      "pos": "WR",
      "team": "NO",
-     "inj": null
-    },
-    {
-     "id": "5012",
-     "name": "Mark Andrews",
-     "pos": "TE",
-     "team": "BAL",
      "inj": null
     },
     {
@@ -860,8 +856,18 @@
      "inj": null
     },
     {
-     "id": "0",
-     "name": "0"
+     "id": "9500",
+     "name": "Josh Downs",
+     "pos": "WR",
+     "team": "KC",
+     "inj": null
+    },
+    {
+     "id": "12507",
+     "name": "Omarion Hampton",
+     "pos": "RB",
+     "team": "LAC",
+     "inj": null
     },
     {
      "id": "6650",
@@ -915,24 +921,17 @@
      "inj": null
     },
     {
-     "id": "12501",
-     "name": "Matthew Golden",
-     "pos": "WR",
-     "team": "GB",
-     "inj": null
-    },
-    {
-     "id": "12507",
-     "name": "Omarion Hampton",
-     "pos": "RB",
-     "team": "LAC",
-     "inj": null
-    },
-    {
      "id": "13305",
      "name": "Mike Washington Jr.",
      "pos": "RB",
      "team": "LV",
+     "inj": null
+    },
+    {
+     "id": "5012",
+     "name": "Mark Andrews",
+     "pos": "TE",
+     "team": "BAL",
      "inj": null
     },
     {
@@ -955,13 +954,6 @@
      "pos": "WR",
      "team": "NE",
      "inj": "IR"
-    },
-    {
-     "id": "9500",
-     "name": "Josh Downs",
-     "pos": "WR",
-     "team": "KC",
-     "inj": null
     },
     {
      "id": "9511",
