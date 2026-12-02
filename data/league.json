@@ -502,10 +502,10 @@
      "inj": null
     },
     {
-     "id": "8155",
-     "name": "Breece Hall",
+     "id": "12474",
+     "name": "Woody Marks",
      "pos": "RB",
-     "team": "NYJ",
+     "team": "HOU",
      "inj": null
     },
     {
@@ -537,11 +537,11 @@
      "inj": null
     },
     {
-     "id": "13301",
-     "name": "Antonio Williams",
-     "pos": "WR",
-     "team": "WAS",
-     "inj": "Questionable"
+     "id": "9484",
+     "name": "Tucker Kraft",
+     "pos": "TE",
+     "team": "GB",
+     "inj": null
     },
     {
      "id": "12961",
@@ -574,13 +574,6 @@
      "inj": "Out"
     },
     {
-     "id": "12474",
-     "name": "Woody Marks",
-     "pos": "RB",
-     "team": "HOU",
-     "inj": null
-    },
-    {
      "id": "12489",
      "name": "RJ Harvey",
      "pos": "RB",
@@ -600,6 +593,13 @@
      "pos": "RB",
      "team": "ARI",
      "inj": "IR"
+    },
+    {
+     "id": "13301",
+     "name": "Antonio Williams",
+     "pos": "WR",
+     "team": "WAS",
+     "inj": "Questionable"
     },
     {
      "id": "4177",
@@ -623,10 +623,10 @@
      "inj": "IR"
     },
     {
-     "id": "9484",
-     "name": "Tucker Kraft",
-     "pos": "TE",
-     "team": "GB",
+     "id": "8155",
+     "name": "Breece Hall",
+     "pos": "RB",
+     "team": "NYJ",
      "inj": null
     },
     {
