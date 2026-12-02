@@ -65,7 +65,7 @@ nav button.on{background:var(--ac)}
 .prow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.prow:last-child{border:0}
 .prow .slot{flex:0 0 46px;font-family:'Press Start 2P',monospace;font-size:8px;color:var(--or);text-align:center}
 .prow img{flex:0 0 46px;width:46px;height:46px;border-radius:50%;object-fit:cover;background:#0b1020;border:2px solid var(--line)}
-.prow.bad img{border-color:var(--rd)}.pinfo{flex:1;min-width:0}.pname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow.bad img{border-color:var(--rd)}.prow .eimg{flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:2px dashed var(--rd);color:var(--rd);display:flex;align-items:center;justify-content:center;font:16px 'Press Start 2P',monospace}.prow.empty{background:#2a1220}.prow.empty .pname{color:#ffd9d9}.pinfo{flex:1;min-width:0}.pname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pstats{display:flex;gap:14px;text-align:center}.pstats b{display:block;font-size:13px}.pstats span{font-size:10px;color:var(--mu);white-space:nowrap}
 @media(max-width:760px){.pstats>div:nth-child(n+3){display:none}.prow img{display:none}}
 .pstats>div{flex:0 0 62px}.pstats>div:last-child{flex-basis:74px}.pstats .gap{visibility:hidden}.pstats .tr b{font-size:14px}.pstats .tr.up b,.pstats .tr.hot b{color:var(--ac)}.pstats .tr.dn b,.pstats .tr.cold b{color:var(--rd)}.pstats .tr.flat b{color:var(--mu)}
@@ -692,7 +692,8 @@ window.HQ={
   const tr0=REPstate&&(REPstate.scout||[])[0],tr1=(s.scout||[])[0],wk0=REPstate&&REPstate.league&&REPstate.league.week;REPstate=s;if(REP&&((tr0&&tr0.name)!==(tr1&&tr1.name)||wk0!==(s.league&&s.league.week)))paintScreens();
   if(!SBD)board.querySelector('span').textContent=`WK ${s.league?s.league.week:'--'} · ${me?me.record:'--'}`;
   const was=alertOn;alertOn=!!(s.alerts&&s.alerts.length);
-  if(alertOn&&!was)s.alerts.forEach(a=>toast(`🚨 ${a.name} is ${a.status}`,'bad'));
+  if(alertOn&&!was)s.alerts.forEach(a=>toast(a.empty?`🚨 Nobody is starting at ${a.pos}`:`🚨 ${a.name} is ${a.status}`,'bad'));
+  if(alertOn)beacon.innerHTML=s.alerts.every(a=>a.empty)?'<b>🚨 EMPTY SLOT</b>':'<b>🚨 INJURY ALERT</b>';
   const mv=s.moves||[];
   if(seenMoves){const nw=mv.filter(m=>!seenMoves.has(m)).slice(0,3);nw.forEach(m=>toast('📰 '+m));if(nw.length)cheerUntil=performance.now()+5000}
   else if(mv.length){toast('📡 Front office online · '+mv.length+' moves on the wire');cheerUntil=performance.now()+3000}
@@ -1015,7 +1016,7 @@ const HS=p=>p.pos==='DEF'?`https://sleepercdn.com/images/team_logos/nfl/${String
 // Film study (nightly nflverse numbers) next to each player: trend arrow, usage, snaps, and the defense he faces.
 const trendOf=t=>t==null?null:t>=3?{c:'hot',a:'▲',l:'HOT'}:t>=1?{c:'up',a:'▲',l:''}:t<=-3?{c:'cold',a:'▼',l:'COLD'}:t<=-1?{c:'dn',a:'▼',l:''}:{c:'flat',a:'▬',l:''};
 const bar=v=>v==null?'':`<span class="mb"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></span>`;
-function prow(p,slot){const st=p.st||{},f=v=>v==null?'–':v;
+function prow(p,slot){if(p.empty)return emptyRow(p,slot);const st=p.st||{},f=v=>v==null?'–':v;
   const t=trendOf(st.trend),tr=t?`<div class="tr ${t.c}" title="Last 3 games (${f(st.last3)}) minus season avg (${f(st.avg)})"><b>${t.a}${t.c==='flat'?'':' '+Math.abs(st.trend).toFixed(1)}</b><span>trend</span>${t.l?`<em>${t.l}</em>`:''}</div>`:'<div class="tr flat"><b>–</b><span>trend</span></div>';
   const def=st.def?`<span class="dr ${st.def<=8?'easy':st.def>=25?'hard':''}" title="${esc(p.opp||'')} defense rank vs ${esc(p.pos||'')} (1 = gives up the most)${st.defPts!=null?': '+st.defPts+' PPR/game allowed':''}">#${st.def} vs ${esc(p.pos||'')}${st.def<=8?' · soft':st.def>=25?' · tough':''}</span>`:'';
   const kick=p.kick?new Date(p.kick).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'}):'';
@@ -1024,6 +1025,9 @@ function prow(p,slot){const st=p.st||{},f=v=>v==null?'–':v;
   const use=p.pos==='RB'?`<div><b>${f(st.car)}</b><span>carries/g</span></div>`+tg:p.pos==='WR'||p.pos==='TE'?gap+tg:gap+gap;
   const bad=p.bye||(p.inj&&['Out','IR','PUP','Sus','Doubtful'].includes(p.inj));
   return `<div class="prow ${bad?'bad':''}"><span class="slot">${esc(slot)}</span><img src="${HS(p)}" loading="lazy" alt="" onerror="this.style.visibility='hidden'"><div class="pinfo"><div class="pname">${esc(p.name)}${p.inj?`<span class="chip">${esc(p.inj)}</span>`:''}${p.bye?'<span class="chip">BYE</span>':''}</div><div class="mu">${esc(p.pos||'')} · ${esc(p.team||'')}${p.opp?` · vs ${esc(p.opp)}`:''}${kick?' · '+kick:''}${def}</div></div><div class="pstats"><div><b>${f(st.avg)}</b><span>avg pts</span></div>${tr}<div title="Median snap share over his last 3 games"><b>${st.snap!=null?Math.round(st.snap)+'%':'–'}</b>${bar(st.snap)}<span>snaps</span></div>${use}<div><b>${f(st.last3)}</b><span>last 3</span></div><div><b>${st.floor!=null?(Math.round(st.floor*10)/10)+'–'+(Math.round(st.ceil*10)/10):'–'}</b><span>floor–ceil</span></div></div></div>`}
+// An empty starting spot (Sleeper's '0'): a red row that says who to put in.
+function emptyRow(p,slot){const a=((LS&&LS.alerts)||[]).find(x=>x.empty&&x.name===p.name),nm=a&&a.replacements[0];
+  return `<div class="prow bad empty"><span class="slot">${esc(slot)}</span><span class="eimg">+</span><div class="pinfo"><div class="pname">Nobody starting here<span class="chip">EMPTY</span></div><div class="mu">${nm?`Put in <b>${esc(nm)}</b> from your bench`:a?'No one on your bench fits this spot, check waivers':'This spot scores 0 points until you fill it'}</div></div></div>`}
 function filmNote(s,m){const el=$('#fs');if(!el)return;const fm=s.film,all=m?[...m.starters,...m.bench]:[];
   if(!fm&&!all.some(p=>p.st)){el.innerHTML='<span>Film study not loaded yet. It updates every night from nflverse.</span>';return}
   const hot=all.filter(p=>p.st&&p.st.trend>=3).sort((a,b)=>b.st.trend-a.st.trend),cold=all.filter(p=>p.st&&p.st.trend<=-3).sort((a,b)=>a.st.trend-b.st.trend);
@@ -1031,9 +1035,9 @@ function filmNote(s,m){const el=$('#fs');if(!el)return;const fm=s.film,all=m?[..
   el.innerHTML=`<span>📼 Through <b>Week ${esc(fm&&fm.through_week||'?')}</b></span>${hot.length?`<span class="up">▲ Heating up: ${nm(hot)}</span>`:''}${cold.length?`<span class="dn">▼ Cooling: ${nm(cold)}</span>`:''}<span>Trend = last 3 games vs season avg · #rank = opp defense vs his position (1 gives up the most)</span>`}
 const pn=p=>`${esc(p.name)} <span class="mu">${esc(p.pos||'')} ${esc(p.team||'')}</span>${p.inj?`<span class="chip">${esc(p.inj)}</span>`:''}`;
 let LS=null,LB=null,done={};try{done=JSON.parse(localStorage.getItem('done')||'{}')}catch{}
-const pn0=p=>`${esc(p.name)} <span class="mu">${esc(p.pos||'')} ${esc(p.team||'')}${p.opp?' vs '+esc(p.opp):''}</span>`;
-const flag=p=>{if(p.bye)return '<span class="flag red">🚩 BYE · take him out</span>';if(p.inj&&['Out','IR','PUP','Sus','Doubtful'].includes(p.inj))return `<span class="flag red">🚩 ${esc(p.inj)} · take him out</span>`;if(p.inj)return `<span class="flag yel">⚠️ ${esc(p.inj)}</span>`;return ''};
-function renderAlert(){const s=LS;if(!s)return;$('#alert').innerHTML=(s.alerts||[]).map(a=>`<div class="al"><b>INJURY ALERT:</b> ${esc(a.name)} (${esc(a.pos)}, ${esc(a.team)}) is ${esc(a.status)}. ${(()=>{const r=((LB&&LB.replacements)||[]).find(x=>x.out===a.name);return r?(r.fix==='TRADE'&&r.trade_ref?'Best fix: send the trade to <b>'+esc(r.trade_ref)+'</b> (stopgap: '+esc(r.in)+')':'Replace with <b>'+esc(r.in)+'</b> ('+esc(r.why)+')'):a.replacements.length?'Healthy bench option: '+esc(a.replacements.join(', ')):'No healthy bench player at that position, check waivers.'})()}</div>`).join('');}
+const pn0=p=>p.empty?`<b>${esc(p.name)}</b>`:`${esc(p.name)} <span class="mu">${esc(p.pos||'')} ${esc(p.team||'')}${p.opp?' vs '+esc(p.opp):''}</span>`;
+const flag=p=>{if(p.empty)return '<span class="flag red">🚩 EMPTY · put someone in</span>';if(p.bye)return '<span class="flag red">🚩 BYE · take him out</span>';if(p.inj&&['Out','IR','PUP','Sus','Doubtful'].includes(p.inj))return `<span class="flag red">🚩 ${esc(p.inj)} · take him out</span>`;if(p.inj)return `<span class="flag yel">⚠️ ${esc(p.inj)}</span>`;return ''};
+function renderAlert(){const s=LS;if(!s)return;$('#alert').innerHTML=(s.alerts||[]).map(a=>a.empty?`<div class="al"><b>EMPTY SLOT:</b> nobody is starting at ${esc(a.pos)}, so it scores 0. ${a.replacements.length?'Put in <b>'+esc(a.replacements[0])+'</b> from your bench.':'No one on your bench fits, check waivers.'}</div>`:`<div class="al"><b>INJURY ALERT:</b> ${esc(a.name)} (${esc(a.pos)}, ${esc(a.team)}) is ${esc(a.status)}. ${(()=>{const r=((LB&&LB.replacements)||[]).find(x=>x.out===a.name);return r?(r.fix==='TRADE'&&r.trade_ref?'Best fix: send the trade to <b>'+esc(r.trade_ref)+'</b> (stopgap: '+esc(r.in)+')':'Replace with <b>'+esc(r.in)+'</b> ('+esc(r.why)+')'):a.replacements.length?'Healthy bench option: '+esc(a.replacements.join(', ')):'No healthy bench player at that position, check waivers.'})()}</div>`).join('');}
 // One bench player can only fill one hole: give each alert its own backup (report's picks first, then byes/injuries, then Questionable checks).
 function backups(alerts,b){const used=new Set(),out={},rp=a=>(b.replacements||[]).find(x=>x.out===a.name),q=a=>a.status==='Questionable';
   alerts.forEach(a=>{const r=rp(a);if(r&&r.in&&!q(a)){out[a.name]=r.in;used.add(r.in)}});
@@ -1041,13 +1045,14 @@ function backups(alerts,b){const used=new Set(),out={},rp=a=>(b.replacements||[]
   return out}
 function todos(){const s=LS,b0=LB||{},b=staleWk(b0)?{...b0,replacements:[]}:b0;if(!s)return;const it={hc:[],sc:[],an:[],mg:[]};
  {const nl=nextLock(s);if(nl)it.hc.push(`${nl.part?'Set the rest of your lineup':'Lock lineup'} before ${nl.player} kicks off (${new Date(nl.at).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})})`)}
- const bk=backups(s.alerts||[],b);(s.alerts||[]).forEach(a=>{const rp=(b.replacements||[]).find(x=>x.out===a.name),nm=bk[a.name];if(a.status==='Questionable'){it.hc.push(`Check ${a.name} (Questionable) before kickoff, backup: ${nm||(a.replacements.length?'none left on bench':'none on bench')}`);return}it.hc.push(rp&&rp.fix==='TRADE'&&rp.trade_ref?`Fix ${a.name} (${a.status}) with the trade to ${rp.trade_ref}, stopgap: ${nm||'a waiver pickup'}`:`Replace ${a.name} (${a.status}) with ${nm||'a waiver pickup'}`);if(!a.replacements.length){const tr=(s.scout||[]).find(p=>p.pos===a.pos);it.sc.push(`Find a healthy ${a.pos} on waivers${tr?' (trending: '+tr.name+')':''}`)}});
+ const bk=backups(s.alerts||[],b);(s.alerts||[]).forEach(a=>{const rp=(b.replacements||[]).find(x=>x.out===a.name),nm=bk[a.name];if(a.empty){it.hc.push(`Fill your empty ${a.pos} spot with ${nm||'a waiver pickup'}`);if(!a.replacements.length){const tr=(s.scout||[]).find(p=>fitsSlot(a.pos,p.pos));it.sc.push(`Find a player for your empty ${a.pos} spot${tr?' (trending: '+tr.name+')':''}`)}return}if(a.status==='Questionable'){it.hc.push(`Check ${a.name} (Questionable) before kickoff, backup: ${nm||(a.replacements.length?'none left on bench':'none on bench')}`);return}it.hc.push(rp&&rp.fix==='TRADE'&&rp.trade_ref?`Fix ${a.name} (${a.status}) with the trade to ${rp.trade_ref}, stopgap: ${nm||'a waiver pickup'}`:`Replace ${a.name} (${a.status}) with ${nm||'a waiver pickup'}`);if(!a.replacements.length){const tr=(s.scout||[]).find(p=>p.pos===a.pos);it.sc.push(`Find a healthy ${a.pos} on waivers${tr?' (trending: '+tr.name+')':''}`)}});
  if(LB&&!LB.error){(b.waivers||[]).slice(0,3).forEach(w=>it.sc.push(`Add ${w.add}, drop ${w.drop}`));(b.drops||[]).slice(0,3).forEach(d=>it.sc.push(d.add?`Add ${d.add}, drop ${d.player}`:`Drop ${d.player} to make room for the ${d.for_trade||''} trade`))}else{(s.scout||[]).slice(0,3).forEach(p=>it.sc.push(`Check waivers: ${p.name} (${p.pos}, ${p.team})`))}
  (b.trades||[]).slice(0,3).forEach(x=>{it.an.push(`Send offer to ${x.to}: get ${(x.get||[]).join(', ')}`);it.sc.push(`Scout trade target: ${(x.get||[]).join(', ')} (${x.to})`);it.mg.push(`Text ${x.to} to make sure they saw it`)});
  Object.keys(it).forEach(k=>{const el=$('#t-'+k);if(!el)return;el.innerHTML=it[k].length?it[k].map(t=>`<label class="${done[t]?'done':''}"><input type="checkbox" data-t="${esc(t)}" ${done[t]?'checked':''}> ${esc(t)}</label>`).join(''):'<div class="mu">Nothing to do right now.</div>'});renderToday()}
 document.addEventListener('change',e=>{const c=e.target.closest('[data-t]');if(!c)return;done[c.dataset.t]=c.checked;try{localStorage.setItem('done',JSON.stringify(done))}catch{}c.parentElement.classList.toggle('done',c.checked);if(c.closest('#tlist'))setTimeout(renderToday,350)});
 // ===== TODAY: the few things that matter, most urgent first (max 5 across the whole staff) =====
 let LR=null,owed=null;try{owed=JSON.parse(localStorage.getItem('owed')||'null')}catch{}
+const FLEXPOS={FLEX:['RB','WR','TE'],SUPER_FLEX:['QB','RB','WR','TE'],REC_FLEX:['WR','TE'],WRRB_FLEX:['WR','RB']},fitsSlot=(sl,pos)=>!!pos&&(sl===pos||(FLEXPOS[sl]||[]).includes(pos));
 const SI={hc:['🏈','Head Coach'],sc:['🎬','Scout'],an:['📚','Analyst'],mg:['📞','Manager']},HARD=['Out','IR','PUP','Sus','Doubtful'];
 const when=d=>new Date(d).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});
 // The next starter still to kick off (Sleeper locks each player at his own kickoff); part = some starters already locked.
@@ -1058,6 +1063,7 @@ function todayItems(){const s=LS,b0=(LB&&!LB.error?LB:LR)||{},old=!!(s&&s.league
   // 1. hurt or bye starters to swap out
   const bk=backups(alerts,b);
   alerts.forEach(a=>{const rp=(b.replacements||[]).find(x=>x.out===a.name),nm=bk[a.name];
+    if(a.empty)return add('hc','e:'+a.name,`Fill your empty <b>${esc(a.pos)}</b> spot with <b>${esc(nm||'a waiver pickup')}</b>`,0,'NOW');
     if(a.status==='Questionable')return add('hc','q:'+a.name,`Check <b>${esc(a.name)}</b> (Questionable) before kickoff <span class="mu">· backup ${esc(nm||(a.replacements.length?'none left on bench':'none on bench'))}</span>`,3);
     const st=a.status==='on bye'?'bye':esc(a.status);
     add('hc','x:'+a.name+a.status,rp&&rp.fix==='TRADE'&&rp.trade_ref?`Swap out <b>${esc(a.name)}</b> (${st}) <span class="mu">· trade to ${esc(rp.trade_ref)}, stopgap ${esc(nm||'a waiver pickup')}</span>`:`Swap out <b>${esc(a.name)}</b> (${st}) for <b>${esc(nm||'a waiver pickup')}</b>`,0,'NOW')});

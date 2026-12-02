@@ -31,6 +31,10 @@ async function byeSet(season, wk) {
   } catch {}
   return new Set();
 }
+// Which positions can fill a starting slot (for empty slots).
+const FLEXPOS = { FLEX: ['RB', 'WR', 'TE'], SUPER_FLEX: ['QB', 'RB', 'WR', 'TE'], REC_FLEX: ['WR', 'TE'], WRRB_FLEX: ['WR', 'RB'] };
+const SLOTNAME = { SUPER_FLEX: 'Superflex', REC_FLEX: 'WR/TE flex', WRRB_FLEX: 'W/R flex' };
+const fitsSlot = (slot, pos) => !!pos && (slot === pos || (FLEXPOS[slot] || []).includes(pos));
 const SERVER = require.main === module; // false when staff.js loads this file on GitHub
 const alerted = new Set(), WEBHOOK = process.env.DISCORD_WEBHOOK || '';
 async function ping(msg) { if (!WEBHOOK || !SERVER) return; try { await fetch(WEBHOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ content: msg }) }); } catch {} }
@@ -203,10 +207,16 @@ async function refresh() {
   const name = {}; users.forEach(x => name[x.user_id] = x.display_name);
   const owner = {}; rosters.forEach(r => owner[r.roster_id] = name[r.owner_id] || 'Team ' + r.roster_id);
   LG = { id, season: st.season, week: wk, uid: u.user_id, users, rosters, owner };
+  // Sleeper marks an empty starting spot as '0' (someone was dropped or traded and nobody was moved in).
+  // Keep it as a named empty slot so the page and the staff see the hole instead of a player called "0".
+  const SLOTS = (lg.roster_positions || []).filter(x => x !== 'BN' && x !== 'IR' && x !== 'TAXI');
+  const emptySlot = (r, i) => { const slot = SLOTS[i] || 'FLEX', nm = SLOTNAME[slot] || slot;
+    const n = (r.starters || []).slice(0, i).filter((x, j) => (!x || x === '0') && (SLOTS[j] || 'FLEX') === slot).length;
+    return { id: '0', name: `Empty ${nm} slot${n ? ' ' + (n + 1) : ''}`, pos: slot, empty: true }; };
   const teams = rosters.map(r => ({
     owner: owner[r.roster_id], mine: r.owner_id === u.user_id,
     record: `${r.settings.wins}-${r.settings.losses}`,
-    starters: (r.starters || []).map(pl),
+    starters: (r.starters || []).map((x, i) => x && x !== '0' ? pl(x) : emptySlot(r, i)),
     bench: (r.players || []).filter(x => !(r.starters || []).includes(x)).map(pl)
   }));
   const bye = await byeSet(st.season, wk);
@@ -226,8 +236,11 @@ async function refresh() {
   const now = Date.now(), started = t => !!t && now >= new Date(t).getTime();
   const kicks = Object.values(kickMap), weekOver = kicks.length > 0 && kicks.every(started);
   const canFix = p => p.bye ? !weekOver : !started(p.kick);
-  const alerts = mine ? mine.starters.filter(p => (p.bye || (p.inj && bad.includes(p.inj))) && canFix(p)).map(p => ({ name: p.name, pos: p.pos, team: p.team, status: (p.inj && bad.includes(p.inj)) ? p.inj : 'on bye', replacements: mine.bench.filter(x => x.pos === p.pos && !x.inj && !x.bye && !started(x.kick)).map(x => x.name) })) : [];
-  for (const a of alerts) { const k = a.name + a.status; if (!alerted.has(k)) { alerted.add(k); ping(`INJURY on your team: ${a.name} (${a.pos}) is ${a.status}.` + (a.replacements.length ? ` Bench option: ${a.replacements.join(', ')}` : ' No healthy bench player at that position.')); } }
+  const open = x => !x.inj && !x.bye && !started(x.kick), avg = x => (x.st && x.st.avg) || 0;
+  const alerts = mine ? mine.starters.filter(p => p.empty ? !weekOver : (p.bye || (p.inj && bad.includes(p.inj))) && canFix(p)).map(p => p.empty ? ({
+    name: p.name, pos: p.pos, team: '', status: 'empty', empty: true,
+    replacements: mine.bench.filter(x => fitsSlot(p.pos, x.pos) && open(x)).sort((a, b) => avg(b) - avg(a)).map(x => x.name) }) : ({ name: p.name, pos: p.pos, team: p.team, status: (p.inj && bad.includes(p.inj)) ? p.inj : 'on bye', replacements: mine.bench.filter(x => x.pos === p.pos && !x.inj && !x.bye && !started(x.kick)).map(x => x.name) })) : [];
+  for (const a of alerts) { const k = a.name + a.status; if (!alerted.has(k)) { alerted.add(k); ping((a.empty ? `EMPTY SLOT on your team: nobody is starting at ${a.pos}.` : `INJURY on your team: ${a.name} (${a.pos}) is ${a.status}.`) + (a.replacements.length ? ` Bench option: ${a.replacements.join(', ')}` : ' No healthy bench player at that position.')); } }
   let lock = null;
   if (mine) {
     const ks = mine.starters.filter(p => p.kick && !p.bye).sort((a, b) => new Date(a.kick) - new Date(b.kick));
@@ -238,11 +251,12 @@ async function refresh() {
     if (lock) lock.all = !nx;
   }
   if (lock) {
-    const mins = Math.round((new Date(lock.at) - Date.now()) / 6e4), k = 'lock' + lock.at;
+    // Warn before the next starter still to kick off (after Thursday's game that's Sunday's lock, not Thursday's).
+    const L = lock.next || lock, mins = Math.round((new Date(L.at) - Date.now()) / 6e4), k = 'lock' + L.at;
     const hard = alerts.filter(a => a.status !== 'Questionable');
     if (mins > 0 && mins <= 180 && hard.length && !alerted.has(k)) {
       alerted.add(k);
-      ping(`Lineup locks in ${mins} min (${lock.player} kicks off first). Still needs fixing: ` + hard.map(a => `${a.name} (${a.status})`).join(', '));
+      ping(`Lineup locks in ${mins} min (${L.player} kicks off ${L === lock ? 'first' : 'next'}). Still needs fixing: ` + hard.map(a => `${a.name} (${a.status})`).join(', '));
     }
   }
   const tradeLog = await updateTradeLog(id, wk, tm);
