@@ -1133,10 +1133,10 @@
    "record": "8-4",
    "starters": [
     {
-     "id": "3163",
-     "name": "Jared Goff",
+     "id": "11557",
+     "name": "Joe Milton",
      "pos": "QB",
-     "team": "DET",
+     "team": "PHI",
      "inj": null
     },
     {
@@ -1205,13 +1205,6 @@
    ],
    "bench": [
     {
-     "id": "11557",
-     "name": "Joe Milton",
-     "pos": "QB",
-     "team": "PHI",
-     "inj": null
-    },
-    {
      "id": "11631",
      "name": "Brian Thomas Jr.",
      "pos": "WR",
@@ -1237,6 +1230,13 @@
      "name": "Darren Waller",
      "pos": "TE",
      "team": "CAR",
+     "inj": null
+    },
+    {
+     "id": "3163",
+     "name": "Jared Goff",
+     "pos": "QB",
+     "team": "DET",
      "inj": null
     },
     {
