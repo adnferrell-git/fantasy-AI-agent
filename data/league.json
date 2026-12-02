@@ -346,13 +346,6 @@
      "inj": null
     },
     {
-     "id": "8146",
-     "name": "Garrett Wilson",
-     "pos": "WR",
-     "team": "NYJ",
-     "inj": null
-    },
-    {
      "id": "8137",
      "name": "George Pickens",
      "pos": "WR",
@@ -360,24 +353,31 @@
      "inj": null
     },
     {
-     "id": "12518",
-     "name": "Tyler Warren",
-     "pos": "TE",
-     "team": "IND",
-     "inj": null
-    },
-    {
-     "id": "10213",
-     "name": "Tre Tucker",
-     "pos": "WR",
-     "team": "LV",
-     "inj": null
-    },
-    {
      "id": "5947",
      "name": "Jakobi Meyers",
      "pos": "WR",
      "team": "JAX",
+     "inj": null
+    },
+    {
+     "id": "8210",
+     "name": "Chig Okonkwo",
+     "pos": "TE",
+     "team": "WAS",
+     "inj": null
+    },
+    {
+     "id": "12534",
+     "name": "Kyle Monangai",
+     "pos": "RB",
+     "team": "CHI",
+     "inj": null
+    },
+    {
+     "id": "8408",
+     "name": "Jordan Mason",
+     "pos": "RB",
+     "team": "MIN",
      "inj": null
     },
     {
@@ -397,6 +397,13 @@
    ],
    "bench": [
     {
+     "id": "10213",
+     "name": "Tre Tucker",
+     "pos": "WR",
+     "team": "LV",
+     "inj": null
+    },
+    {
      "id": "12509",
      "name": "Tre' Harris",
      "pos": "WR",
@@ -404,10 +411,10 @@
      "inj": null
     },
     {
-     "id": "12534",
-     "name": "Kyle Monangai",
-     "pos": "RB",
-     "team": "CHI",
+     "id": "12518",
+     "name": "Tyler Warren",
+     "pos": "TE",
+     "team": "IND",
      "inj": null
     },
     {
@@ -453,25 +460,18 @@
      "inj": "Out"
     },
     {
+     "id": "8146",
+     "name": "Garrett Wilson",
+     "pos": "WR",
+     "team": "NYJ",
+     "inj": null
+    },
+    {
      "id": "8161",
      "name": "Malik Willis",
      "pos": "QB",
      "team": "MIA",
      "inj": "IR"
-    },
-    {
-     "id": "8210",
-     "name": "Chig Okonkwo",
-     "pos": "TE",
-     "team": "WAS",
-     "inj": null
-    },
-    {
-     "id": "8408",
-     "name": "Jordan Mason",
-     "pos": "RB",
-     "team": "MIN",
-     "inj": null
     },
     {
      "id": "9479",
