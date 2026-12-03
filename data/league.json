@@ -1154,17 +1154,17 @@
      "inj": null
     },
     {
+     "id": "7564",
+     "name": "Ja'Marr Chase",
+     "pos": "WR",
+     "team": "CIN",
+     "inj": null
+    },
+    {
      "id": "6794",
      "name": "Justin Jefferson",
      "pos": "WR",
      "team": "MIN",
-     "inj": null
-    },
-    {
-     "id": "5846",
-     "name": "DK Metcalf",
-     "pos": "WR",
-     "team": "PIT",
      "inj": null
     },
     {
@@ -1182,10 +1182,10 @@
      "inj": null
     },
     {
-     "id": "7021",
-     "name": "Rico Dowdle",
-     "pos": "RB",
-     "team": "PIT",
+     "id": "11646",
+     "name": "Jalen Coker",
+     "pos": "WR",
+     "team": "CAR",
      "inj": null
     },
     {
@@ -1247,6 +1247,13 @@
      "inj": "Questionable"
     },
     {
+     "id": "5846",
+     "name": "DK Metcalf",
+     "pos": "WR",
+     "team": "PIT",
+     "inj": null
+    },
+    {
      "id": "6011",
      "name": "Gardner Minshew II",
      "pos": "QB",
@@ -1261,13 +1268,6 @@
      "inj": null
     },
     {
-     "id": "6813",
-     "name": "Jonathan Taylor",
-     "pos": "RB",
-     "team": "IND",
-     "inj": null
-    },
-    {
      "id": "7002",
      "name": "Juwan Johnson",
      "pos": "TE",
@@ -1275,17 +1275,17 @@
      "inj": "Questionable"
     },
     {
+     "id": "7021",
+     "name": "Rico Dowdle",
+     "pos": "RB",
+     "team": "PIT",
+     "inj": null
+    },
+    {
      "id": "7042",
      "name": "Tyler Bass",
      "pos": "K",
      "team": "BUF",
-     "inj": null
-    },
-    {
-     "id": "9997",
-     "name": "Zay Flowers",
-     "pos": "WR",
-     "team": "BAL",
      "inj": null
     }
    ]
@@ -1317,11 +1317,11 @@
      "inj": null
     },
     {
-     "id": "7564",
-     "name": "Ja'Marr Chase",
+     "id": "12540",
+     "name": "Chimere Dike",
      "pos": "WR",
-     "team": "CIN",
-     "inj": null
+     "team": "TEN",
+     "inj": "Questionable"
     },
     {
      "id": "12519",
@@ -1338,11 +1338,11 @@
      "inj": null
     },
     {
-     "id": "11646",
-     "name": "Jalen Coker",
-     "pos": "WR",
-     "team": "CAR",
-     "inj": null
+     "id": "8172",
+     "name": "Greg Dulcich",
+     "pos": "TE",
+     "team": "MIA",
+     "inj": "Questionable"
     },
     {
      "id": "13296",
@@ -1410,13 +1410,6 @@
      "inj": "IR"
     },
     {
-     "id": "12540",
-     "name": "Chimere Dike",
-     "pos": "WR",
-     "team": "TEN",
-     "inj": "Questionable"
-    },
-    {
      "id": "13330",
      "name": "Kenyon Sadiq",
      "pos": "TE",
@@ -1438,6 +1431,13 @@
      "inj": "Questionable"
     },
     {
+     "id": "6813",
+     "name": "Jonathan Taylor",
+     "pos": "RB",
+     "team": "IND",
+     "inj": null
+    },
+    {
      "id": "8142",
      "name": "Alec Pierce",
      "pos": "WR",
@@ -1445,11 +1445,11 @@
      "inj": "IR"
     },
     {
-     "id": "8172",
-     "name": "Greg Dulcich",
-     "pos": "TE",
-     "team": "MIA",
-     "inj": "Questionable"
+     "id": "9997",
+     "name": "Zay Flowers",
+     "pos": "WR",
+     "team": "BAL",
+     "inj": null
     }
    ]
   },
