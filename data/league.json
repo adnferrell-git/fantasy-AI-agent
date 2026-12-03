@@ -502,17 +502,17 @@
      "inj": null
     },
     {
-     "id": "12474",
-     "name": "Woody Marks",
+     "id": "8132",
+     "name": "Tyler Allgeier",
      "pos": "RB",
-     "team": "HOU",
+     "team": "ARI",
      "inj": null
     },
     {
-     "id": "8112",
-     "name": "Drake London",
+     "id": "11646",
+     "name": "Jalen Coker",
      "pos": "WR",
-     "team": "ATL",
+     "team": "CAR",
      "inj": null
     },
     {
@@ -523,17 +523,17 @@
      "inj": null
     },
     {
-     "id": "1466",
-     "name": "Travis Kelce",
+     "id": "8130",
+     "name": "Trey McBride",
      "pos": "TE",
-     "team": "KC",
+     "team": "ARI",
      "inj": null
     },
     {
-     "id": "11620",
-     "name": "Rome Odunze",
-     "pos": "WR",
-     "team": "CHI",
+     "id": "12474",
+     "name": "Woody Marks",
+     "pos": "RB",
+     "team": "HOU",
      "inj": null
     },
     {
@@ -1168,24 +1168,24 @@
      "inj": null
     },
     {
-     "id": "8130",
-     "name": "Trey McBride",
+     "id": "1466",
+     "name": "Travis Kelce",
      "pos": "TE",
-     "team": "ARI",
+     "team": "KC",
      "inj": null
     },
     {
-     "id": "8132",
-     "name": "Tyler Allgeier",
-     "pos": "RB",
-     "team": "ARI",
-     "inj": null
-    },
-    {
-     "id": "11646",
-     "name": "Jalen Coker",
+     "id": "8112",
+     "name": "Drake London",
      "pos": "WR",
-     "team": "CAR",
+     "team": "ATL",
+     "inj": null
+    },
+    {
+     "id": "11620",
+     "name": "Rome Odunze",
+     "pos": "WR",
+     "team": "CHI",
      "inj": null
     },
     {
@@ -1240,13 +1240,6 @@
      "inj": "Questionable"
     },
     {
-     "id": "3321",
-     "name": "Tyreek Hill",
-     "pos": "WR",
-     "team": "FA",
-     "inj": "Questionable"
-    },
-    {
      "id": "5846",
      "name": "DK Metcalf",
      "pos": "WR",
@@ -1287,6 +1280,13 @@
      "pos": "K",
      "team": "BUF",
      "inj": null
+    },
+    {
+     "id": "8135",
+     "name": "Treylon Burks",
+     "pos": "WR",
+     "team": "WAS",
+     "inj": "Questionable"
     }
    ]
   },
