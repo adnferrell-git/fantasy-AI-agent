@@ -922,6 +922,16 @@ function applySky(){const d=new Date(),h=hourOverride>=0&&hourOverride<24?hourOv
   wrap.style.background=(sa>0?[star(12,18,.55),star(38,9,.55),star(71,22,.4),star(88,12,.55),star(55,30,.33),star(24,6,.4),star(62,14,.3)].join(',')+',':'')+`linear-gradient(${hex(top)},${hex(mid)} 45%,${hex(hor)} 80%)`;
   wrap.dataset.sky=night>.5?'night':dusk>.4?'dusk':'day'}
 applySky();setInterval(applySky,60000);
+// ---- winter snow: light flurries over the campus in Dec, Jan and Feb (?snow=1 to preview, ?snow=0 to turn off) ----
+const SNOW_ON=QS.get('snow')==='1'||(QS.get('snow')!=='0'&&[11,0,1].includes(new Date().getMonth()));
+const roofed=(x,z)=>(Math.abs(x)<16.6&&z>-18.6&&z<2.8)||(z>2.2&&Math.hypot(x,z-AZ)<AR+.3)||(Math.abs(x-DX)<DL/2+.4&&Math.abs(z-DZ)<DW+.4);   // office, atrium, practice dome
+const flakes=SNOW_ON?Array.from({length:220},()=>({x:Math.random()*400,z:Math.random()*400,y:Math.random()*16,v:1.1+Math.random()*.9,ph:Math.random()*6.3,s:.1+Math.random()*.08})):[];
+const wrapAt=(v,c,S)=>c+((((v-c)%S)+S*1.5)%S)-S/2;   // flakes stay put in the world and wrap around whatever you're looking at
+function drawSnow(t,dt){if(!flakes.length||(FP.on&&FP.lv))return;
+  const cx=FP.on?FP.x:cam.t[0],cz=FP.on?FP.z:cam.t[2],Sx=FP.on?44:110,Sz=FP.on?44:48;
+  flakes.forEach(f=>{f.y-=dt*f.v;if(f.y<0){f.y+=16;f.x=Math.random()*400;f.z=Math.random()*400}
+    const x=wrapAt(f.x+Math.sin(t*.8+f.ph)*.5,cx,Sx),z=wrapAt(f.z,cz,Sz);if(roofed(x,z))return;
+    box(x,f.y,z,f.s,f.s,f.s,'#f4f8ff',1)})}
 function project(VP,p,w,h){const x=VP[0]*p[0]+VP[4]*p[1]+VP[8]*p[2]+VP[12],y=VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13],q=VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15];
   if(q<=0)return null;return[(x/q*.5+.5)*w,(1-(y/q*.5+.5))*h,q]}
 // visibility too, because the blinking alarm label's CSS animation overrides an inline opacity of 0
@@ -980,6 +990,7 @@ function frame(now){
   // particles
   const ff=Math.min(1,Math.max(0,(LIGHT.glow-.3)/.5));   // 0 in the day, fades in at dusk, full at night
   parts.forEach(p=>{p.y+=dt*p.v;if(p.y>11){p.y=0}if(ff>0){const s=.1*ff;box(p.x+Math.sin(t+p.z)*.3,p.y,p.z,s,s,s,'#fff3b0',ff*(.6+.4*Math.sin(t*3+p.x)))}});
+  drawSnow(t,dt);
   // scoreboard light strip
   box(SX,SUY+14.5+2.6,SZ-67.55,35.6,.3,.1,alertOn?[1,.2,.2]:GAME_ON?[1,.3*fl,.2]:[.3,1,.5],1);
   PADS.forEach(p=>{if(p.lv===(FP.on?FP.lv:p.lv))box(p.x,(p.lv?SUY:0)+.02,p.z,1.4,.06,1.4,[1,.48,.18],.5+.5*Math.sin(t*4))});
