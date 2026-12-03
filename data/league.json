@@ -609,13 +609,6 @@
      "inj": "Questionable"
     },
     {
-     "id": "7567",
-     "name": "Kenny Gainwell",
-     "pos": "RB",
-     "team": "TB",
-     "inj": "IR"
-    },
-    {
      "id": "8126",
      "name": "Wan'Dale Robinson",
      "pos": "WR",
@@ -635,6 +628,13 @@
      "pos": "WR",
      "team": "PHI",
      "inj": "IR"
+    },
+    {
+     "id": "9506",
+     "name": "Sean Tucker",
+     "pos": "RB",
+     "team": "TB",
+     "inj": null
     },
     {
      "id": "9756",
