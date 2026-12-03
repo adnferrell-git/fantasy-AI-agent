@@ -984,31 +984,38 @@
      "inj": null
     },
     {
-     "id": "4034",
-     "name": "Christian McCaffrey",
+     "id": "8150",
+     "name": "Kyren Williams",
      "pos": "RB",
-     "team": "SF",
+     "team": "LAR",
      "inj": null
     },
     {
-     "id": "6790",
-     "name": "D'Andre Swift",
+     "id": "12512",
+     "name": "Quinshon Judkins",
      "pos": "RB",
+     "team": "CLE",
+     "inj": null
+    },
+    {
+     "id": "11620",
+     "name": "Rome Odunze",
+     "pos": "WR",
      "team": "CHI",
      "inj": null
     },
     {
-     "id": "12492",
-     "name": "Pat Bryant",
+     "id": "5846",
+     "name": "DK Metcalf",
      "pos": "WR",
-     "team": "DEN",
+     "team": "PIT",
      "inj": null
     },
     {
-     "id": "11637",
-     "name": "Keon Coleman",
-     "pos": "WR",
-     "team": "BUF",
+     "id": "1466",
+     "name": "Travis Kelce",
+     "pos": "TE",
+     "team": "KC",
      "inj": null
     },
     {
@@ -1019,18 +1026,11 @@
      "inj": null
     },
     {
-     "id": "4993",
-     "name": "Mike Gesicki",
-     "pos": "TE",
-     "team": "CIN",
+     "id": "12492",
+     "name": "Pat Bryant",
+     "pos": "WR",
+     "team": "DEN",
      "inj": null
-    },
-    {
-     "id": "5850",
-     "name": "Josh Jacobs",
-     "pos": "RB",
-     "team": "GB",
-     "inj": "Questionable"
     },
     {
      "id": "1433",
@@ -1056,10 +1056,10 @@
      "inj": null
     },
     {
-     "id": "3271",
-     "name": "Tyler Higbee",
-     "pos": "TE",
-     "team": "LAR",
+     "id": "11637",
+     "name": "Keon Coleman",
+     "pos": "WR",
+     "team": "BUF",
      "inj": null
     },
     {
@@ -1067,6 +1067,13 @@
      "name": "Cooper Kupp",
      "pos": "WR",
      "team": "SEA",
+     "inj": null
+    },
+    {
+     "id": "4993",
+     "name": "Mike Gesicki",
+     "pos": "TE",
+     "team": "CIN",
      "inj": null
     },
     {
@@ -1091,18 +1098,18 @@
      "inj": "Questionable"
     },
     {
+     "id": "6803",
+     "name": "Brandon Aiyuk",
+     "pos": "WR",
+     "team": "WAS",
+     "inj": null
+    },
+    {
      "id": "7562",
      "name": "Tutu Atwell",
      "pos": "WR",
      "team": "LAR",
      "inj": null
-    },
-    {
-     "id": "7571",
-     "name": "Rashod Bateman",
-     "pos": "WR",
-     "team": "BAL",
-     "inj": "Questionable"
     },
     {
      "id": "9493",
@@ -1140,17 +1147,17 @@
      "inj": null
     },
     {
+     "id": "4034",
+     "name": "Christian McCaffrey",
+     "pos": "RB",
+     "team": "SF",
+     "inj": null
+    },
+    {
      "id": "8138",
      "name": "James Cook III",
      "pos": "RB",
      "team": "BUF",
-     "inj": null
-    },
-    {
-     "id": "12512",
-     "name": "Quinshon Judkins",
-     "pos": "RB",
-     "team": "CLE",
      "inj": null
     },
     {
@@ -1168,11 +1175,11 @@
      "inj": null
     },
     {
-     "id": "1466",
-     "name": "Travis Kelce",
+     "id": "2505",
+     "name": "Darren Waller",
      "pos": "TE",
-     "team": "KC",
-     "inj": null
+     "team": "CAR",
+     "inj": "Questionable"
     },
     {
      "id": "8112",
@@ -1182,9 +1189,9 @@
      "inj": null
     },
     {
-     "id": "11620",
-     "name": "Rome Odunze",
-     "pos": "WR",
+     "id": "6790",
+     "name": "D'Andre Swift",
+     "pos": "RB",
      "team": "CHI",
      "inj": null
     },
@@ -1233,17 +1240,10 @@
      "inj": null
     },
     {
-     "id": "2505",
-     "name": "Darren Waller",
+     "id": "3271",
+     "name": "Tyler Higbee",
      "pos": "TE",
-     "team": "CAR",
-     "inj": "Questionable"
-    },
-    {
-     "id": "5846",
-     "name": "DK Metcalf",
-     "pos": "WR",
-     "team": "PIT",
+     "team": "LAR",
      "inj": null
     },
     {
@@ -1785,11 +1785,11 @@
      "inj": null
     },
     {
-     "id": "8150",
-     "name": "Kyren Williams",
+     "id": "5850",
+     "name": "Josh Jacobs",
      "pos": "RB",
-     "team": "LAR",
-     "inj": null
+     "team": "GB",
+     "inj": "Questionable"
     },
     {
      "id": "8228",
@@ -1806,10 +1806,10 @@
      "inj": "Questionable"
     },
     {
-     "id": "7569",
-     "name": "Nico Collins",
+     "id": "2449",
+     "name": "Stefon Diggs",
      "pos": "WR",
-     "team": "HOU",
+     "team": "WAS",
      "inj": null
     },
     {
@@ -1827,10 +1827,10 @@
      "inj": null
     },
     {
-     "id": "2449",
-     "name": "Stefon Diggs",
+     "id": "7569",
+     "name": "Nico Collins",
      "pos": "WR",
-     "team": "WAS",
+     "team": "HOU",
      "inj": null
     },
     {
@@ -1885,18 +1885,18 @@
      "inj": "Doubtful"
     },
     {
-     "id": "6803",
-     "name": "Brandon Aiyuk",
-     "pos": "WR",
-     "team": "WAS",
-     "inj": null
-    },
-    {
      "id": "6804",
      "name": "Jordan Love",
      "pos": "QB",
      "team": "GB",
      "inj": null
+    },
+    {
+     "id": "9225",
+     "name": "Tank Bigsby",
+     "pos": "RB",
+     "team": "PHI",
+     "inj": "IR"
     },
     {
      "id": "9487",
