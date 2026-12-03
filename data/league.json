@@ -1345,10 +1345,10 @@
      "inj": "Questionable"
     },
     {
-     "id": "13296",
-     "name": "Caleb Douglas",
+     "id": "11834",
+     "name": "Devaughn Vele",
      "pos": "WR",
-     "team": "MIA",
+     "team": "NO",
      "inj": null
     },
     {
@@ -1382,13 +1382,6 @@
      "inj": null
     },
     {
-     "id": "11834",
-     "name": "Devaughn Vele",
-     "pos": "WR",
-     "team": "NO",
-     "inj": null
-    },
-    {
      "id": "12487",
      "name": "Terrance Ferguson",
      "pos": "TE",
@@ -1408,6 +1401,13 @@
      "pos": "RB",
      "team": "NE",
      "inj": "IR"
+    },
+    {
+     "id": "13296",
+     "name": "Caleb Douglas",
+     "pos": "WR",
+     "team": "MIA",
+     "inj": null
     },
     {
      "id": "13330",
