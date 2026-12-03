@@ -1650,11 +1650,18 @@
      "inj": null
     },
     {
-     "id": "9480",
-     "name": "Brenton Strange",
+     "id": "3214",
+     "name": "Hunter Henry",
      "pos": "TE",
-     "team": "JAX",
-     "inj": "Questionable"
+     "team": "NE",
+     "inj": null
+    },
+    {
+     "id": "13286",
+     "name": "Jadarian Price",
+     "pos": "RB",
+     "team": "SEA",
+     "inj": null
     },
     {
      "id": "13346",
@@ -1662,13 +1669,6 @@
      "pos": "WR",
      "team": "CLE",
      "inj": "Questionable"
-    },
-    {
-     "id": "4147",
-     "name": "Samaje Perine",
-     "pos": "RB",
-     "team": "CIN",
-     "inj": null
     },
     {
      "id": "11792",
@@ -1715,17 +1715,10 @@
      "inj": "Out"
     },
     {
-     "id": "13286",
-     "name": "Jadarian Price",
+     "id": "4147",
+     "name": "Samaje Perine",
      "pos": "RB",
-     "team": "SEA",
-     "inj": null
-    },
-    {
-     "id": "3214",
-     "name": "Hunter Henry",
-     "pos": "TE",
-     "team": "NE",
+     "team": "CIN",
      "inj": null
     },
     {
@@ -1762,6 +1755,13 @@
      "pos": "RB",
      "team": "MIA",
      "inj": "IR"
+    },
+    {
+     "id": "9480",
+     "name": "Brenton Strange",
+     "pos": "TE",
+     "team": "JAX",
+     "inj": "Questionable"
     },
     {
      "id": "BAL",
