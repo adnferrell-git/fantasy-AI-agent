@@ -158,6 +158,9 @@ nav{margin-bottom:18px}
  .sbt.mine>.sbs:last-child{grid-area:b;flex-direction:row-reverse;text-align:right}.sbt.mine>.sbs:last-child .pt{text-align:left}}
 .stcard{max-width:620px}#stand{width:100%;border-collapse:collapse;font-size:13px}#stand th{font-weight:400;color:var(--mu);font-size:11px;text-align:right;padding:2px 6px}#stand th:nth-child(2){text-align:left}
 #stand td{padding:4px 6px;border-top:1px solid var(--line);text-align:right}#stand td:nth-child(1){color:var(--mu);width:28px}#stand td:nth-child(2){text-align:left}#stand tr.me td:nth-child(2){color:var(--ac);font-weight:600}
+#stand tr.cut td{border-top:2px dashed var(--wa)}#stand .gb{font-size:11px;color:var(--mu);font-weight:400;margin-left:6px}#stand tr.in td:nth-child(1){color:var(--wa)}
+#stnote{font-size:12px;margin:-4px 0 10px}#stnote b{color:var(--wa);font-weight:600}
+.sbnone{display:block!important;text-align:center;padding:18px 16px!important;color:var(--mu);font-size:14px}.sbnone b{display:block;color:var(--tx);font-size:16px;margin-bottom:4px}
 </style></head><body>
 <div id="greet"><div class="box"><div class="big bob">🧑‍🏫</div><h2>Assistant Coach</h2>
 <p id="say">Coach is getting the report ready…</p>
@@ -182,7 +185,7 @@ nav{margin-bottom:18px}
 <section>
 <nav><button class="on" data-p="score">Scoreboard</button><button data-p="arena">League</button><button data-p="lineup">Lineup</button><button data-p="trades">Trades</button><button data-p="tlog">Trade log</button></nav>
 <div class="pane on" id="score"><div class="card"><div class="sbhead"><h2>Scoreboard</h2><span id="sbstat" class="mu"></span><div class="wkpick"><button id="wkp" class="ghost" title="Previous week">◀</button><select id="wksel" aria-label="Week"></select><button id="wkn" class="ghost" title="Next week">▶</button></div></div><div id="sb" class="sbgrid mu">Loading the scoreboard…</div></div>
-<div class="card stcard"><h2>Standings</h2><table id="stand"></table></div></div>
+<div class="card stcard"><h2>Standings</h2><div id="stnote" class="mu"></div><table id="stand"></table></div></div>
 <div class="pane" id="arena"><div class="card"><h2>My lineup</h2><div id="lu2" class="mu">Loading…</div></div></div>
 <div class="pane" id="lineup"><div class="card"><h2>Head Coach breakdown</h2><div id="bd" class="mu">Waiting on the Head Coach…</div></div><div class="card"><h2>Lineup changes</h2><div id="ss" class="mu">Waiting on the Head Coach…</div></div><div class="card"><h2>Waiver pickups · who to drop</h2><div id="wv" class="mu">Waiting on the Scout…</div></div><div class="card"><h2>My lineup · film study</h2><div id="fs" class="fsn"></div><div id="lu"></div></div><div class="card"><h2>Injury report</h2><div id="inj"></div></div></div>
 <div class="pane" id="trades"><div class="card"><h2>Trade board · offers to send <span id="trn"></span></h2><div id="tr" class="mu">Waiting on the Analyst…</div></div><div class="card"><h2>Counter-offer help</h2><div class="mu">Paste or type what the owner sent back, and the Manager tells you what to do.</div><textarea id="cin" rows="3" placeholder="Example: Bob countered, he wants Player A and Player B for Player C"></textarea><button id="cgo" style="margin-top:8px">Ask the Manager</button><div id="cout" class="mu" style="white-space:pre-wrap;margin-top:8px"></div></div></div>
@@ -549,7 +552,7 @@ function avatar(g,t,x,y,sz){const c=AVC2[[...String(t.owner)].reduce((a,ch)=>a+c
   g.restore();g.strokeStyle=t.mine?'#5ef38c':'#2c3a66';g.lineWidth=4;g.beginPath();g.arc(x+sz/2,y+sz/2,sz/2,0,7);g.stroke();
   if(t.avatar&&!AVI[t.avatar]){const im2=new Image();im2.crossOrigin='anonymous';AVI[t.avatar]=im2;im2.onload=()=>{im2.ok=1;paintOne('sb');paintOne('sb2')};im2.src=t.avatar}}
 PAINT.sb=function(g,W,H){const d=SBD;g.fillStyle='#04060c';g.fillRect(0,0,W,H);
-  g.fillStyle='#ff7a2f';g.fillRect(0,0,W,58);g.fillStyle='#0b0f17';g.textBaseline='middle';g.font=PXF(26);g.textAlign='left';g.fillText('THE DYNASTY'+(d&&!d.error?' · WEEK '+d.week:''),20,31);
+  g.fillStyle='#ff7a2f';g.fillRect(0,0,W,58);g.fillStyle='#0b0f17';g.textBaseline='middle';g.font=PXF(26);g.textAlign='left';g.fillText((d&&!d.error&&d.playoffs&&d.playoffs.round?'DYNASTY PLAYOFFS':'THE DYNASTY')+(d&&!d.error?' · WEEK '+d.week:''),20,31);
   if(!d||d.error||!d.games){lines(g,'SCOREBOARD WARMING UP…',40,250,W-80,30,40,2,'#8a9ab3');g.textBaseline='alphabetic';return}
   const st=d.status==='live'?'● LIVE':d.status==='final'?'FINAL':d.status==='between'?(d.next?'NEXT '+kickAt(d.next).toUpperCase():'IN PROGRESS'):'KICKOFF SOON';g.textAlign='right';g.font=PXF(22);g.fillText(st,W-20,31);
   const m=d.games.find(x=>x.mine)||d.games[0],fin=d.status==='final';
@@ -678,6 +681,7 @@ window.HQ={
     LINE=[{name:m.a.owner,lineup:m.a.lineup||[]},{name:m.b.owner,lineup:m.b.lineup||[]}];
     if(SBD&&!SBD.error)[0,1].forEach(t=>LINE[t].lineup.forEach(p=>{const o=prev[t+p.name];if(o!=null&&p.pts>o+.05&&['QB','RB','WR','TE'].includes(p.pos)){G.queue.push({t,name:p.name});if(t)toast(`📣 ${p.name} +${(p.pts-o).toFixed(1)} for ${m.b.owner}`,'bad')}}))}
   const was=GAME_ON;SBD=d;GAME_ON=!!(m&&d.week===d.current&&(m.live!=null?m.live:d.status==='live'))||!!window.FORCE_LIVE_GAME;if(GAME_ON&&!was)toast('🏟️ Your game is live in the stadium!');
+  if(!m&&d.games&&d.games.length)board.querySelector('span').textContent=`WK ${d.week} · NO GAME`;
   if(m)board.querySelector('span').textContent=d.status==='live'||d.status==='between'?`${m.live===false?'WK '+d.week:'LIVE'} ${m.a.pts.toFixed(1)}-${m.b.pts.toFixed(1)}`:d.status==='final'?`FINAL ${m.a.pts.toFixed(1)}-${m.b.pts.toFixed(1)}`:`WK ${d.week} · ${m.win}% WIN`;
   paintOne('sb');paintOne('sb2')},
  tasks(items){TASKS=items||[];if(FP.target&&!TASKS.some(x=>x.id===FP.target&&!x.done))FP.target=null;renderTodo()},
@@ -1175,14 +1179,22 @@ function sbSide(t,fin,won,mine){return `<div class="sbs ${t.mine?'me':''} ${fin&
 function renderSB(){const d=SBD,el=$('#sb');if(!d)return;if(d.error){el.textContent=d.error;return}
   const fin=d.status==='final';
   const nk=d.next?new Date(d.next).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'}):'';
-  $('#sbstat').textContent=`Week ${d.week} · ${fin?'final scores':d.status==='live'?'games live · auto-refreshing':d.status==='between'?'no games on right now'+(nk?' · next kickoff '+nk:''):'kickoff soon'+(nk?' · '+nk:'')}`;
+  const po=d.playoffs||null,rd=po&&po.round||0;
+  $('#sbstat').textContent=`Week ${d.week}${rd?' · Playoffs round '+rd:''} · ${fin?'final scores':d.status==='live'?'games live · auto-refreshing':d.status==='between'?'no games on right now'+(nk?' · next kickoff '+nk:''):'kickoff soon'+(nk?' · '+nk:'')}`;
   el.classList.remove('mu');
   el.innerHTML=d.games.map(g=>{const tie=g.a.pts===g.b.pts,aw=fin&&!tie&&g.a.pts>g.b.pts,bw=fin&&!tie&&g.b.pts>g.a.pts;
     const tot=g.a.pts+g.b.pts,share=fin?(tot?Math.round(g.a.pts/tot*100):50):g.win;
     const st=fin?'<span class="st fin">FINAL</span>':(g.live!=null?g.live:d.status==='live')?'<span class="st live">LIVE</span>':'<span class="st">WIN CHANCE</span>';
     return `<div class="sbt ${g.mine?'mine':''}">${sbSide(g.a,fin,aw)}<div class="wp" title="${fin?'Share of points':'Win chance from live points + projections'}"><i style="width:${share}%"></i></div>
       <div class="wpl"><span>${fin?f1(g.a.pts):g.win+'%'}</span>${st}<span>${fin?f1(g.b.pts):(100-g.win)+'%'}</span></div>${sbSide(g.b,fin,bw)}</div>`}).join('')||'<div class="mu">No matchups this week.</div>';
-  $('#stand').innerHTML='<tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th></tr>'+(d.standings||[]).map((t,i)=>`<tr class="${t.mine?'me':''}"><td>${i+1}</td><td>${esc(t.owner)}</td><td>${t.w}-${t.l}${t.t?'-'+t.t:''}</td><td>${f1(t.pf)}</td></tr>`).join('');
+  // no tile for Aiden (playoff bye, knocked out, or a week off): say so instead of leaving him out silently
+  if(d.games.length&&!d.games.some(g=>g.mine))el.insertAdjacentHTML('afterbegin',`<div class="sbt mine sbnone"><b>No game for you in Week ${d.week}</b>${rd?'You\'re not in a playoff matchup this week. Here\'s the rest of the bracket.':'You don\'t have a matchup this week. Here\'s the rest of the league.'}</div>`);
+  // playoff line: dashed line under the last seed that gets in; before the playoffs, how far back Aiden is
+  const ss=d.standings||[],nT=po&&po.teams&&ss.length>po.teams?po.teams:0,last=nT?ss[nT-1]:null,left=po&&!rd?Math.max(po.start-d.current,0):0;
+  $('#stnote').innerHTML=nT?(rd?`Playoffs · top <b>${nT}</b> made it`:`Top <b>${nT}</b> make the playoffs · starts Week ${po.start}${left?` · ${left} regular-season week${left>1?'s':''} left`:''}`):'';
+  $('#stand').innerHTML='<tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th></tr>'+ss.map((t,i)=>{
+    const gb=last&&!rd&&t.mine&&i>=nT?((last.w-t.w)+(t.l-last.l))/2:0;
+    return `<tr class="${t.mine?'me':''}${nT&&i===nT?' cut':''}${nT&&i<nT?' in':''}"><td>${i+1}</td><td>${esc(t.owner)}${gb>0?`<span class="gb">${gb} GB</span>`:t.mine&&last&&!rd&&i>=nT?'<span class="gb">on the bubble</span>':''}</td><td>${t.w}-${t.l}${t.t?'-'+t.t:''}</td><td>${f1(t.pf)}</td></tr>`}).join('');
   const sel=$('#wksel');if(sel.options.length!==d.current){sel.innerHTML=Array.from({length:d.current},(_,i)=>`<option value="${i+1}">Week ${i+1}${i+1===d.current?' (now)':''}</option>`).join('')}
   sel.value=d.week;$('#wkp').disabled=d.week<=1;$('#wkn').disabled=d.week>=d.current}
 async function loadSB(){clearTimeout(sbT);try{const d=await(await fetch('/api/scoreboard'+(SBW?'?week='+SBW:''))).json();if(d.error&&SBD&&!SBD.error){}else SBD=d;renderSB()}catch(e){if(!SBD)$('#sb').textContent='Could not reach the scoreboard.'}

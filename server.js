@@ -97,7 +97,10 @@ async function scoreboard(week) {
   const next = past ? null : Object.values(kickMap).map(k => new Date(k).getTime()).filter(t => t > now).sort((p, q) => p - q)[0];
   const standings = LG.rosters.map(r => { const st = r.settings || {}; return { owner: LG.owner[r.roster_id], mine: r.owner_id === LG.uid, w: st.wins || 0, l: st.losses || 0, t: st.ties || 0,
     pf: Math.round(((st.fpts || 0) + (st.fpts_decimal || 0) / 100) * 10) / 10 }; }).sort((p, q) => q.w - p.w || p.l - q.l || q.pf - p.pf);
-  const data = { week: wk, current: cur, status, next: next ? new Date(next).toISOString() : null, games, standings, updated: new Date().toISOString() };
+  // Playoff picture: how many teams get in, when it starts, and which round this week is (rounds are 1 week unless set otherwise).
+  const po = LG.po || {}, round = po.start && wk >= po.start ? (po.oneWeek ? wk - po.start + 1 : Math.floor((wk - po.start) / 2) + 1) : 0;
+  const playoffs = po.start ? { start: po.start, teams: po.teams, round } : null;
+  const data = { week: wk, current: cur, status, playoffs, next: next ? new Date(next).toISOString() : null, games, standings, updated: new Date().toISOString() };
   sbCache[wk] = { at: Date.now(), past, data };
   return data;
 }
@@ -206,7 +209,9 @@ async function refresh() {
     get(`/league/${id}/matchups/${wk}`), get(`/league/${id}/transactions/${wk}`)]);
   const name = {}; users.forEach(x => name[x.user_id] = x.display_name);
   const owner = {}; rosters.forEach(r => owner[r.roster_id] = name[r.owner_id] || 'Team ' + r.roster_id);
-  LG = { id, season: st.season, week: wk, uid: u.user_id, users, rosters, owner };
+  const ls0 = lg.settings || {};
+  LG = { id, season: st.season, week: wk, uid: u.user_id, users, rosters, owner,
+    po: { start: +ls0.playoff_week_start || 0, teams: +ls0.playoff_teams || 0, oneWeek: !+ls0.playoff_round_type } };
   // Sleeper marks an empty starting spot as '0' (someone was dropped or traded and nobody was moved in).
   // Keep it as a named empty slot so the page and the staff see the hole instead of a player called "0".
   const SLOTS = (lg.roster_positions || []).filter(x => x !== 'BN' && x !== 'IR' && x !== 'TAXI');
