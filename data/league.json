@@ -828,11 +828,11 @@
      "inj": null
     },
     {
-     "id": "12481",
-     "name": "Cam Skattebo",
+     "id": "12507",
+     "name": "Omarion Hampton",
      "pos": "RB",
-     "team": "NYG",
-     "inj": "Questionable"
+     "team": "LAC",
+     "inj": null
     },
     {
      "id": "12501",
@@ -863,10 +863,10 @@
      "inj": null
     },
     {
-     "id": "12507",
-     "name": "Omarion Hampton",
-     "pos": "RB",
-     "team": "LAC",
+     "id": "12499",
+     "name": "Elic Ayomanor",
+     "pos": "WR",
+     "team": "TEN",
      "inj": null
     },
     {
@@ -914,11 +914,11 @@
      "inj": null
     },
     {
-     "id": "12499",
-     "name": "Elic Ayomanor",
-     "pos": "WR",
-     "team": "TEN",
-     "inj": null
+     "id": "12481",
+     "name": "Cam Skattebo",
+     "pos": "RB",
+     "team": "NYG",
+     "inj": "Questionable"
     },
     {
      "id": "13305",
