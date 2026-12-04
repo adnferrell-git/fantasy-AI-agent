@@ -131,7 +131,7 @@
      "name": "Pat Freiermuth",
      "pos": "TE",
      "team": "PIT",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8183",
@@ -1009,7 +1009,7 @@
      "name": "DK Metcalf",
      "pos": "WR",
      "team": "PIT",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "1466",
@@ -1067,7 +1067,7 @@
      "name": "Cooper Kupp",
      "pos": "WR",
      "team": "SEA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "4993",
@@ -1158,7 +1158,7 @@
      "name": "James Cook III",
      "pos": "RB",
      "team": "BUF",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "7564",
@@ -1257,7 +1257,7 @@
      "id": "6806",
      "name": "J.K. Dobbins",
      "pos": "RB",
-     "team": "DEN",
+     "team": "FA",
      "inj": null
     },
     {
@@ -1619,7 +1619,7 @@
      "name": "Joe Burrow",
      "pos": "QB",
      "team": "CIN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "11584",
@@ -1633,7 +1633,7 @@
      "name": "Ollie Gordon II",
      "pos": "RB",
      "team": "MIA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "6786",
@@ -1661,7 +1661,7 @@
      "name": "Jadarian Price",
      "pos": "RB",
      "team": "SEA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13346",
