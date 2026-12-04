@@ -1317,11 +1317,11 @@
      "inj": null
     },
     {
-     "id": "12540",
-     "name": "Chimere Dike",
+     "id": "13296",
+     "name": "Caleb Douglas",
      "pos": "WR",
-     "team": "TEN",
-     "inj": "Questionable"
+     "team": "MIA",
+     "inj": null
     },
     {
      "id": "12519",
@@ -1403,11 +1403,11 @@
      "inj": "IR"
     },
     {
-     "id": "13296",
-     "name": "Caleb Douglas",
+     "id": "12540",
+     "name": "Chimere Dike",
      "pos": "WR",
-     "team": "MIA",
-     "inj": null
+     "team": "TEN",
+     "inj": "Questionable"
     },
     {
      "id": "13330",
