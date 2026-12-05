@@ -953,7 +953,7 @@
      "name": "Romeo Doubs",
      "pos": "WR",
      "team": "NE",
-     "inj": "IR"
+     "inj": "Questionable"
     },
     {
      "id": "9511",
@@ -1282,11 +1282,11 @@
      "inj": null
     },
     {
-     "id": "8135",
-     "name": "Treylon Burks",
-     "pos": "WR",
-     "team": "WAS",
-     "inj": null
+     "id": "8110",
+     "name": "Jake Ferguson",
+     "pos": "TE",
+     "team": "DAL",
+     "inj": "Questionable"
     }
    ]
   },
@@ -1403,13 +1403,6 @@
      "inj": "IR"
     },
     {
-     "id": "12540",
-     "name": "Chimere Dike",
-     "pos": "WR",
-     "team": "TEN",
-     "inj": "Out"
-    },
-    {
      "id": "13330",
      "name": "Kenyon Sadiq",
      "pos": "TE",
@@ -1428,6 +1421,13 @@
      "name": "Austin Ekeler",
      "pos": "RB",
      "team": "WAS",
+     "inj": null
+    },
+    {
+     "id": "4981",
+     "name": "Calvin Ridley",
+     "pos": "WR",
+     "team": "TEN",
      "inj": null
     },
     {
