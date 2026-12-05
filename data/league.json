@@ -52,7 +52,7 @@
      "name": "KC Concepcion Jr.",
      "pos": "WR",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "3198",
@@ -124,7 +124,7 @@
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
      "team": "SF",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "7600",
@@ -336,14 +336,14 @@
      "name": "Bhayshul Tuten",
      "pos": "RB",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "5892",
      "name": "David Montgomery",
      "pos": "RB",
      "team": "HOU",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8137",
@@ -357,7 +357,7 @@
      "name": "Jakobi Meyers",
      "pos": "WR",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8210",
@@ -457,7 +457,7 @@
      "name": "Jahan Dotson",
      "pos": "WR",
      "team": "ATL",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "8146",
@@ -606,7 +606,7 @@
      "name": "Mack Hollins",
      "pos": "WR",
      "team": "NE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8126",
@@ -662,7 +662,7 @@
      "name": "Matthew Stafford",
      "pos": "QB",
      "team": "LAR",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "7588",
@@ -711,7 +711,7 @@
      "name": "Tank Dell",
      "pos": "WR",
      "team": "HOU",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13968",
@@ -918,7 +918,7 @@
      "name": "Cam Skattebo",
      "pos": "RB",
      "team": "NYG",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "13305",
@@ -960,7 +960,7 @@
      "name": "Keaton Mitchell",
      "pos": "RB",
      "team": "LAC",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "9758",
@@ -1009,7 +1009,7 @@
      "name": "DK Metcalf",
      "pos": "WR",
      "team": "PIT",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "1466",
@@ -1095,7 +1095,7 @@
      "name": "Jerry Jeudy",
      "pos": "WR",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "6803",
@@ -1158,7 +1158,7 @@
      "name": "James Cook III",
      "pos": "RB",
      "team": "BUF",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "7564",
@@ -1179,7 +1179,7 @@
      "name": "Darren Waller",
      "pos": "TE",
      "team": "CAR",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8112",
@@ -1265,7 +1265,7 @@
      "name": "Juwan Johnson",
      "pos": "TE",
      "team": "NO",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "7021",
@@ -1286,7 +1286,7 @@
      "name": "Treylon Burks",
      "pos": "WR",
      "team": "WAS",
-     "inj": "Questionable"
+     "inj": null
     }
    ]
   },
@@ -1342,7 +1342,7 @@
      "name": "Greg Dulcich",
      "pos": "TE",
      "team": "MIA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "11834",
@@ -1407,7 +1407,7 @@
      "name": "Chimere Dike",
      "pos": "WR",
      "team": "TEN",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "13330",
@@ -1428,7 +1428,7 @@
      "name": "Austin Ekeler",
      "pos": "RB",
      "team": "WAS",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "6813",
@@ -1542,14 +1542,14 @@
      "name": "Michael Penix Jr.",
      "pos": "QB",
      "team": "ATL",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "11577",
      "name": "Will Shipley",
      "pos": "RB",
      "team": "PHI",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "13285",
@@ -1584,7 +1584,7 @@
      "name": "Saquon Barkley",
      "pos": "RB",
      "team": "PHI",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5906",
@@ -1619,7 +1619,7 @@
      "name": "Joe Burrow",
      "pos": "QB",
      "team": "CIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "11584",
@@ -1761,7 +1761,7 @@
      "name": "Brenton Strange",
      "pos": "TE",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "BAL",
@@ -1882,7 +1882,7 @@
      "name": "Dallas Goedert",
      "pos": "TE",
      "team": "PHI",
-     "inj": "Doubtful"
+     "inj": "Out"
     },
     {
      "id": "6804",
@@ -1903,7 +1903,7 @@
      "name": "Parker Washington",
      "pos": "WR",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "9501",
