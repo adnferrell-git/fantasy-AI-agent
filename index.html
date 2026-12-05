@@ -158,7 +158,7 @@ nav{margin-bottom:18px}
  .sbt.mine>.sbs:last-child{grid-area:b;flex-direction:row-reverse;text-align:right}.sbt.mine>.sbs:last-child .pt{text-align:left}}
 .stcard{max-width:620px}#stand{width:100%;border-collapse:collapse;font-size:13px}#stand th{font-weight:400;color:var(--mu);font-size:11px;text-align:right;padding:2px 6px}#stand th:nth-child(2){text-align:left}
 #stand td{padding:4px 6px;border-top:1px solid var(--line);text-align:right}#stand td:nth-child(1){color:var(--mu);width:28px}#stand td:nth-child(2){text-align:left}#stand tr.me td:nth-child(2){color:var(--ac);font-weight:600}
-#stand tr.cut td{border-top:2px dashed var(--wa)}#stand .gb{font-size:11px;color:var(--mu);font-weight:400;margin-left:6px}#stand tr.in td:nth-child(1){color:var(--wa)}
+#stand tr.cut td{border-top:2px dashed var(--wa)}#stand .gb{font-size:11px;color:var(--mu);font-weight:400;margin-left:6px}#stand tr.in td:nth-child(1){color:var(--wa)}#stand .pt{font-size:10px;font-weight:600;letter-spacing:.5px;padding:1px 6px;border-radius:99px;margin-left:6px;vertical-align:1px}#stand .pt.x{background:#163a2c;color:var(--ac)}#stand .pt.e{background:#2a2f3d;color:var(--mu)}#stand tr.out td{color:var(--mu)}
 #stnote{font-size:12px;margin:-4px 0 10px}#stnote b{color:var(--wa);font-weight:600}
 .sbnone{display:block!important;text-align:center;padding:18px 16px!important;color:var(--mu);font-size:14px}.sbnone b{display:block;color:var(--tx);font-size:16px;margin-bottom:4px}
 </style></head><body>
@@ -1176,6 +1176,12 @@ const f1=v=>(Math.round((+v||0)*10)/10).toFixed(1);
 function sbSide(t,fin,won,mine){return `<div class="sbs ${t.mine?'me':''} ${fin&&!won?'lose':''}"><span class="av" style="background:${avc(t.owner)}">${esc(ini(t.owner))}${t.avatar?`<img src="${esc(t.avatar)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>
   <div class="nm"><b>${esc(t.owner)}${fin?`<span class="wtag ${won?'w':'l'}">${won?'W':'L'}</span>`:''}</b><span class="mu">${t.team?esc(t.team)+' · ':''}${esc(t.record)}</span></div>
   <div class="pt"><b>${f1(t.pts)}</b><span>${fin?'final':'proj '+f1(t.proj)}</span></div></div>`}
+// 'x' = clinched (fewer than nT other teams can still reach its wins), 'e' = eliminated (nT teams already have more
+// wins than it can reach). Ties count half a win. games/week from the most games anyone has played (2 with a median game).
+function poRace(ss,nT,start,cur){if(!start||cur<2||ss.length<=nT)return null;
+  const gp=t=>t.w+t.l+(t.t||0),k=Math.min(2,Math.max(1,Math.round(Math.max(...ss.map(gp))/(cur-1)))),tot=k*(start-1);
+  const now=ss.map(t=>t.w+(t.t||0)/2),max=ss.map((t,i)=>now[i]+Math.max(tot-gp(t),0));
+  return ss.map((t,i)=>ss.filter((u,j)=>j!==i&&now[j]>max[i]).length>=nT?'e':ss.filter((u,j)=>j!==i&&max[j]>=now[i]).length<nT?'x':'')}
 function renderSB(){const d=SBD,el=$('#sb');if(!d)return;if(d.error){el.textContent=d.error;return}
   const fin=d.status==='final';
   const nk=d.next?new Date(d.next).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'}):'';
@@ -1192,9 +1198,13 @@ function renderSB(){const d=SBD,el=$('#sb');if(!d)return;if(d.error){el.textCont
   // playoff line: dashed line under the last seed that gets in; before the playoffs, how far back Aiden is
   const ss=d.standings||[],nT=po&&po.teams&&ss.length>po.teams?po.teams:0,last=nT?ss[nT-1]:null,left=po&&!rd?Math.max(po.start-d.current,0):0;
   $('#stnote').innerHTML=nT?(rd?`Playoffs · top <b>${nT}</b> made it`:`Top <b>${nT}</b> make the playoffs · starts Week ${po.start}${left?` · ${left} regular-season week${left>1?'s':''} left`:''}`):'';
+  // clinched / eliminated, before the playoffs. Safe side only: ties always go against the team and every game left
+  // counts (also a median game if the league plays one), so a tag never shows before it's really decided.
+  const race=nT&&!rd?poRace(ss,nT,po.start,d.current):null,me=ss.findIndex(t=>t.mine),meOut=race&&me>=0&&race[me]==='e';
+  if(meOut)$('#stnote').innerHTML+=`<br><b>You're out of the playoff race</b>${left?` · play spoiler the last ${left>1?left+' weeks':'week'}`:''}`;
   $('#stand').innerHTML='<tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th></tr>'+ss.map((t,i)=>{
-    const gb=last&&!rd&&t.mine&&i>=nT?((last.w-t.w)+(t.l-last.l))/2:0;
-    return `<tr class="${t.mine?'me':''}${nT&&i===nT?' cut':''}${nT&&i<nT?' in':''}"><td>${i+1}</td><td>${esc(t.owner)}${gb>0?`<span class="gb">${gb} GB</span>`:t.mine&&last&&!rd&&i>=nT?'<span class="gb">on the bubble</span>':''}</td><td>${t.w}-${t.l}${t.t?'-'+t.t:''}</td><td>${f1(t.pf)}</td></tr>`}).join('');
+    const tag=race&&race[i],gb=last&&!rd&&t.mine&&i>=nT&&!tag?((last.w-t.w)+(t.l-last.l))/2:0;
+    return `<tr class="${t.mine?'me':''}${nT&&i===nT?' cut':''}${nT&&i<nT?' in':''}${tag==='e'?' out':''}"><td>${i+1}</td><td>${esc(t.owner)}${tag==='x'?'<span class="pt x" title="Clinched a playoff spot">✓ IN</span>':tag==='e'?'<span class="pt e" title="Can\'t make the playoffs anymore">OUT</span>':gb>0?`<span class="gb">${gb} GB</span>`:t.mine&&last&&!rd&&i>=nT?'<span class="gb">on the bubble</span>':''}</td><td>${t.w}-${t.l}${t.t?'-'+t.t:''}</td><td>${f1(t.pf)}</td></tr>`}).join('');
   const sel=$('#wksel');if(sel.options.length!==d.current){sel.innerHTML=Array.from({length:d.current},(_,i)=>`<option value="${i+1}">Week ${i+1}${i+1===d.current?' (now)':''}</option>`).join('')}
   sel.value=d.week;$('#wkp').disabled=d.week<=1;$('#wkn').disabled=d.week>=d.current}
 async function loadSB(){clearTimeout(sbT);try{const d=await(await fetch('/api/scoreboard'+(SBW?'?week='+SBW:''))).json();if(d.error&&SBD&&!SBD.error){}else SBD=d;renderSB()}catch(e){if(!SBD)$('#sb').textContent='Could not reach the scoreboard.'}
