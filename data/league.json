@@ -1871,6 +1871,13 @@
      "inj": null
     },
     {
+     "id": "12504",
+     "name": "Kaleb Johnson",
+     "pos": "RB",
+     "team": "GB",
+     "inj": null
+    },
+    {
      "id": "12527",
      "name": "Ashton Jeanty",
      "pos": "RB",
@@ -1897,13 +1904,6 @@
      "pos": "QB",
      "team": "GB",
      "inj": null
-    },
-    {
-     "id": "9225",
-     "name": "Tank Bigsby",
-     "pos": "RB",
-     "team": "PHI",
-     "inj": "IR"
     },
     {
      "id": "9487",
