@@ -578,7 +578,7 @@
      "name": "RJ Harvey",
      "pos": "RB",
      "team": "DEN",
-     "inj": "IR"
+     "inj": "Questionable"
     },
     {
      "id": "12517",
@@ -1067,7 +1067,7 @@
      "name": "Cooper Kupp",
      "pos": "WR",
      "team": "SEA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "4993",
@@ -1286,7 +1286,7 @@
      "name": "Jake Ferguson",
      "pos": "TE",
      "team": "DAL",
-     "inj": "Questionable"
+     "inj": "Out"
     }
    ]
   },
