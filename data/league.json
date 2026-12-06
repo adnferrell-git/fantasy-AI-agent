@@ -1175,10 +1175,10 @@
      "inj": null
     },
     {
-     "id": "2505",
-     "name": "Darren Waller",
+     "id": "12502",
+     "name": "Gunnar Helm",
      "pos": "TE",
-     "team": "CAR",
+     "team": "TEN",
      "inj": null
     },
     {
@@ -1240,6 +1240,13 @@
      "inj": null
     },
     {
+     "id": "2505",
+     "name": "Darren Waller",
+     "pos": "TE",
+     "team": "CAR",
+     "inj": null
+    },
+    {
      "id": "3271",
      "name": "Tyler Higbee",
      "pos": "TE",
@@ -1280,13 +1287,6 @@
      "pos": "K",
      "team": "BUF",
      "inj": null
-    },
-    {
-     "id": "8110",
-     "name": "Jake Ferguson",
-     "pos": "TE",
-     "team": "DAL",
-     "inj": "Out"
     }
    ]
   },
