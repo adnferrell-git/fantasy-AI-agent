@@ -863,10 +863,10 @@
      "inj": null
     },
     {
-     "id": "12499",
-     "name": "Elic Ayomanor",
-     "pos": "WR",
-     "team": "TEN",
+     "id": "6130",
+     "name": "Devin Singletary",
+     "pos": "RB",
+     "team": "NYG",
      "inj": null
     },
     {
@@ -914,6 +914,13 @@
      "inj": "Out"
     },
     {
+     "id": "12499",
+     "name": "Elic Ayomanor",
+     "pos": "WR",
+     "team": "TEN",
+     "inj": null
+    },
+    {
      "id": "13305",
      "name": "Mike Washington Jr.",
      "pos": "RB",
@@ -932,13 +939,6 @@
      "name": "Jason Sanders",
      "pos": "K",
      "team": "NYJ",
-     "inj": null
-    },
-    {
-     "id": "6130",
-     "name": "Devin Singletary",
-     "pos": "RB",
-     "team": "NYG",
      "inj": null
     },
     {
