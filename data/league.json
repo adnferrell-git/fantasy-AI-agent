@@ -9,8 +9,11 @@
    "record": "10-2",
    "starters": [
     {
-     "id": "0",
-     "name": "0"
+     "id": "8183",
+     "name": "Brock Purdy",
+     "pos": "QB",
+     "team": "SF",
+     "inj": "Questionable"
     },
     {
      "id": "9221",
@@ -48,24 +51,24 @@
      "inj": null
     },
     {
-     "id": "13298",
-     "name": "KC Concepcion Jr.",
+     "id": "4983",
+     "name": "DJ Moore",
      "pos": "WR",
-     "team": "CLE",
+     "team": "BUF",
      "inj": null
     },
     {
-     "id": "3198",
-     "name": "Derrick Henry",
+     "id": "9753",
+     "name": "Zach Charbonnet",
      "pos": "RB",
-     "team": "BAL",
+     "team": "SEA",
      "inj": null
     },
     {
-     "id": "1945",
-     "name": "Chris Boswell",
+     "id": "3678",
+     "name": "Wil Lutz",
      "pos": "K",
-     "team": "PIT",
+     "team": "DEN",
      "inj": null
     },
     {
@@ -106,17 +109,24 @@
      "inj": null
     },
     {
-     "id": "4972",
-     "name": "Mason Rudolph",
-     "pos": "QB",
+     "id": "13298",
+     "name": "KC Concepcion Jr.",
+     "pos": "WR",
+     "team": "CLE",
+     "inj": null
+    },
+    {
+     "id": "1945",
+     "name": "Chris Boswell",
+     "pos": "K",
      "team": "PIT",
      "inj": null
     },
     {
-     "id": "4983",
-     "name": "DJ Moore",
-     "pos": "WR",
-     "team": "BUF",
+     "id": "3198",
+     "name": "Derrick Henry",
+     "pos": "RB",
+     "team": "BAL",
      "inj": null
     },
     {
@@ -132,20 +142,6 @@
      "pos": "TE",
      "team": "PIT",
      "inj": "Questionable"
-    },
-    {
-     "id": "8183",
-     "name": "Brock Purdy",
-     "pos": "QB",
-     "team": "SF",
-     "inj": "Questionable"
-    },
-    {
-     "id": "9753",
-     "name": "Zach Charbonnet",
-     "pos": "RB",
-     "team": "SEA",
-     "inj": null
     },
     {
      "id": "CHI",
