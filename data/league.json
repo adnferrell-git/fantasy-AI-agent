@@ -13,14 +13,14 @@
      "name": "Brock Purdy",
      "pos": "QB",
      "team": "SF",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "9221",
      "name": "Jahmyr Gibbs",
      "pos": "RB",
      "team": "DET",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13345",
@@ -34,14 +34,14 @@
      "name": "Malik Nabers",
      "pos": "WR",
      "team": "NYG",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "2216",
      "name": "Mike Evans",
      "pos": "WR",
      "team": "SF",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5844",
@@ -85,7 +85,7 @@
      "name": "Marvin Harrison Jr.",
      "pos": "WR",
      "team": "HOU",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "11655",
@@ -141,7 +141,7 @@
      "name": "Pat Freiermuth",
      "pos": "TE",
      "team": "PIT",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "CHI",
@@ -197,7 +197,7 @@
      "name": "Christian Watson",
      "pos": "WR",
      "team": "GB",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5001",
@@ -290,7 +290,7 @@
      "name": "Keenan Allen",
      "pos": "WR",
      "team": "SF",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "2133",
@@ -404,7 +404,7 @@
      "name": "Tre' Harris",
      "pos": "WR",
      "team": "LAC",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12518",
@@ -574,7 +574,7 @@
      "name": "RJ Harvey",
      "pos": "RB",
      "team": "DEN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12517",
@@ -637,7 +637,7 @@
      "name": "Jordan Addison",
      "pos": "WR",
      "team": "MIN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "GB",
@@ -700,14 +700,14 @@
      "name": "Jameson Williams",
      "pos": "WR",
      "team": "DET",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9502",
      "name": "Tank Dell",
      "pos": "WR",
      "team": "HOU",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "13968",
@@ -765,7 +765,7 @@
      "name": "Tee Higgins",
      "pos": "WR",
      "team": "CIN",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "8116",
@@ -814,7 +814,7 @@
      "name": "Jayden Daniels",
      "pos": "QB",
      "team": "WAS",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "9509",
@@ -942,7 +942,7 @@
      "name": "Romeo Doubs",
      "pos": "WR",
      "team": "NE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "9511",
@@ -984,7 +984,7 @@
      "name": "Quinshon Judkins",
      "pos": "RB",
      "team": "CLE",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "11620",
@@ -1049,7 +1049,7 @@
      "name": "Keon Coleman",
      "pos": "WR",
      "team": "BUF",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "4039",
@@ -1175,7 +1175,7 @@
      "name": "Drake London",
      "pos": "WR",
      "team": "ATL",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "6790",
@@ -1473,7 +1473,7 @@
      "name": "DeVonta Smith",
      "pos": "WR",
      "team": "PHI",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12514",
@@ -1531,7 +1531,7 @@
      "name": "Michael Penix Jr.",
      "pos": "QB",
      "team": "ATL",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "11577",
@@ -1559,7 +1559,7 @@
      "name": "Chris Godwin Jr.",
      "pos": "WR",
      "team": "TB",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "4066",
@@ -1608,7 +1608,7 @@
      "name": "Joe Burrow",
      "pos": "QB",
      "team": "CIN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "11584",
@@ -1622,7 +1622,7 @@
      "name": "Ollie Gordon II",
      "pos": "RB",
      "team": "MIA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "6786",
@@ -1657,7 +1657,7 @@
      "name": "Denzel Boston",
      "pos": "WR",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "11792",
@@ -1785,7 +1785,7 @@
      "name": "Josh Jacobs",
      "pos": "RB",
      "team": "GB",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8228",
@@ -1799,7 +1799,7 @@
      "name": "Carnell Tate",
      "pos": "WR",
      "team": "TEN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "2449",
@@ -1850,7 +1850,7 @@
      "name": "Caleb Williams",
      "pos": "QB",
      "team": "CHI",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12185",
