@@ -605,6 +605,13 @@
      "inj": null
     },
     {
+     "id": "6806",
+     "name": "J.K. Dobbins",
+     "pos": "RB",
+     "team": "JAX",
+     "inj": null
+    },
+    {
      "id": "8126",
      "name": "Wan'Dale Robinson",
      "pos": "WR",
@@ -624,13 +631,6 @@
      "pos": "WR",
      "team": "PHI",
      "inj": "IR"
-    },
-    {
-     "id": "9506",
-     "name": "Sean Tucker",
-     "pos": "RB",
-     "team": "TB",
-     "inj": null
     },
     {
      "id": "9756",
