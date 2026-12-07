@@ -1201,6 +1201,13 @@
    ],
    "bench": [
     {
+     "id": "11435",
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "team": "SEA",
+     "inj": null
+    },
+    {
      "id": "11557",
      "name": "Joe Milton",
      "pos": "QB",
@@ -1250,13 +1257,6 @@
      "inj": "IR"
     },
     {
-     "id": "6806",
-     "name": "J.K. Dobbins",
-     "pos": "RB",
-     "team": "FA",
-     "inj": null
-    },
-    {
      "id": "7002",
      "name": "Juwan Johnson",
      "pos": "TE",
@@ -1268,7 +1268,7 @@
      "name": "Rico Dowdle",
      "pos": "RB",
      "team": "PIT",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "7042",
