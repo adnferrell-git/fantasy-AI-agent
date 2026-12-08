@@ -197,6 +197,8 @@ nav{margin-bottom:18px}
 // Shared by the HQ and the page; LS (the league state) is set by the page script below.
 function nowWk(){let s=null;try{s=LS}catch{}return s&&s.league?+s.league.week||0:0}
 function staleWk(b){return !!(b&&b.week&&nowWk()>+b.week)}
+// No game for Aiden this week (out of the playoffs): no lineup to set, start/sit calls don't count.
+function noGame(){let s=null;try{s=LS}catch{}return !!(s&&s.noGame)}
 // When a report was made. Within the last day: "Tue 12:59 AM". Older: "Tue, Nov 17 · 5 days ago", so an old report never looks like today's.
 function reportWhen(made,short){const d=new Date(made);if(!made||isNaN(d))return '';const h=(Date.now()-d)/36e5;
   if(h<20)return d.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
@@ -514,6 +516,7 @@ const PAINT={
   const X=172,MW=W-X-16;g.fillStyle='#1d4ed8';g.font=PXF(17);g.textAlign='left';g.fillText('GAME PLAN',X,40);const st=stamp(b);if(st){g.font=PXF(11);g.fillStyle='#8a9ab3';g.textAlign='right';g.fillText(st,W-14,36)}
   const c=b&&(b.start_sit||[])[0],r=b&&(b.replacements||[])[0];
   if(!b){lines(g,'Waiting on the report…',X,110,MW,18,26,3,'#555');return}
+  if(noGame()){const t='NO GAME · WEEK '+nowWk();let y=lines(g,t,X,96,MW,fitPx(g,t,MW,30,14),38,1,'#1d4ed8');y=lines(g,'No lineup to set this week.',X,y+12,MW,18,24,2,'#333');lines(g,'Dynasty mode: build for next season with waivers and trades.',X,y+14,MW,14,20,3,'#555');return}
   if(staleWk(b)){const t='NEW WEEK '+nowWk();let y=lines(g,t,X,96,MW,fitPx(g,t,MW,34,16),40,1,'#1d4ed8');y=lines(g,'Week '+b.week+' calls are done.',X,y+12,MW,18,24,1,'#333');lines(g,'New start/sit calls come with the next staff report. Check byes and injuries before lock.',X,y+14,MW,14,20,3,'#555');return}
   if(c){const t=up(c.call)+' '+up(c.player);const px=fitPx(g,t,MW,34,16);let y=lines(g,t,X,92,MW,px,px+10,2,c.call==='SIT'?'#e67e22':'#1f9d55');
     if(c.over)y=lines(g,(c.call==='SIT'?'put in ':'over ')+c.over,X,y+10,MW,fitPx(g,'over '+c.over,MW,18,12),24,2,'#333');lines(g,up(c.confidence||'')+' CONFIDENCE',X,Math.min(y+24,H-16),MW,14,18,1,'#1d4ed8');return}
@@ -696,7 +699,7 @@ window.HQ={
   const first=!repKey;repKey=k;REP=b;paintScreens();if(!first)toast('📺 New staff report is up on the wall screens')},
  update(s){
   if(!s)return;const me=(s.teams||[]).find(t=>t.mine);
-  const tr0=REPstate&&(REPstate.scout||[])[0],tr1=(s.scout||[])[0],wk0=REPstate&&REPstate.league&&REPstate.league.week;REPstate=s;if(REP&&((tr0&&tr0.name)!==(tr1&&tr1.name)||wk0!==(s.league&&s.league.week)))paintScreens();
+  const tr0=REPstate&&(REPstate.scout||[])[0],tr1=(s.scout||[])[0],wk0=REPstate&&REPstate.league&&REPstate.league.week;const ng0=!!(REPstate&&REPstate.noGame);REPstate=s;if(REP&&((tr0&&tr0.name)!==(tr1&&tr1.name)||wk0!==(s.league&&s.league.week)||ng0!==!!s.noGame))paintScreens();
   if(!SBD)board.querySelector('span').textContent=`WK ${s.league?s.league.week:'--'} · ${me?me.record:'--'}`;
   const was=alertOn;alertOn=!!(s.alerts&&s.alerts.length);
   if(alertOn&&!was)s.alerts.forEach(a=>toast(a.empty?`🚨 Nobody is starting at ${a.pos}`:`🚨 ${a.name} is ${a.status}`,'bad'));
@@ -855,7 +858,7 @@ const HIST={};
 const clip=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s};
 function greet(k){const b=REP||{},st=REPstate||{},mine=TASKS.filter(x=>x.k===k&&!x.done).map(x=>strip(x.html));
   const todo=mine.length?` On your list from me: ${mine.join('; ')}.`:'';
-  if(k==='hc'){const c=(b.start_sit||[])[0],r=(b.replacements||[])[0];let s=staleWk(b)?`New week, boss. My week ${b.week} calls are done, the week ${nowWk()} start/sit comes with the next report. Check byes and injuries before lock.`:c?`Boss. ${c.call} ${c.player}${c.over?(c.call==='SIT'?', put in ':' over ')+c.over:''}. ${clip(c.why,200)}`:r?`${r.out} can't go. Put ${r.in} in. ${clip(r.why,160)}`:'Lineup is set, boss. Nothing to change this week.';
+  if(k==='hc'){const c=(b.start_sit||[])[0],r=(b.replacements||[])[0];let s=noGame()?`No game for us in week ${nowWk()}, boss, so there's no lineup to set. Let's build for next season: the Scout and the Analyst have the moves.`:staleWk(b)?`New week, boss. My week ${b.week} calls are done, the week ${nowWk()} start/sit comes with the next report. Check byes and injuries before lock.`:c?`Boss. ${c.call} ${c.player}${c.over?(c.call==='SIT'?', put in ':' over ')+c.over:''}. ${clip(c.why,200)}`:r?`${r.out} can't go. Put ${r.in} in. ${clip(r.why,160)}`:'Lineup is set, boss. Nothing to change this week.';
     const nl=nextLock(st);if(nl)s+=` ${nl.part?'Next players lock':'Lineup locks'} ${new Date(nl.at).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})}.`;return s+todo}
   if(k==='sc'){const w=(b.waivers||[])[0],d=(b.drops||[])[0],tr=(st.scout||[])[0];return (w?`Got one for you. Add ${w.add}, drop ${w.drop}. ${clip(w.why,200)}`:d?`Make room: drop ${d.player}${d.add?' and grab '+d.add:''}. ${clip(d.why,160)}`:`Wire's quiet. Your bench beats it.${tr?' I\'m watching '+tr.name+' though.':''}`)+todo}
   if(k==='an'){const t=(b.trades||[])[0];return (t?`Top idea: send ${t.to} ${(t.give||[]).join(' + ')} for ${(t.get||[]).join(' + ')}${t.gain?', about '+t.gain+' pts a week':''}. ${clip(t.why,200)}`:'Roster is maxed. No trade makes you better right now.')+todo}
@@ -1061,7 +1064,7 @@ function backups(alerts,b){const used=new Set(),out={},rp=a=>(b.replacements||[]
   alerts.forEach(a=>{const r=rp(a);if(r&&r.in&&!q(a)){out[a.name]=r.in;used.add(r.in)}});
   [...alerts.filter(a=>!q(a)),...alerts.filter(q)].forEach(a=>{if(a.name in out)return;const r=rp(a),nm=[...(r&&r.in?[r.in]:[]),...(a.replacements||[])].find(x=>!used.has(x));out[a.name]=nm||null;if(nm)used.add(nm)});
   return out}
-function todos(){const s=LS,b0=LB||{},b=staleWk(b0)?{...b0,replacements:[]}:b0;if(!s)return;const it={hc:[],sc:[],an:[],mg:[]};
+function todos(){const s=LS,b0=LB||{},b=staleWk(b0)||noGame()?{...b0,replacements:[]}:b0;if(!s)return;const it={hc:[],sc:[],an:[],mg:[]};
  {const nl=nextLock(s);if(nl)it.hc.push(`${nl.part?'Set the rest of your lineup':'Lock lineup'} before ${nl.player} kicks off (${new Date(nl.at).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})})`)}
  const bk=backups(s.alerts||[],b);(s.alerts||[]).forEach(a=>{const rp=(b.replacements||[]).find(x=>x.out===a.name),nm=bk[a.name];if(a.empty){it.hc.push(`Fill your empty ${a.pos} spot with ${nm||'a waiver pickup'}`);if(!a.replacements.length){const tr=(s.scout||[]).find(p=>fitsSlot(a.pos,p.pos));it.sc.push(`Find a player for your empty ${a.pos} spot${tr?' (trending: '+tr.name+')':''}`)}return}if(a.status==='Questionable'){it.hc.push(`Check ${a.name} (Questionable) before kickoff, backup: ${nm||(a.replacements.length?'none left on bench':'none on bench')}`);return}it.hc.push(rp&&rp.fix==='TRADE'&&rp.trade_ref?`Fix ${a.name} (${a.status}) with the trade to ${rp.trade_ref}, stopgap: ${nm||'a waiver pickup'}`:`Replace ${a.name} (${a.status}) with ${nm||'a waiver pickup'}`);if(!a.replacements.length){const tr=(s.scout||[]).find(p=>p.pos===a.pos);it.sc.push(`Find a healthy ${a.pos} on waivers${tr?' (trending: '+tr.name+')':''}`)}});
  if(LB&&!LB.error){(b.waivers||[]).slice(0,3).forEach(w=>it.sc.push(`Add ${w.add}, drop ${w.drop}`));(b.drops||[]).slice(0,3).forEach(d=>it.sc.push(d.add?`Add ${d.add}, drop ${d.player}`:`Drop ${d.player} to make room for the ${d.for_trade||''} trade`))}else{(s.scout||[]).slice(0,3).forEach(p=>it.sc.push(`Check waivers: ${p.name} (${p.pos}, ${p.team})`))}
@@ -1074,9 +1077,9 @@ const FLEXPOS={FLEX:['RB','WR','TE'],SUPER_FLEX:['QB','RB','WR','TE'],REC_FLEX:[
 const SI={hc:['🏈','Head Coach'],sc:['🎬','Scout'],an:['📚','Analyst'],mg:['📞','Manager']},HARD=['Out','IR','PUP','Sus','Doubtful'];
 const when=d=>new Date(d).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});
 // The next starter still to kick off (Sleeper locks each player at his own kickoff); part = some starters already locked.
-function nextLock(s){const l=s&&s.lock;if(!l)return null;const n=new Date(l.at)>Date.now()?l:l.next&&new Date(l.next.at)>Date.now()?l.next:null;return n?{...n,part:n!==l}:null}
+function nextLock(s){const l=s&&s.lock;if(!l||s.noGame)return null;const n=new Date(l.at)>Date.now()?l:l.next&&new Date(l.next.at)>Date.now()?l.next:null;return n?{...n,part:n!==l}:null}
 const inT=ms=>{const m=Math.max(0,Math.floor(ms/6e4));return m>=1440?Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h':m>=60?Math.floor(m/60)+'h '+m%60+'m':m+'m'};
-function todayItems(){const s=LS,b0=(LB&&!LB.error?LB:LR)||{},old=!!(s&&s.league&&b0.week&&+s.league.week>+b0.week),b=old?{...b0,start_sit:[],replacements:[]}:b0,out=[],add=(k,id,html,pri,tag)=>out.push({k,id,html,pri,tag});
+function todayItems(){const s=LS,b0=(LB&&!LB.error?LB:LR)||{},old=!!(s&&s.league&&b0.week&&+s.league.week>+b0.week)||!!(s&&s.noGame),b=old?{...b0,start_sit:[],replacements:[]}:b0,out=[],add=(k,id,html,pri,tag)=>out.push({k,id,html,pri,tag});
   const alerts=(s&&s.alerts)||[],hurt=new Set(alerts.map(a=>a.name));
   // 1. hurt or bye starters to swap out
   const bk=backups(alerts,b);
@@ -1103,7 +1106,7 @@ function todayItems(){const s=LS,b0=(LB&&!LB.error?LB:LR)||{},old=!!(s&&s.league
   return out.sort((x,y)=>(!!done[x.id]-!!done[y.id])||x.pri-y.pri)}
 window.toggleTask=id=>{done[id]=!done[id];try{localStorage.setItem('done',JSON.stringify(done))}catch{}renderToday();todos()};
 function renderToday(){const el=$('#tlist');if(!el||(!LS&&!LB&&!LR))return;const all=todayItems();try{window.HQ&&HQ.tasks&&HQ.tasks(all.map(x=>({...x,done:!!done[x.id]})))}catch(e){console.error(e)}const open=all.filter(x=>!done[x.id]).length,it=all.slice(0,5);
-  $('#tsum').textContent=open?`${open} thing${open>1?'s':''} to do${LS?' · Week '+LS.league.week:''}`:`All caught up${LS?' · Week '+LS.league.week:''}`;
+  const wl=LS?' · Week '+LS.league.week+(LS.noGame?' · no game':''):'';$('#tsum').textContent=open?`${open} thing${open>1?'s':''} to do${wl}`:`All caught up${wl}`;
   el.innerHTML=it.length?it.map(x=>`<li class="ti ${done[x.id]?'done':''}" data-k="${x.k}"><span class="ic" title="${SI[x.k][1]}">${SI[x.k][0]}</span><span class="tx">${x.html}</span>${x.tag?`<span class="tag ${x.tag==='SOON'?'soon':''}">${x.tag}</span>`:''}<input type="checkbox" data-t="${esc(x.id)}" ${done[x.id]?'checked':''} title="Mark done"></li>`).join('')+(open?'':'<li class="tclear"><b>✅ All clear.</b> <span class="mu">The staff has nothing else for you right now.</span></li>')
     :'<li class="tclear"><b>✅ All clear.</b> <span class="mu">Nothing urgent today. Enjoy the games.</span></li>'}
 let showAll=false;try{showAll=localStorage.getItem('seeAll')==='1'}catch{}
@@ -1117,7 +1120,7 @@ async function askCoach(){const q=$('#q').value.trim();if(!q)return;$('#ans').te
 $('#go').onclick=askCoach;$('#q').onkeydown=e=>{if(e.key==='Enter')askCoach()};
 async function state(){try{
   const s=await(await fetch('/api/state')).json();if(s.error)return;const first=!LS;LS=s;if(first&&(LR||LB)){report();brief()}try{window.HQ&&HQ.update(s)}catch(e){console.error(e)}
-  let lk='';if(s.lock){const nl=nextLock(s);if(nl){lk=` · ${nl.part?'Next lock':'Lineup locks'} in ${inT(new Date(nl.at)-Date.now())} (${nl.player})`}else lk=' · Lineup locked'}
+  let lk='';if(s.noGame)lk=' · No game this week';else if(s.lock){const nl=nextLock(s);if(nl){lk=` · ${nl.part?'Next lock':'Lineup locks'} in ${inT(new Date(nl.at)-Date.now())} (${nl.player})`}else lk=' · Lineup locked'}
   $('#meta').textContent=`Week ${s.league.week} · ${s.me}${lk} · updated ${new Date(s.updated).toLocaleTimeString()}`;
   renderAlert();
   document.title=(s.alerts&&s.alerts.length?'(!) ':'')+'THE DYNASTY · Front Office';
@@ -1137,9 +1140,10 @@ async function state(){try{
 let greeted=false;const T0=Date.now();
 // The welcome box. Waits for the league (up to 8s) so it knows if the report is from an older week,
 // and then says the old start/sit calls are done instead of reading last week's report out loud.
-function greetText(b){let r=b.report||'';const w=reportWhen(b.made);if(w)r=r.replace(/^\(Staff report from [^)]*\)/,`(Staff report from ${w})`);if(!staleWk(b))return r;
+function greetText(b){let r=b.report||'';const w=reportWhen(b.made);if(w)r=r.replace(/^\(Staff report from [^)]*\)/,`(Staff report from ${w})`);if(!staleWk(b)&&!noGame())return r;
   const pre=(r.match(/^\([^)]*\)\s*/)||[''])[0];let top=[];
   try{top=todayItems().filter(x=>!done[x.id]).slice(0,2).map(x=>{const d=document.createElement('div');d.innerHTML=x.html;return d.textContent.replace(/\s+/g,' ').trim().replace(/[.\s]+$/,'')})}catch{}
+  if(noGame())return `${pre}No game for you in Week ${nowWk()}, boss, so there's no lineup to set this week. Dynasty mode: the staff is building for next season.`+(top.length?` On your list: ${top.join('; ')}.`:' Nothing urgent on your list.');
   return `${pre}New week, boss. That report was for Week ${b.week}, so its start/sit calls are done. Week ${nowWk()} calls come with the next staff report${LR&&LR.paused?" (it's paused right now, see the note under the HQ)":''}. Until then, check byes and injuries before lock.`+(top.length?` Still on your list: ${top.join('; ')}.`:'')}
 function sayHi(){const b=LB;if(greeted||!b||b.error)return;if(!LS&&Date.now()-T0<8e3){setTimeout(sayHi,1e3);return}
   type($('#say'),greetText(b));greeted=true}
@@ -1147,12 +1151,13 @@ async function brief(){try{
   const b=await(await fetch('/api/brief')).json();LB=b;renderAlert();todos();if(!b.error)report();
   if(b.error){if(!greeted){$('#say').textContent=b.error;greeted=true}return}
   sayHi()
-  $('#ss').innerHTML=(staleWk(b)?`<div class="mu" style="margin-bottom:8px">These are last report's Week ${esc(b.week)} calls. Week ${nowWk()} calls come with the next staff report.</div>`:'')+(b.start_sit||[]).map(x=>`<div class="item"><span class="call ${esc(x.call)}">${esc(x.call)}</span> <b>${esc(x.player)}</b>${x.over?` <span class="mu">${x.call==='SIT'?'→ put in':'over'}</span> <b>${esc(x.over)}</b>`:''} <span class="mu">${esc(x.confidence||'')} confidence${x.boom_chance&&!/^n\/?a/i.test(x.boom_chance)?' · boom chance '+esc(x.boom_chance):''}</span><div class="mu">${esc(x.why)}</div><button class="ghost more" data-q="${esc('Explain in detail why I should '+x.call+' '+x.player+' this week.')}">Tell me more</button><div class="long mu"></div></div>`).join('')||(b.report?'<div class="okset">✅ Your lineup is already the best it can be. No changes this week.</div>':'No calls yet.');
+  $('#ss').innerHTML=noGame()?`<div class="okset">No game for you in Week ${nowWk()}, so there's no lineup to set. Start/sit calls are back when you have a game.</div>`:(staleWk(b)?`<div class="mu" style="margin-bottom:8px">These are last report's Week ${esc(b.week)} calls. Week ${nowWk()} calls come with the next staff report.</div>`:'')+(b.start_sit||[]).map(x=>`<div class="item"><span class="call ${esc(x.call)}">${esc(x.call)}</span> <b>${esc(x.player)}</b>${x.over?` <span class="mu">${x.call==='SIT'?'→ put in':'over'}</span> <b>${esc(x.over)}</b>`:''} <span class="mu">${esc(x.confidence||'')} confidence${x.boom_chance&&!/^n\/?a/i.test(x.boom_chance)?' · boom chance '+esc(x.boom_chance):''}</span><div class="mu">${esc(x.why)}</div><button class="ghost more" data-q="${esc('Explain in detail why I should '+x.call+' '+x.player+' this week.')}">Tell me more</button><div class="long mu"></div></div>`).join('')||(b.report?'<div class="okset">✅ Your lineup is already the best it can be. No changes this week.</div>':'No calls yet.');
   $('#bd').innerHTML=((b.team_breakdown||[]).map(g=>`<div class="row"><span><span class="grade g${esc(String(g.grade||'').charAt(0))}">${esc(g.grade||'')}</span><b>${esc(g.group)}</b></span><span class="mu" style="flex:1;margin-left:12px">${esc(g.note||'')}</span></div>`).join('')+((b.plan||[]).length?'<div class="sec">PLAN TO GO ELITE</div>'+b.plan.map((p,i)=>`<div class="mu">${i+1}. ${esc(p)}</div>`).join(''):''))||'The next staff report will include a full breakdown.';
   $('#trn').textContent=(b.trades||[]).length?'('+b.trades.length+')':'';
   $('#tr').innerHTML=(b.trades||[]).map((x,i)=>`<div class="item"><b>#${i+1} · To ${esc(x.to)}</b>${x.gain?` <span class="gain">${esc(x.gain)} pts/wk</span>`:''}${x.upgrades?` <span class="mu">· upgrades ${esc(x.upgrades)}</span>`:''}<div>Get: <b>${esc((x.get||[]).join(', '))}</b> <span class="mu">${esc(x.confidence||'')} confidence</span></div><div>Give: ${esc((x.give||[]).join(', '))}</div>${x.their_need||x.value_check?`<div class="mu">${x.their_need?`Fills their need: ${esc(x.their_need)}`:''}${x.their_need&&x.value_check?' · ':''}${x.value_check?`Value: ${esc(x.value_check)} PPR/g`:''}</div>`:''}${x.opener?`<div class="mu">1. Opener: ${esc(x.opener)}</div>`:''}${x.fallback?`<div class="mu">2. If he pushes back: ${esc(x.fallback)}</div>`:''}${x.drop_after?`<div class="mu">If roster is full, drop: ${esc(x.drop_after)}</div>`:''}${x.text?`<div class="mu">Text: "${esc(x.text)}" <button class="ghost more cp" data-c="${esc(x.text)}">Copy</button></div>`:''}<div class="mu">${esc(x.why)}</div><button class="ghost more" data-q="${esc('Break down this trade in detail. I give '+(x.give||[]).join(', ')+' and get '+(x.get||[]).join(', ')+' with '+x.to+'. Why does it help me, and why would they accept?')}">Break it down</button><div class="long mu"></div></div>`).join('')||(b.report?'✅ No trade left that makes your team better. The roster is maxed out.':'No offers right now.');
   $('#wv').innerHTML=((b.waivers||[]).map(w=>`<div class="item"><b>Add ${esc(w.add)}</b> · drop ${esc(w.drop)} <span class="mu">${esc(w.confidence||'')} confidence</span><div class="mu">${esc(w.why)}</div></div>`).join('')+(b.drops||[]).map(d=>`<div class="item"><b>${d.add?`Add ${esc(d.add)}`:'Make room'}</b> · drop ${esc(d.player)}${!d.add&&d.for_trade?` <span class="mu">for the trade to ${esc(d.for_trade)}</span>`:''}<div class="mu">${esc(d.why)}</div></div>`).join(''))||'No pickups or drops worth making right now.';
-  const c=!staleWk(b)&&(b.start_sit||[])[0],t=(b.trades||[])[0];
+  const c=!staleWk(b)&&!noGame()&&(b.start_sit||[])[0],t=(b.trades||[])[0];
+  if(noGame())$('#r-hc').textContent='No game this week';
   if(c)$('#r-hc').textContent=`${c.call}: ${c.player}`;
   if(t){$('#r-an').textContent=`${b.trades.length} trade ideas on the board`;$('#r-mg').textContent=`On the phone with ${t.to}`}
 }catch(e){}}
@@ -1162,7 +1167,7 @@ function renderPause(b){const el=$('#tpause');if(!el)return;const p=b.paused,mv=
   const why={credits:'Anthropic credits ran out. Add credits and it restarts by itself.',key:'Anthropic refused the API key. Check the key on GitHub.'}[p.kind]||'The last runs hit an error. It keeps retrying.';
   el.textContent=`⚠ Staff report paused, these calls are from ${when}. ${why}${gone}`}
 async function report(){try{const b=await(await fetch('/api/report')).json();if(b.error)return;LR=b;renderPause(b);renderToday();if(window.HQ)HQ.report(b);
-  const c=!staleWk(b)&&(b.start_sit||[])[0],r=!staleWk(b)&&(b.replacements||[])[0];$('#r-hc').textContent=staleWk(b)?`Week ${nowWk()} calls coming`:c?`${c.call}: ${c.player}`:r?`Swap in ${r.in} for ${r.out}`:'Lineup is set';
+  const c=!staleWk(b)&&(b.start_sit||[])[0],r=!staleWk(b)&&(b.replacements||[])[0];$('#r-hc').textContent=noGame()?'No game this week':staleWk(b)?`Week ${nowWk()} calls coming`:c?`${c.call}: ${c.player}`:r?`Swap in ${r.in} for ${r.out}`:'Lineup is set';
   const t=(b.trades||[])[0];if(t){$('#r-an').textContent=`Target: ${(t.get||[]).join(', ')}`;$('#r-mg').textContent=`Texting ${t.to}`}}catch(e){}}
 document.addEventListener('click',e=>{const c=e.target.closest('.cp');if(!c)return;try{navigator.clipboard.writeText(c.dataset.c);c.textContent='Copied'}catch{c.textContent='Copy failed'}});
 document.addEventListener('click',async e=>{const b=e.target.closest('.more:not(.cp)');if(!b)return;const o=b.nextElementSibling;o.textContent='Coach is breaking it down…';try{const r=await(await fetch('/api/ask',{method:'POST',body:JSON.stringify({q:b.dataset.q})})).json();o.textContent=r.answer}catch{o.textContent='Lost the connection.'}});
