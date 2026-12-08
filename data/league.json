@@ -37,11 +37,8 @@
      "inj": null
     },
     {
-     "id": "2216",
-     "name": "Mike Evans",
-     "pos": "WR",
-     "team": "SF",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "5844",
@@ -51,11 +48,8 @@
      "inj": null
     },
     {
-     "id": "4983",
-     "name": "DJ Moore",
-     "pos": "WR",
-     "team": "BUF",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "9753",
@@ -95,17 +89,24 @@
      "inj": "IR"
     },
     {
+     "id": "12501",
+     "name": "Matthew Golden",
+     "pos": "WR",
+     "team": "GB",
+     "inj": "Questionable"
+    },
+    {
+     "id": "12506",
+     "name": "Harold Fannin Jr.",
+     "pos": "TE",
+     "team": "CLE",
+     "inj": null
+    },
+    {
      "id": "12522",
      "name": "Cam Ward",
      "pos": "QB",
      "team": "TEN",
-     "inj": null
-    },
-    {
-     "id": "12533",
-     "name": "Jacory Croskey-Merritt",
-     "pos": "RB",
-     "team": "WAS",
      "inj": null
     },
     {
@@ -128,13 +129,6 @@
      "pos": "RB",
      "team": "BAL",
      "inj": null
-    },
-    {
-     "id": "5872",
-     "name": "Deebo Samuel Sr.",
-     "pos": "WR",
-     "team": "SF",
-     "inj": "Out"
     },
     {
      "id": "7600",
@@ -831,11 +825,8 @@
      "inj": null
     },
     {
-     "id": "12501",
-     "name": "Matthew Golden",
-     "pos": "WR",
-     "team": "GB",
-     "inj": "Questionable"
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "8144",
@@ -845,11 +836,8 @@
      "inj": null
     },
     {
-     "id": "12506",
-     "name": "Harold Fannin Jr.",
-     "pos": "TE",
-     "team": "CLE",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "9500",
@@ -882,25 +870,11 @@
    ],
    "bench": [
     {
-     "id": "10222",
-     "name": "Jayden Reed",
-     "pos": "WR",
-     "team": "GB",
-     "inj": "IR"
-    },
-    {
      "id": "11604",
      "name": "Brock Bowers",
      "pos": "TE",
      "team": "LV",
      "inj": "Out"
-    },
-    {
-     "id": "11630",
-     "name": "Roman Wilson",
-     "pos": "WR",
-     "team": "PIT",
-     "inj": null
     },
     {
      "id": "12481",
@@ -917,10 +891,24 @@
      "inj": null
     },
     {
-     "id": "13305",
-     "name": "Mike Washington Jr.",
+     "id": "12533",
+     "name": "Jacory Croskey-Merritt",
      "pos": "RB",
-     "team": "LV",
+     "team": "WAS",
+     "inj": null
+    },
+    {
+     "id": "2216",
+     "name": "Mike Evans",
+     "pos": "WR",
+     "team": "SF",
+     "inj": null
+    },
+    {
+     "id": "4983",
+     "name": "DJ Moore",
+     "pos": "WR",
+     "team": "BUF",
      "inj": null
     },
     {
@@ -936,6 +924,13 @@
      "pos": "K",
      "team": "NYJ",
      "inj": null
+    },
+    {
+     "id": "5872",
+     "name": "Deebo Samuel Sr.",
+     "pos": "WR",
+     "team": "SF",
+     "inj": "Out"
     },
     {
      "id": "8121",
