@@ -1305,10 +1305,10 @@
    "record": "7-6",
    "starters": [
     {
-     "id": "7523",
-     "name": "Trevor Lawrence",
+     "id": "12524",
+     "name": "Shedeur Sanders",
      "pos": "QB",
-     "team": "JAX",
+     "team": "CLE",
      "inj": null
     },
     {
@@ -1326,10 +1326,10 @@
      "inj": null
     },
     {
-     "id": "13296",
-     "name": "Caleb Douglas",
+     "id": "9997",
+     "name": "Zay Flowers",
      "pos": "WR",
-     "team": "MIA",
+     "team": "BAL",
      "inj": null
     },
     {
@@ -1347,19 +1347,35 @@
      "inj": null
     },
     {
-     "id": "8172",
-     "name": "Greg Dulcich",
-     "pos": "TE",
+     "id": "6813",
+     "name": "Jonathan Taylor",
+     "pos": "RB",
+     "team": "IND",
+     "inj": null
+    },
+    {
+     "id": "13296",
+     "name": "Caleb Douglas",
+     "pos": "WR",
      "team": "MIA",
      "inj": null
     },
     {
-     "id": "11834",
-     "name": "Devaughn Vele",
-     "pos": "WR",
-     "team": "NO",
+     "id": "2020",
+     "name": "Cairo Santos",
+     "pos": "K",
+     "team": "CHI",
      "inj": null
     },
+    {
+     "id": "CLE",
+     "name": "Cleveland Browns",
+     "pos": "DEF",
+     "team": "CLE",
+     "inj": null
+    }
+   ],
+   "bench": [
     {
      "id": "11533",
      "name": "Brandon Aubrey",
@@ -1367,15 +1383,6 @@
      "team": "DAL",
      "inj": null
     },
-    {
-     "id": "SF",
-     "name": "San Francisco 49ers",
-     "pos": "DEF",
-     "team": "SF",
-     "inj": null
-    }
-   ],
-   "bench": [
     {
      "id": "11583",
      "name": "Jonathon Brooks",
@@ -1398,6 +1405,13 @@
      "inj": null
     },
     {
+     "id": "11834",
+     "name": "Devaughn Vele",
+     "pos": "WR",
+     "team": "NO",
+     "inj": null
+    },
+    {
      "id": "12487",
      "name": "Terrance Ferguson",
      "pos": "TE",
@@ -1405,24 +1419,10 @@
      "inj": "IR"
     },
     {
-     "id": "12524",
-     "name": "Shedeur Sanders",
-     "pos": "QB",
-     "team": "CLE",
-     "inj": null
-    },
-    {
      "id": "13330",
      "name": "Kenyon Sadiq",
      "pos": "TE",
      "team": "NYJ",
-     "inj": null
-    },
-    {
-     "id": "2020",
-     "name": "Cairo Santos",
-     "pos": "K",
-     "team": "CHI",
      "inj": null
     },
     {
@@ -1433,10 +1433,10 @@
      "inj": null
     },
     {
-     "id": "6813",
-     "name": "Jonathan Taylor",
-     "pos": "RB",
-     "team": "IND",
+     "id": "7523",
+     "name": "Trevor Lawrence",
+     "pos": "QB",
+     "team": "JAX",
      "inj": null
     },
     {
@@ -1447,17 +1447,17 @@
      "inj": "IR"
     },
     {
-     "id": "9997",
-     "name": "Zay Flowers",
-     "pos": "WR",
-     "team": "BAL",
+     "id": "8172",
+     "name": "Greg Dulcich",
+     "pos": "TE",
+     "team": "MIA",
      "inj": null
     },
     {
-     "id": "CLE",
-     "name": "Cleveland Browns",
+     "id": "SF",
+     "name": "San Francisco 49ers",
      "pos": "DEF",
-     "team": "CLE",
+     "team": "SF",
      "inj": null
     }
    ]
