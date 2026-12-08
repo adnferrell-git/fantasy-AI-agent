@@ -59,11 +59,8 @@
      "inj": null
     },
     {
-     "id": "3678",
-     "name": "Wil Lutz",
-     "pos": "K",
-     "team": "DEN",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "CIN",
@@ -74,6 +71,13 @@
     }
    ],
    "bench": [
+    {
+     "id": "11579",
+     "name": "Audric Estime",
+     "pos": "RB",
+     "team": "NO",
+     "inj": null
+    },
     {
      "id": "11628",
      "name": "Marvin Harrison Jr.",
@@ -110,6 +114,13 @@
      "inj": null
     },
     {
+     "id": "1264",
+     "name": "Justin Tucker",
+     "pos": "K",
+     "team": "KC",
+     "inj": null
+    },
+    {
      "id": "13298",
      "name": "KC Concepcion Jr.",
      "pos": "WR",
@@ -128,6 +139,13 @@
      "name": "Derrick Henry",
      "pos": "RB",
      "team": "BAL",
+     "inj": null
+    },
+    {
+     "id": "4972",
+     "name": "Mason Rudolph",
+     "pos": "QB",
+     "team": "PIT",
      "inj": null
     },
     {
@@ -485,17 +503,17 @@
      "inj": null
     },
     {
-     "id": "10219",
-     "name": "Chris Rodriguez Jr.",
+     "id": "12489",
+     "name": "RJ Harvey",
      "pos": "RB",
-     "team": "JAX",
+     "team": "DEN",
      "inj": null
     },
     {
-     "id": "8132",
-     "name": "Tyler Allgeier",
+     "id": "8155",
+     "name": "Breece Hall",
      "pos": "RB",
-     "team": "ARI",
+     "team": "NYJ",
      "inj": null
     },
     {
@@ -513,10 +531,10 @@
      "inj": null
     },
     {
-     "id": "8130",
-     "name": "Trey McBride",
+     "id": "9484",
+     "name": "Tucker Kraft",
      "pos": "TE",
-     "team": "ARI",
+     "team": "GB",
      "inj": null
     },
     {
@@ -527,11 +545,11 @@
      "inj": null
     },
     {
-     "id": "9484",
-     "name": "Tucker Kraft",
-     "pos": "TE",
-     "team": "GB",
-     "inj": null
+     "id": "9756",
+     "name": "Jordan Addison",
+     "pos": "WR",
+     "team": "MIN",
+     "inj": "Questionable"
     },
     {
      "id": "12961",
@@ -557,18 +575,18 @@
      "inj": null
     },
     {
+     "id": "10219",
+     "name": "Chris Rodriguez Jr.",
+     "pos": "RB",
+     "team": "JAX",
+     "inj": null
+    },
+    {
      "id": "11564",
      "name": "Drake Maye",
      "pos": "QB",
      "team": "NE",
      "inj": "Out"
-    },
-    {
-     "id": "12489",
-     "name": "RJ Harvey",
-     "pos": "RB",
-     "team": "DEN",
-     "inj": null
     },
     {
      "id": "12517",
@@ -613,10 +631,17 @@
      "inj": "IR"
     },
     {
-     "id": "8155",
-     "name": "Breece Hall",
+     "id": "8130",
+     "name": "Trey McBride",
+     "pos": "TE",
+     "team": "ARI",
+     "inj": null
+    },
+    {
+     "id": "8132",
+     "name": "Tyler Allgeier",
      "pos": "RB",
-     "team": "NYJ",
+     "team": "ARI",
      "inj": null
     },
     {
@@ -625,13 +650,6 @@
      "pos": "WR",
      "team": "PHI",
      "inj": "IR"
-    },
-    {
-     "id": "9756",
-     "name": "Jordan Addison",
-     "pos": "WR",
-     "team": "MIN",
-     "inj": "Questionable"
     },
     {
      "id": "GB",
@@ -1159,10 +1177,10 @@
      "inj": null
     },
     {
-     "id": "12502",
-     "name": "Gunnar Helm",
+     "id": "2505",
+     "name": "Darren Waller",
      "pos": "TE",
-     "team": "TEN",
+     "team": "CAR",
      "inj": null
     },
     {
@@ -1187,10 +1205,10 @@
      "inj": null
     },
     {
-     "id": "BUF",
-     "name": "Buffalo Bills",
+     "id": "LV",
+     "name": "Las Vegas Raiders",
      "pos": "DEF",
-     "team": "BUF",
+     "team": "LV",
      "inj": null
     }
    ],
@@ -1231,13 +1249,6 @@
      "inj": null
     },
     {
-     "id": "2505",
-     "name": "Darren Waller",
-     "pos": "TE",
-     "team": "CAR",
-     "inj": null
-    },
-    {
      "id": "3271",
      "name": "Tyler Higbee",
      "pos": "TE",
@@ -1269,6 +1280,20 @@
      "id": "7042",
      "name": "Tyler Bass",
      "pos": "K",
+     "team": "BUF",
+     "inj": null
+    },
+    {
+     "id": "8111",
+     "name": "Cade Otton",
+     "pos": "TE",
+     "team": "TB",
+     "inj": null
+    },
+    {
+     "id": "BUF",
+     "name": "Buffalo Bills",
+     "pos": "DEF",
      "team": "BUF",
      "inj": null
     }
@@ -1366,6 +1391,13 @@
      "inj": null
     },
     {
+     "id": "11729",
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "team": "DET",
+     "inj": null
+    },
+    {
      "id": "12487",
      "name": "Terrance Ferguson",
      "pos": "TE",
@@ -1378,13 +1410,6 @@
      "pos": "QB",
      "team": "CLE",
      "inj": null
-    },
-    {
-     "id": "12529",
-     "name": "TreVeyon Henderson",
-     "pos": "RB",
-     "team": "NE",
-     "inj": "IR"
     },
     {
      "id": "13330",
@@ -1408,13 +1433,6 @@
      "inj": null
     },
     {
-     "id": "4981",
-     "name": "Calvin Ridley",
-     "pos": "WR",
-     "team": "TEN",
-     "inj": null
-    },
-    {
      "id": "6813",
      "name": "Jonathan Taylor",
      "pos": "RB",
@@ -1433,6 +1451,13 @@
      "name": "Zay Flowers",
      "pos": "WR",
      "team": "BAL",
+     "inj": null
+    },
+    {
+     "id": "CLE",
+     "name": "Cleveland Browns",
+     "pos": "DEF",
+     "team": "CLE",
      "inj": null
     }
    ]
