@@ -1659,11 +1659,11 @@
      "inj": "Questionable"
     },
     {
-     "id": "6786",
-     "name": "CeeDee Lamb",
+     "id": "8180",
+     "name": "Jalen Nailor",
      "pos": "WR",
-     "team": "DAL",
-     "inj": "Questionable"
+     "team": "LV",
+     "inj": null
     },
     {
      "id": "7547",
@@ -1759,6 +1759,13 @@
      "inj": "IR"
     },
     {
+     "id": "6786",
+     "name": "CeeDee Lamb",
+     "pos": "WR",
+     "team": "DAL",
+     "inj": "Questionable"
+    },
+    {
      "id": "7812",
      "name": "Simi Fehoko",
      "pos": "WR",
@@ -1770,13 +1777,6 @@
      "name": "Evan McPherson",
      "pos": "K",
      "team": "CIN",
-     "inj": null
-    },
-    {
-     "id": "8180",
-     "name": "Jalen Nailor",
-     "pos": "WR",
-     "team": "LV",
      "inj": null
     },
     {
