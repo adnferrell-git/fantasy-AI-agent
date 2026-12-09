@@ -473,6 +473,25 @@ const TREES=[[-18,-12],[18,-12],[-46,-10],[-47,-3],[-46,5],[-45,11],[-24,-12],[-
  .forEach(([x,z],i)=>{v(x,0,z,.5,1.4,.5,'#6b4423');v(x,1.4,z,2.2,1.6,2.2,i%2?'#2d7a3a':'#327f3c');v(x,3,z,1.4,1,1.4,i%3?'#3a9447':'#2f8a40');
   if(WINTER){v(x,3,z,2.26,.13,2.26,'#eef3fb');v(x,4,z,1.48,.16,1.48,'#f4f8ff');v(x+(i%2?.35:-.35),4.16,z+(i%3?.2:-.25),.7,.1,.6,'#f4f8ff')}});   // snow caps in winter
 v(-16.5,0,4,.18,7,.18,'#cccccc');v(-16.5,7,4,.3,.3,.3,'#ffd23f',.6);
+// ---- holiday lights: Dec 1 - Jan 6 (?lights=1 to preview any day, ?lights=0 to turn off) ----
+// strings of bulbs on the hallway roofline, the atrium ring and the tower roof, plus a lit tree on the lawn; the bulbs are drawn each frame so they can chase and twinkle
+const HOLI=(q=>{const d=new Date(),m=d.getMonth();return q==='1'||(q!=='0'&&(m===11||(m===0&&d.getDate()<=6)))})(new URLSearchParams(location.search).get('lights'));
+const BULBS=[],BCOL=[[1,.16,.16],[.15,.9,.3],[1,.78,.12],[.25,.55,1],[1,.45,.1]],XT=-9,ZT=10.6,TT=[3.4,2.75,2.1,1.5,.9];
+if(HOLI){let n=0;const bulb=(x,y,z,s,tw)=>BULBS.push({x,y,z,s,tw,i:n,c:BCOL[n++%5],ph:Math.random()*6.3});
+  // hallway front roofline (the atrium covers the middle)
+  [[-14.5,-3.7],[3.7,14.5]].forEach(([a,b])=>{v((a+b)/2,F+3.57,2.7,b-a,.04,.04,'#1d3b22');for(let x=a+.2;x<b;x+=.62)bulb(x,F+3.38-.1*Math.abs(Math.sin((x-a)*2.5)),2.72,.17)});
+  // atrium roof ring
+  for(let i=0;i<=20;i++){const a=i/20*Math.PI;bulb((AR+.24)*Math.cos(a),AH-.12,AZ+(AR+.24)*Math.sin(a),.17)}
+  // office tower roof edge
+  v(0,10.18,-8.64,32.4,.04,.04,'#1d3b22');for(let x=-16;x<=16;x+=.8)bulb(x,10.02,-8.66,.2);
+  // the tree: stacked voxel tiers with snow, a trunk, presents underneath
+  v(XT,0,ZT,.6,.7,.6,'#6b4423');
+  TT.forEach((w,i)=>{const y=.7+i*1.05;v(XT,y,ZT,w,1.1,w,i%2?'#25773a':'#1f6b33');if(WINTER)v(XT,y+1.1,ZT,w*.86,.1,w*.86,'#f4f8ff')});
+  [[-1.1,1.2,'#e74c3c','#ffd23f'],[.9,1.3,'#3a9bff','#f2f5f9'],[1.4,-.6,ORNG,NAVY],[-1.3,-1,'#2ecc71','#e74c3c']].forEach(([dx,dz,c,r],i)=>{const s=.55+(i%2)*.2;
+    v(XT+dx,0,ZT+dz,s,s,s,c);v(XT+dx,0,ZT+dz,.1,s+.02,s+.02,r);v(XT+dx,0,ZT+dz,s+.02,s+.02,.1,r)});
+  // tree lights spiral up around the tiers (on the square edges of each tier)
+  for(let k=0;k<54;k++){const f=k/54,y=.8+f*5.1,ti=Math.min(4,Math.floor((y-.7)/1.05)),hw=TT[ti]/2+.06,a=f*Math.PI*9,cx=Math.cos(a),cz=Math.sin(a),m=Math.max(Math.abs(cx),Math.abs(cz));
+    bulb(XT+cx/m*hw,y,ZT+cz/m*hw,.15,1)}}
 const sBuf={p:mkbuf(SP),n:mkbuf(SN),c:mkbuf(SC),count:SP.length/3};
 
 // ---- wall screens: each room shows its staffer's latest call from the report (canvas -> texture) ----
@@ -723,6 +742,7 @@ const COL=[[-14.4,14.4,-8.5,-7.9],[-14.45,-13.95,-8.2,2.6],[13.95,14.45,-8.2,2.6
  [SX-12.6,SX-11.4,SZ+50.6,SZ+51.8],[SX+11.4,SX+12.6,SZ+50.6,SZ+51.8],[SX-18.2,SX-17.1,SZ-8,SZ+8],[SX+17.1,SX+18.1,SZ-8,SZ+8],
  [-30-3.1,-30+3.1,-7.7,-6.7],[-16.7,-16.3,3.8,4.2]];
 TREES.forEach(([x,z])=>COL.push([x-.4,x+.4,z-.4,z+.4]));
+if(HOLI)COL.push([XT-1.95,XT+1.95,ZT-1.95,ZT+1.95]);   // the holiday tree + presents
 // the pro facility: office tower, atrium glass (doors open), lobby desk + planter, plaza planters, hedges, practice dome, windscreens, parked cars, light poles
 COL.push([-16.2,16.2,-18.2,-8.7],[1.6,2.4,3.2,4.6],[-2.5,-1.7,3.5,4.3],[-13,-4.5,3.05,4.4],[4.5,13,3.05,4.4],[DX-DL/2-.2,DX+DL/2+.2,DZ-DW-.2,DZ+DW+.2],[-70,-50,-8.5,-8.3],[-40,-20,-8.5,-8.3],
  ...[[-4.1,PZ-3.2],[4.1,PZ-3.2],[-4.1,PZ+3.2],[4.1,PZ+3.2]].map(([x,z])=>[x-.6,x+.6,z-.6,z+.6]),...PCARS.map(([x,z])=>[x-.8,x+.8,z-1.55,z+1.55]),...PLIGHT.map(([x,z])=>[x-.3,x+.3,z-.3,z+.3]));
@@ -1001,6 +1021,10 @@ function frame(now){
   const ff=Math.min(1,Math.max(0,(LIGHT.glow-.3)/.5));   // 0 in the day, fades in at dusk, full at night
   parts.forEach(p=>{p.y+=dt*p.v;if(p.y>11){p.y=0}if(ff>0){const s=.1*ff;box(p.x+Math.sin(t+p.z)*.3,p.y,p.z,s,s,s,'#fff3b0',ff*(.6+.4*Math.sin(t*3+p.x)))}});
   drawSnow(t,dt);
+  // holiday lights: the roofline strings chase (every third bulb bright, stepping along), the tree twinkles, the gold topper spins
+  if(BULBS.length){const st=Math.floor(t*2.5);BULBS.forEach(b=>{const k=b.tw?.4+.6*Math.max(0,Math.sin(t*2.2+b.ph*3)):(b.i+st)%3===0?1:.42;
+      box(b.x,b.y,b.z,b.s,b.s,b.s,[b.c[0]*k,b.c[1]*k,b.c[2]*k],1)});
+    draw(mul(T(XT,6.15+Math.sin(t*2)*.06,ZT),mul(Ry(t*1.2),Sc(.5,.5,.5))),[1,.85,.3],.75+.25*Math.sin(t*4))}
   // scoreboard light strip
   box(SX,SUY+14.5+2.6,SZ-67.55,35.6,.3,.1,alertOn?[1,.2,.2]:GAME_ON?[1,.3*fl,.2]:[.3,1,.5],1);
   PADS.forEach(p=>{if(p.lv===(FP.on?FP.lv:p.lv))box(p.x,(p.lv?SUY:0)+.02,p.z,1.4,.06,1.4,[1,.48,.18],.5+.5*Math.sin(t*4))});
