@@ -1072,17 +1072,17 @@
      "inj": "Out"
     },
     {
+     "id": "13670",
+     "name": "Harrison Wallace III",
+     "pos": "WR",
+     "team": "ARI",
+     "inj": null
+    },
+    {
      "id": "1433",
      "name": "Brandon McManus",
      "pos": "K",
      "team": "LAR",
-     "inj": null
-    },
-    {
-     "id": "4039",
-     "name": "Cooper Kupp",
-     "pos": "WR",
-     "team": "SEA",
      "inj": null
     },
     {
@@ -1114,13 +1114,6 @@
      "inj": null
     },
     {
-     "id": "7562",
-     "name": "Tutu Atwell",
-     "pos": "WR",
-     "team": "LAR",
-     "inj": null
-    },
-    {
      "id": "9493",
      "name": "Puka Nacua",
      "pos": "WR",
@@ -1139,6 +1132,13 @@
      "name": "Kansas City Chiefs",
      "pos": "DEF",
      "team": "KC",
+     "inj": null
+    },
+    {
+     "id": "NYJ",
+     "name": "New York Jets",
+     "pos": "DEF",
+     "team": "NYJ",
      "inj": null
     }
    ]
