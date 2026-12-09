@@ -177,10 +177,10 @@
    "record": "7-6",
    "starters": [
     {
-     "id": "3294",
-     "name": "Dak Prescott",
+     "id": "9229",
+     "name": "Anthony Richardson Sr.",
      "pos": "QB",
-     "team": "DAL",
+     "team": "IND",
      "inj": null
     },
     {
@@ -310,6 +310,13 @@
      "pos": "WR",
      "team": "LAR",
      "inj": "IR"
+    },
+    {
+     "id": "3294",
+     "name": "Dak Prescott",
+     "pos": "QB",
+     "team": "DAL",
+     "inj": null
     },
     {
      "id": "4017",
