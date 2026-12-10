@@ -79,6 +79,15 @@ async function main() {
 
   // 2) Injuries on your team: post once per player per status per week.
   const mine = rosters.find(r => r.owner_id === u.user_id);
+  // Playoff week with no opponent for you (out of the playoffs, or a bye): your lineup doesn't score,
+  // so an injured starter is just news, not a "swap him out" ping. Same rule as noGame in server.js.
+  const poStart = +(lg.settings || {}).playoff_week_start || 0;
+  let noGame = false;
+  if (mine && poStart && wk >= poStart) {
+    const mu = await get(`/league/${id}/matchups/${wk}`).catch(() => []);
+    const my = mu.find(m => m.roster_id === mine.roster_id);
+    noGame = mu.length > 0 && !(my && my.matchup_id != null && mu.some(m => m !== my && m.matchup_id === my.matchup_id));
+  }
   if (mine) {
     const starters = new Set(mine.starters || []);
     for (const pid of mine.players || []) {
@@ -88,7 +97,9 @@ async function main() {
       if (alerted.has(key)) continue;
       alerted.add(key);
       if (firstRun && !starters.has(pid)) continue;
-      if (starters.has(pid)) {
+      if (starters.has(pid) && noGame) {
+        await post(`🩹 ${p.name} (${p.pos}, ${p.team}) is ${p.inj}. No game for you in Week ${wk}, so no swap needed.`);
+      } else if (starters.has(pid)) {
         const backups = (mine.players || []).filter(x => !starters.has(x)).map(pl).filter(x => x.pos === p.pos && !(x.inj && BAD.includes(x.inj)));
         await post(`🚨 **Your starter ${p.name} (${p.pos}, ${p.team}) is ${p.inj}.** ` + (backups.length ? `Healthy bench ${p.pos}: ${backups.map(x => x.name).join(', ')}` : `No healthy ${p.pos} on your bench.`));
       } else {
@@ -106,7 +117,7 @@ async function main() {
     }))
   });
   writeJSON(STATE_FILE, { seenTx: [...seen].slice(-2000), alerted: [...alerted].slice(-2000) });
-  console.log(`checked week ${wk}: ${fresh.length} new moves${firstRun ? ' (first run, learned history quietly)' : ''}`);
+  console.log(`checked week ${wk}: ${fresh.length} new moves${noGame ? ' (no game for you this week)' : ''}${firstRun ? ' (first run, learned history quietly)' : ''}`);
 }
 
 main().catch(e => { console.error('watch failed:', e.message); process.exit(1); });
