@@ -361,24 +361,24 @@
      "inj": "IR"
     },
     {
-     "id": "8137",
-     "name": "George Pickens",
+     "id": "8146",
+     "name": "Garrett Wilson",
      "pos": "WR",
-     "team": "DAL",
+     "team": "NYJ",
      "inj": null
     },
     {
-     "id": "5947",
-     "name": "Jakobi Meyers",
+     "id": "10213",
+     "name": "Tre Tucker",
      "pos": "WR",
-     "team": "JAX",
+     "team": "LV",
      "inj": null
     },
     {
-     "id": "8210",
-     "name": "Chig Okonkwo",
+     "id": "12518",
+     "name": "Tyler Warren",
      "pos": "TE",
-     "team": "WAS",
+     "team": "IND",
      "inj": null
     },
     {
@@ -412,25 +412,11 @@
    ],
    "bench": [
     {
-     "id": "10213",
-     "name": "Tre Tucker",
-     "pos": "WR",
-     "team": "LV",
-     "inj": null
-    },
-    {
      "id": "12509",
      "name": "Tre' Harris",
      "pos": "WR",
      "team": "LAC",
      "inj": "Questionable"
-    },
-    {
-     "id": "12518",
-     "name": "Tyler Warren",
-     "pos": "TE",
-     "team": "IND",
-     "inj": null
     },
     {
      "id": "12536",
@@ -461,6 +447,13 @@
      "inj": null
     },
     {
+     "id": "5947",
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "team": "JAX",
+     "inj": null
+    },
+    {
      "id": "5995",
      "name": "Justice Hill",
      "pos": "RB",
@@ -475,10 +468,10 @@
      "inj": "Questionable"
     },
     {
-     "id": "8146",
-     "name": "Garrett Wilson",
+     "id": "8137",
+     "name": "George Pickens",
      "pos": "WR",
-     "team": "NYJ",
+     "team": "DAL",
      "inj": null
     },
     {
@@ -487,6 +480,13 @@
      "pos": "QB",
      "team": "MIA",
      "inj": "IR"
+    },
+    {
+     "id": "8210",
+     "name": "Chig Okonkwo",
+     "pos": "TE",
+     "team": "WAS",
+     "inj": null
     },
     {
      "id": "9479",
