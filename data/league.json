@@ -1796,10 +1796,10 @@
    "record": "5-8",
    "starters": [
     {
-     "id": "4943",
-     "name": "Sam Darnold",
+     "id": "11560",
+     "name": "Caleb Williams",
      "pos": "QB",
-     "team": "SEA",
+     "team": "CHI",
      "inj": null
     },
     {
@@ -1810,10 +1810,10 @@
      "inj": "Questionable"
     },
     {
-     "id": "8228",
-     "name": "Jaylen Warren",
+     "id": "12527",
+     "name": "Ashton Jeanty",
      "pos": "RB",
-     "team": "PIT",
+     "team": "LV",
      "inj": null
     },
     {
@@ -1824,10 +1824,10 @@
      "inj": null
     },
     {
-     "id": "2449",
-     "name": "Stefon Diggs",
+     "id": "7569",
+     "name": "Nico Collins",
      "pos": "WR",
-     "team": "WAS",
+     "team": "HOU",
      "inj": null
     },
     {
@@ -1838,24 +1838,24 @@
      "inj": null
     },
     {
-     "id": "13274",
-     "name": "Germie Bernard",
+     "id": "2449",
+     "name": "Stefon Diggs",
      "pos": "WR",
-     "team": "PIT",
+     "team": "WAS",
      "inj": null
     },
     {
-     "id": "7569",
-     "name": "Nico Collins",
+     "id": "9487",
+     "name": "Parker Washington",
      "pos": "WR",
-     "team": "HOU",
-     "inj": null
+     "team": "JAX",
+     "inj": "Questionable"
     },
     {
-     "id": "2747",
-     "name": "Jason Myers",
+     "id": "12185",
+     "name": "Spencer Shrader",
      "pos": "K",
-     "team": "SEA",
+     "team": "IND",
      "inj": null
     },
     {
@@ -1868,24 +1868,10 @@
    ],
    "bench": [
     {
-     "id": "11560",
-     "name": "Caleb Williams",
-     "pos": "QB",
-     "team": "CHI",
-     "inj": null
-    },
-    {
-     "id": "12185",
-     "name": "Spencer Shrader",
-     "pos": "K",
-     "team": "IND",
-     "inj": null
-    },
-    {
-     "id": "12527",
-     "name": "Ashton Jeanty",
-     "pos": "RB",
-     "team": "LV",
+     "id": "13274",
+     "name": "Germie Bernard",
+     "pos": "WR",
+     "team": "PIT",
      "inj": null
     },
     {
@@ -1893,6 +1879,20 @@
      "name": "Sam Roush",
      "pos": "TE",
      "team": "CHI",
+     "inj": null
+    },
+    {
+     "id": "2747",
+     "name": "Jason Myers",
+     "pos": "K",
+     "team": "SEA",
+     "inj": null
+    },
+    {
+     "id": "4943",
+     "name": "Sam Darnold",
+     "pos": "QB",
+     "team": "SEA",
      "inj": null
     },
     {
@@ -1917,11 +1917,11 @@
      "inj": null
     },
     {
-     "id": "9487",
-     "name": "Parker Washington",
-     "pos": "WR",
-     "team": "JAX",
-     "inj": "Questionable"
+     "id": "8228",
+     "name": "Jaylen Warren",
+     "pos": "RB",
+     "team": "PIT",
+     "inj": null
     },
     {
      "id": "9501",
