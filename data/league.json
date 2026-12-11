@@ -460,7 +460,7 @@
      "name": "Jahan Dotson",
      "pos": "WR",
      "team": "ATL",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8137",
@@ -992,7 +992,7 @@
      "name": "Quinshon Judkins",
      "pos": "RB",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "11620",
