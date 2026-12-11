@@ -34,14 +34,14 @@
      "name": "Malik Nabers",
      "pos": "WR",
      "team": "NYG",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12501",
      "name": "Matthew Golden",
      "pos": "WR",
      "team": "GB",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5844",
@@ -197,7 +197,7 @@
      "name": "Christian Watson",
      "pos": "WR",
      "team": "GB",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5001",
@@ -481,7 +481,7 @@
      "name": "Darnell Washington",
      "pos": "TE",
      "team": "PIT",
-     "inj": "Questionable"
+     "inj": null
     }
    ]
   },
@@ -894,7 +894,7 @@
      "name": "Cam Skattebo",
      "pos": "RB",
      "team": "NYG",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12499",
@@ -1488,7 +1488,7 @@
      "name": "DeVonta Smith",
      "pos": "WR",
      "team": "PHI",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12514",
@@ -1900,7 +1900,7 @@
      "name": "Dallas Goedert",
      "pos": "TE",
      "team": "PHI",
-     "inj": "Doubtful"
+     "inj": "Out"
     },
     {
      "id": "6804",
