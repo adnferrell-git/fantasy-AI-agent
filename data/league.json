@@ -37,8 +37,11 @@
      "inj": "Questionable"
     },
     {
-     "id": "0",
-     "name": "0"
+     "id": "12501",
+     "name": "Matthew Golden",
+     "pos": "WR",
+     "team": "GB",
+     "inj": "Questionable"
     },
     {
      "id": "5844",
@@ -48,10 +51,6 @@
      "inj": null
     },
     {
-     "id": "0",
-     "name": "0"
-    },
-    {
      "id": "9753",
      "name": "Zach Charbonnet",
      "pos": "RB",
@@ -59,14 +58,24 @@
      "inj": null
     },
     {
-     "id": "0",
-     "name": "0"
+     "id": "3198",
+     "name": "Derrick Henry",
+     "pos": "RB",
+     "team": "BAL",
+     "inj": null
     },
     {
-     "id": "CIN",
-     "name": "Cincinnati Bengals",
+     "id": "1264",
+     "name": "Justin Tucker",
+     "pos": "K",
+     "team": "KC",
+     "inj": null
+    },
+    {
+     "id": "CHI",
+     "name": "Chicago Bears",
      "pos": "DEF",
-     "team": "CIN",
+     "team": "CHI",
      "inj": null
     }
    ],
@@ -93,13 +102,6 @@
      "inj": "IR"
     },
     {
-     "id": "12501",
-     "name": "Matthew Golden",
-     "pos": "WR",
-     "team": "GB",
-     "inj": "Questionable"
-    },
-    {
      "id": "12506",
      "name": "Harold Fannin Jr.",
      "pos": "TE",
@@ -111,13 +113,6 @@
      "name": "Cam Ward",
      "pos": "QB",
      "team": "TEN",
-     "inj": null
-    },
-    {
-     "id": "1264",
-     "name": "Justin Tucker",
-     "pos": "K",
-     "team": "KC",
      "inj": null
     },
     {
@@ -135,13 +130,6 @@
      "inj": null
     },
     {
-     "id": "3198",
-     "name": "Derrick Henry",
-     "pos": "RB",
-     "team": "BAL",
-     "inj": null
-    },
-    {
      "id": "4972",
      "name": "Mason Rudolph",
      "pos": "QB",
@@ -156,10 +144,10 @@
      "inj": null
     },
     {
-     "id": "CHI",
-     "name": "Chicago Bears",
+     "id": "CIN",
+     "name": "Cincinnati Bengals",
      "pos": "DEF",
-     "team": "CHI",
+     "team": "CIN",
      "inj": null
     },
     {
@@ -1531,10 +1519,10 @@
      "inj": null
     },
     {
-     "id": "13833",
-     "name": "Dominic Zvada",
+     "id": "13545",
+     "name": "Trey Smack",
      "pos": "K",
-     "team": "NYG",
+     "team": "GB",
      "inj": null
     },
     {
