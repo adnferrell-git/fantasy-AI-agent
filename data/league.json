@@ -106,7 +106,7 @@
      "name": "Harold Fannin Jr.",
      "pos": "TE",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12522",
@@ -120,7 +120,7 @@
      "name": "KC Concepcion Jr.",
      "pos": "WR",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "1945",
@@ -179,10 +179,10 @@
      "inj": null
     },
     {
-     "id": "9224",
-     "name": "Chase Brown",
+     "id": "12469",
+     "name": "Dylan Sampson",
      "pos": "RB",
-     "team": "CIN",
+     "team": "CLE",
      "inj": null
     },
     {
@@ -258,13 +258,6 @@
      "inj": null
     },
     {
-     "id": "12469",
-     "name": "Dylan Sampson",
-     "pos": "RB",
-     "team": "CLE",
-     "inj": null
-    },
-    {
      "id": "12718",
      "name": "Konata Mumpfield",
      "pos": "WR",
@@ -319,6 +312,13 @@
      "pos": "QB",
      "team": "BAL",
      "inj": "IR"
+    },
+    {
+     "id": "9224",
+     "name": "Chase Brown",
+     "pos": "RB",
+     "team": "CIN",
+     "inj": null
     }
    ]
   },
@@ -1092,7 +1092,7 @@
      "name": "Jerry Jeudy",
      "pos": "WR",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "6803",
@@ -1679,7 +1679,7 @@
      "name": "Denzel Boston",
      "pos": "WR",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "11792",
