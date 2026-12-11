@@ -333,14 +333,15 @@ function nflFor(list) {
 
 // With no key on this PC, show the latest report the staff wrote on GitHub (they run there 24/7).
 const REPORT_URL = 'https://raw.githubusercontent.com/adnferrell-git/fantasy-AI-agent/main/data/brief.json';
+// Same pick as the HQ screens (newest of this folder's data/brief.json and GitHub's copy), so the welcome box
+// still has a report when GitHub can't be reached, and never shows an older report than the wall screens.
 async function githubBrief() {
   try {
-    const r = await fetch(REPORT_URL + '?t=' + Date.now());
-    if (!r.ok) throw new Error(r.status);
-    const b = await r.json();
+    const b = await staffReport();
+    if (b.error) return b;
     const when = new Date(b.made).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
     return { ...b, report: `(Staff report from ${when}) ${b.report || ''}` };
-  } catch (e) { return { error: 'Could not load the staff report from GitHub yet (' + e.message + ').' }; }
+  } catch (e) { return { error: 'Could not load the staff report yet (' + e.message + ').' }; }
 }
 
 // The report the HQ wall screens show. With a key, the live brief this PC made; otherwise data/brief.json,
