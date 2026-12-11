@@ -342,11 +342,11 @@
      "inj": "Questionable"
     },
     {
-     "id": "5892",
-     "name": "David Montgomery",
+     "id": "12534",
+     "name": "Kyle Monangai",
      "pos": "RB",
-     "team": "HOU",
-     "inj": "IR"
+     "team": "CHI",
+     "inj": null
     },
     {
      "id": "8146",
@@ -370,10 +370,10 @@
      "inj": null
     },
     {
-     "id": "12534",
-     "name": "Kyle Monangai",
-     "pos": "RB",
-     "team": "CHI",
+     "id": "8210",
+     "name": "Chig Okonkwo",
+     "pos": "TE",
+     "team": "WAS",
      "inj": null
     },
     {
@@ -435,6 +435,13 @@
      "inj": null
     },
     {
+     "id": "5892",
+     "name": "David Montgomery",
+     "pos": "RB",
+     "team": "HOU",
+     "inj": "IR"
+    },
+    {
      "id": "5947",
      "name": "Jakobi Meyers",
      "pos": "WR",
@@ -468,13 +475,6 @@
      "pos": "QB",
      "team": "MIA",
      "inj": "IR"
-    },
-    {
-     "id": "8210",
-     "name": "Chig Okonkwo",
-     "pos": "TE",
-     "team": "WAS",
-     "inj": null
     },
     {
      "id": "9479",
