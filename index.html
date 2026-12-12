@@ -492,6 +492,33 @@ if(HOLI){let n=0;const bulb=(x,y,z,s,tw)=>BULBS.push({x,y,z,s,tw,i:n,c:BCOL[n++%
   // tree lights spiral up around the tiers (on the square edges of each tier)
   for(let k=0;k<54;k++){const f=k/54,y=.8+f*5.1,ti=Math.min(4,Math.floor((y-.7)/1.05)),hw=TT[ti]/2+.06,a=f*Math.PI*9,cx=Math.cos(a),cz=Math.sin(a),m=Math.max(Math.abs(cx),Math.abs(cz));
     bulb(XT+cx/m*hw,y,ZT+cz/m*hw,.15,1)}}
+// ---- winter: snow on the roofs, ledges, hedges, parked cars and in patches on the lawn (same ?snow switch) ----
+if(WINTER){const SNW='#f2f6fc',SN2='#e6edf7';
+  // office tower roof, around the crest (crest stays visible), with a couple of soft drifts, and caps on the rooftop units
+  const cw=3,cd=3.42,rw=TWW/2-.5,rd=TWD/2-.5;
+  [-1,1].forEach(s=>{v(s*(cw+rw)/2,10.75,TWZ,rw-cw,.07,2*rd,SNW);v(0,10.75,TWZ+s*(cd+rd)/2,2*cw,.07,rd-cd,SNW);
+    v(s*9,10.82,TWZ+s*1.5,3.2,.06,1.6,SN2);v(s*6,10.82,TWZ-s*2.4,1.8,.05,1.2,SN2)});
+  [[-12.5,-16],[12.5,-16],[-12.5,-11],[12.5,-11]].forEach(([x,z])=>v(x,11.6,z,2.26,.06,1.66,SNW));
+  // ledges: tower roof edge, back-wall beam and side beams of the rooms, the hallway roofline, the DYNASTY sign
+  v(0,10.7,TWZ+TWD/2+.08,TWW+.4,.06,.26,SNW);v(0,F+3.85,-8.2,29.2,.06,.6,SNW);[-14.2,14.2].forEach(x=>v(x,F+3.85,-2.9,.6,.06,11,SNW));
+  v(0,F+3.95,2.4,29.2,.07,.5,SNW);v(0,F+6.32,-8.6,10.6,.06,.4,SNW);
+  // atrium roof ring
+  ATR.forEach(s=>vr(s.mx,AH+.55,s.mz,s.len+.12,.07,.35,s.ang,SNW));
+  // practice dome: snow sits on the upper steps of the vault
+  for(let j=DN-6;j<DN;j++)v(DX,(j+1)*DH/DN,DZ,DL,.06,2*dhw(j),j%2?SNW:SN2);
+  // stadium roof ring and the windscreens
+  v(SX-49.7,FH+.6,SZ-9.5,1.2,.07,138,SNW);v(SX+49.7,FH+.6,SZ-9.5,1.2,.07,138,SNW);v(SX,FH+.6,SZ-66.7,100,.07,1.2,SNW);
+  [-60,-30].forEach(x=>v(x,1.6,-8.4,20,.05,.14,SNW));
+  // hedges, planters and parked cars
+  [[-13,-4.5],[4.5,13]].forEach(([a,b])=>v((a+b)/2,.65,3.4,b-a,.08,.72,SNW));
+  [[-4.1,PZ-3.2],[4.1,PZ-3.2],[-4.1,PZ+3.2],[4.1,PZ+3.2]].forEach(([x,z])=>v(x,1.25,z,1.22,.06,1.22,SNW));
+  PCARS.forEach(([x,z],i)=>{v(x,1.35,z+(z>-5?-.2:.2),1.3,.07,1.6,SNW);v(x,.85,z+(z>-5?1.15:-1.15),1.5,.05,.7,SN2)});
+  // patches on the lawn, kept off the roads, paths, fields, plaza, parking, dome, holiday tree and the buildings
+  const clear=(x,z)=>(Math.abs(x)<17.5&&z>-19&&z<5)||Math.hypot(x,z-PZ)<PR+.6||(Math.abs(x)<2&&z<16)||(z>14.8&&z<22.5)||(x>-72&&x<-18&&z>-9.5&&z<7.5)||
+    (Math.abs(x-DX)<DL/2+1.5&&Math.abs(z-DZ)<DW+1.5)||(x>20&&x<48&&z>-18&&z<2)||(x>31&&x<37&&z<17)||(x>12&&z>5.5&&z<10.5)||Math.hypot(x-XT,z-ZT)<2.6||x>47||Math.abs(x+16.5)<.8&&Math.abs(z-4)<.8;
+  let sr=11;const sn=()=>(sr=(sr*16807)%2147483647)/2147483647;
+  for(let k=0,n=0;k<900&&n<150;k++){const x=-85+sn()*130,z=-45+sn()*70;if(clear(x,z))continue;n++;
+    const w=.7+sn()*1.8,d=.6+sn()*1.4;v(x,.02,z,w,.03,d,SN2);v(x+(sn()-.5)*w*.6,.02,z+(sn()-.5)*d*.6,w*.7,.035,d*.8,SN2);v(x+(sn()-.5)*w*.3,.03,z+(sn()-.5)*d*.3,w*.45,.04,d*.45,SNW)}}
 const sBuf={p:mkbuf(SP),n:mkbuf(SN),c:mkbuf(SC),count:SP.length/3};
 
 // ---- wall screens: each room shows its staffer's latest call from the report (canvas -> texture) ----
