@@ -668,11 +668,11 @@
      "inj": null
     },
     {
-     "id": "7588",
-     "name": "Javonte Williams",
+     "id": "13414",
+     "name": "Kaelon Black",
      "pos": "RB",
-     "team": "DAL",
-     "inj": "Questionable"
+     "team": "SF",
+     "inj": null
     },
     {
      "id": "7611",
@@ -710,11 +710,11 @@
      "inj": null
     },
     {
-     "id": "9502",
-     "name": "Tank Dell",
+     "id": "6801",
+     "name": "Tee Higgins",
      "pos": "WR",
-     "team": "HOU",
-     "inj": "Questionable"
+     "team": "CIN",
+     "inj": null
     },
     {
      "id": "13968",
@@ -754,13 +754,6 @@
      "inj": null
     },
     {
-     "id": "13414",
-     "name": "Kaelon Black",
-     "pos": "RB",
-     "team": "SF",
-     "inj": null
-    },
-    {
      "id": "13424",
      "name": "Seth McGowan",
      "pos": "RB",
@@ -768,11 +761,11 @@
      "inj": "Questionable"
     },
     {
-     "id": "6801",
-     "name": "Tee Higgins",
-     "pos": "WR",
-     "team": "CIN",
-     "inj": null
+     "id": "7588",
+     "name": "Javonte Williams",
+     "pos": "RB",
+     "team": "DAL",
+     "inj": "Questionable"
     },
     {
      "id": "8116",
@@ -801,6 +794,13 @@
      "pos": "TE",
      "team": "LV",
      "inj": null
+    },
+    {
+     "id": "9502",
+     "name": "Tank Dell",
+     "pos": "WR",
+     "team": "HOU",
+     "inj": "Questionable"
     },
     {
      "id": "LAR",
