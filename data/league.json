@@ -99,7 +99,7 @@
      "name": "Tyrone Tracy Jr.",
      "pos": "RB",
      "team": "NYG",
-     "inj": "IR"
+     "inj": "Questionable"
     },
     {
      "id": "12506",
@@ -446,7 +446,7 @@
      "name": "Jakobi Meyers",
      "pos": "WR",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5995",
@@ -758,7 +758,7 @@
      "name": "Seth McGowan",
      "pos": "RB",
      "team": "IND",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "7588",
@@ -988,11 +988,11 @@
      "inj": null
     },
     {
-     "id": "12512",
-     "name": "Quinshon Judkins",
+     "id": "12472",
+     "name": "Raheim Sanders",
      "pos": "RB",
      "team": "CLE",
-     "inj": "Out"
+     "inj": null
     },
     {
      "id": "11620",
@@ -1060,6 +1060,13 @@
      "inj": null
     },
     {
+     "id": "12512",
+     "name": "Quinshon Judkins",
+     "pos": "RB",
+     "team": "CLE",
+     "inj": "Out"
+    },
+    {
      "id": "13670",
      "name": "Harrison Wallace III",
      "pos": "WR",
@@ -1086,13 +1093,6 @@
      "pos": "WR",
      "team": "NE",
      "inj": "IR"
-    },
-    {
-     "id": "6783",
-     "name": "Jerry Jeudy",
-     "pos": "WR",
-     "team": "CLE",
-     "inj": null
     },
     {
      "id": "6803",
@@ -1921,7 +1921,7 @@
      "name": "Parker Washington",
      "pos": "WR",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "9501",
