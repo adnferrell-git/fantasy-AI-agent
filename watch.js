@@ -88,22 +88,37 @@ async function main() {
     const my = mu.find(m => m.roster_id === mine.roster_id);
     noGame = mu.length > 0 && !(my && my.matchup_id != null && mu.some(m => m !== my && m.matchup_id === my.matchup_id));
   }
+  // Bench players only get a ping when their status changes (healthy -> Out, Questionable -> Out, ...), not again
+  // every week: a bench guy on IR all season used to get a fresh "Bench player X is Out" ping each Tuesday.
+  // benchInj remembers the last status posted per player; it clears when he's healthy or off the roster.
+  const seedBench = !S.benchInj; // first run with this field: learn current statuses quietly
+  const benchInj = S.benchInj || {};
   if (mine) {
     const starters = new Set(mine.starters || []);
+    for (const pid of Object.keys(benchInj)) {
+      const p = pl(pid);
+      if (!(mine.players || []).includes(pid) || !p.inj || !BAD.includes(p.inj)) delete benchInj[pid];
+    }
     for (const pid of mine.players || []) {
       const p = pl(pid);
       if (!p.inj || !BAD.includes(p.inj)) continue;
+      if (!starters.has(pid)) {
+        if (benchInj[pid] === p.inj) continue;
+        benchInj[pid] = p.inj;
+        if (firstRun || seedBench) continue;
+        await post(`🩹 Bench player ${p.name} (${p.pos}, ${p.team}) is ${p.inj}.`);
+        continue;
+      }
+      // Starters: once per status per week, since the lineup needs fixing again each week.
       const key = `${st.season}-${wk}-${pid}-${p.inj}`;
+      benchInj[pid] = p.inj; // already told: moving him to the bench won't ping again
       if (alerted.has(key)) continue;
       alerted.add(key);
-      if (firstRun && !starters.has(pid)) continue;
       if (starters.has(pid) && noGame) {
         await post(`🩹 ${p.name} (${p.pos}, ${p.team}) is ${p.inj}. No game for you in Week ${wk}, so no swap needed.`);
-      } else if (starters.has(pid)) {
+      } else {
         const backups = (mine.players || []).filter(x => !starters.has(x)).map(pl).filter(x => x.pos === p.pos && !(x.inj && BAD.includes(x.inj)));
         await post(`🚨 **Your starter ${p.name} (${p.pos}, ${p.team}) is ${p.inj}.** ` + (backups.length ? `Healthy bench ${p.pos}: ${backups.map(x => x.name).join(', ')}` : `No healthy ${p.pos} on your bench.`));
-      } else {
-        await post(`🩹 Bench player ${p.name} (${p.pos}, ${p.team}) is ${p.inj}.`);
       }
     }
   }
@@ -116,7 +131,7 @@ async function main() {
       starters: (r.starters || []).map(pl), bench: (r.players || []).filter(x => !(r.starters || []).includes(x)).map(pl)
     }))
   });
-  writeJSON(STATE_FILE, { seenTx: [...seen].slice(-2000), alerted: [...alerted].slice(-2000) });
+  writeJSON(STATE_FILE, { seenTx: [...seen].slice(-2000), alerted: [...alerted].slice(-2000), benchInj });
   console.log(`checked week ${wk}: ${fresh.length} new moves${noGame ? ' (no game for you this week)' : ''}${firstRun ? ' (first run, learned history quietly)' : ''}`);
 }
 
