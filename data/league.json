@@ -16,11 +16,11 @@
      "inj": null
     },
     {
-     "id": "9221",
-     "name": "Jahmyr Gibbs",
+     "id": "9753",
+     "name": "Zach Charbonnet",
      "pos": "RB",
-     "team": "DET",
-     "inj": "Questionable"
+     "team": "SEA",
+     "inj": null
     },
     {
      "id": "13345",
@@ -51,10 +51,10 @@
      "inj": null
     },
     {
-     "id": "9753",
-     "name": "Zach Charbonnet",
-     "pos": "RB",
-     "team": "SEA",
+     "id": "13298",
+     "name": "KC Concepcion Jr.",
+     "pos": "WR",
+     "team": "CLE",
      "inj": null
     },
     {
@@ -116,13 +116,6 @@
      "inj": null
     },
     {
-     "id": "13298",
-     "name": "KC Concepcion Jr.",
-     "pos": "WR",
-     "team": "CLE",
-     "inj": null
-    },
-    {
      "id": "1945",
      "name": "Chris Boswell",
      "pos": "K",
@@ -144,11 +137,11 @@
      "inj": null
     },
     {
-     "id": "CIN",
-     "name": "Cincinnati Bengals",
-     "pos": "DEF",
-     "team": "CIN",
-     "inj": null
+     "id": "9221",
+     "name": "Jahmyr Gibbs",
+     "pos": "RB",
+     "team": "DET",
+     "inj": "Questionable"
     },
     {
      "id": "PIT",
@@ -1186,11 +1179,11 @@
      "inj": null
     },
     {
-     "id": "6790",
-     "name": "D'Andre Swift",
-     "pos": "RB",
-     "team": "CHI",
-     "inj": "Questionable"
+     "id": "13394",
+     "name": "Josh Cameron",
+     "pos": "WR",
+     "team": "JAX",
+     "inj": null
     },
     {
      "id": "11786",
@@ -1244,13 +1237,6 @@
      "inj": "IR"
     },
     {
-     "id": "13394",
-     "name": "Josh Cameron",
-     "pos": "WR",
-     "team": "JAX",
-     "inj": null
-    },
-    {
      "id": "3271",
      "name": "Tyler Higbee",
      "pos": "TE",
@@ -1263,6 +1249,13 @@
      "pos": "QB",
      "team": "ARI",
      "inj": "IR"
+    },
+    {
+     "id": "6790",
+     "name": "D'Andre Swift",
+     "pos": "RB",
+     "team": "CHI",
+     "inj": "Questionable"
     },
     {
      "id": "7021",
@@ -1349,10 +1342,10 @@
      "inj": null
     },
     {
-     "id": "13296",
-     "name": "Caleb Douglas",
-     "pos": "WR",
-     "team": "MIA",
+     "id": "11729",
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "team": "DET",
      "inj": null
     },
     {
@@ -1393,13 +1386,6 @@
      "inj": null
     },
     {
-     "id": "11729",
-     "name": "Sione Vaki",
-     "pos": "RB",
-     "team": "DET",
-     "inj": null
-    },
-    {
      "id": "11834",
      "name": "Devaughn Vele",
      "pos": "WR",
@@ -1412,6 +1398,13 @@
      "pos": "TE",
      "team": "LAR",
      "inj": "IR"
+    },
+    {
+     "id": "13296",
+     "name": "Caleb Douglas",
+     "pos": "WR",
+     "team": "MIA",
+     "inj": null
     },
     {
      "id": "13330",
@@ -1640,10 +1633,10 @@
      "inj": null
     },
     {
-     "id": "13305",
-     "name": "Mike Washington Jr.",
+     "id": "4147",
+     "name": "Samaje Perine",
      "pos": "RB",
-     "team": "LV",
+     "team": "CIN",
      "inj": null
     },
     {
@@ -1668,10 +1661,10 @@
      "inj": null
     },
     {
-     "id": "4147",
-     "name": "Samaje Perine",
-     "pos": "RB",
-     "team": "CIN",
+     "id": "9480",
+     "name": "Brenton Strange",
+     "pos": "TE",
+     "team": "JAX",
      "inj": null
     },
     {
@@ -1733,6 +1726,13 @@
      "inj": "IR"
     },
     {
+     "id": "13305",
+     "name": "Mike Washington Jr.",
+     "pos": "RB",
+     "team": "LV",
+     "inj": null
+    },
+    {
      "id": "4454",
      "name": "Kendrick Bourne",
      "pos": "WR",
@@ -1773,13 +1773,6 @@
      "pos": "RB",
      "team": "MIA",
      "inj": "IR"
-    },
-    {
-     "id": "9480",
-     "name": "Brenton Strange",
-     "pos": "TE",
-     "team": "JAX",
-     "inj": null
     },
     {
      "id": "BAL",
