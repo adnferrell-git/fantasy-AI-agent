@@ -102,11 +102,15 @@ async function main() {
     for (const pid of mine.players || []) {
       const p = pl(pid);
       if (!p.inj || !BAD.includes(p.inj)) continue;
-      if (!starters.has(pid)) {
+      // No game this week: a starter's lineup spot doesn't count, so he's news like a bench player and only pings
+      // when his status changes (a guy stuck on IR used to ping again in Weeks 15, 16 and 17).
+      if (!starters.has(pid) || noGame) {
         if (benchInj[pid] === p.inj) continue;
         benchInj[pid] = p.inj;
         if (firstRun || seedBench) continue;
-        await post(`🩹 Bench player ${p.name} (${p.pos}, ${p.team}) is ${p.inj}.`);
+        await post(starters.has(pid)
+          ? `🩹 ${p.name} (${p.pos}, ${p.team}) is ${p.inj}. No game for you in Week ${wk}, so no swap needed.`
+          : `🩹 Bench player ${p.name} (${p.pos}, ${p.team}) is ${p.inj}.`);
         continue;
       }
       // Starters: once per status per week, since the lineup needs fixing again each week.
@@ -114,12 +118,8 @@ async function main() {
       benchInj[pid] = p.inj; // already told: moving him to the bench won't ping again
       if (alerted.has(key)) continue;
       alerted.add(key);
-      if (starters.has(pid) && noGame) {
-        await post(`🩹 ${p.name} (${p.pos}, ${p.team}) is ${p.inj}. No game for you in Week ${wk}, so no swap needed.`);
-      } else {
-        const backups = (mine.players || []).filter(x => !starters.has(x)).map(pl).filter(x => x.pos === p.pos && !(x.inj && BAD.includes(x.inj)));
-        await post(`🚨 **Your starter ${p.name} (${p.pos}, ${p.team}) is ${p.inj}.** ` + (backups.length ? `Healthy bench ${p.pos}: ${backups.map(x => x.name).join(', ')}` : `No healthy ${p.pos} on your bench.`));
-      }
+      const backups = (mine.players || []).filter(x => !starters.has(x)).map(pl).filter(x => x.pos === p.pos && !(x.inj && BAD.includes(x.inj)));
+      await post(`🚨 **Your starter ${p.name} (${p.pos}, ${p.team}) is ${p.inj}.** ` + (backups.length ? `Healthy bench ${p.pos}: ${backups.map(x => x.name).join(', ')}` : `No healthy ${p.pos} on your bench.`));
     }
   }
 
