@@ -99,7 +99,7 @@
      "name": "Tyrone Tracy Jr.",
      "pos": "RB",
      "team": "NYG",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12506",
@@ -141,7 +141,7 @@
      "name": "Jahmyr Gibbs",
      "pos": "RB",
      "team": "DET",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "PIT",
@@ -363,10 +363,10 @@
      "inj": null
     },
     {
-     "id": "8210",
-     "name": "Chig Okonkwo",
-     "pos": "TE",
-     "team": "WAS",
+     "id": "5947",
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "team": "JAX",
      "inj": null
     },
     {
@@ -397,7 +397,7 @@
      "name": "Tre' Harris",
      "pos": "WR",
      "team": "LAC",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "12536",
@@ -435,13 +435,6 @@
      "inj": "IR"
     },
     {
-     "id": "5947",
-     "name": "Jakobi Meyers",
-     "pos": "WR",
-     "team": "JAX",
-     "inj": null
-    },
-    {
      "id": "5995",
      "name": "Justice Hill",
      "pos": "RB",
@@ -468,6 +461,13 @@
      "pos": "QB",
      "team": "MIA",
      "inj": "IR"
+    },
+    {
+     "id": "8210",
+     "name": "Chig Okonkwo",
+     "pos": "TE",
+     "team": "WAS",
+     "inj": null
     },
     {
      "id": "9479",
@@ -523,7 +523,7 @@
      "name": "Tucker Kraft",
      "pos": "TE",
      "team": "GB",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "12489",
@@ -793,7 +793,7 @@
      "name": "Tank Dell",
      "pos": "WR",
      "team": "HOU",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "LAR",
@@ -880,7 +880,7 @@
      "name": "Brock Bowers",
      "pos": "TE",
      "team": "LV",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12481",
@@ -908,7 +908,7 @@
      "name": "Mike Evans",
      "pos": "WR",
      "team": "SF",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "4983",
@@ -936,7 +936,7 @@
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
      "team": "SF",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8121",
@@ -971,7 +971,7 @@
      "name": "Patrick Mahomes",
      "pos": "QB",
      "team": "KC",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8150",
@@ -1013,7 +1013,7 @@
      "name": "Kyle Pitts Sr.",
      "pos": "TE",
      "team": "ATL",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12492",
@@ -1169,7 +1169,7 @@
      "name": "Darren Waller",
      "pos": "TE",
      "team": "CAR",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "8112",
@@ -1255,7 +1255,7 @@
      "name": "D'Andre Swift",
      "pos": "RB",
      "team": "CHI",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "7021",
@@ -1346,7 +1346,7 @@
      "name": "Sione Vaki",
      "pos": "RB",
      "team": "DET",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "2020",
@@ -1404,7 +1404,7 @@
      "name": "Caleb Douglas",
      "pos": "WR",
      "team": "MIA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13330",
@@ -1574,7 +1574,7 @@
      "name": "Chris Godwin Jr.",
      "pos": "WR",
      "team": "TB",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "4066",
@@ -1672,7 +1672,7 @@
      "name": "Denzel Boston",
      "pos": "WR",
      "team": "CLE",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "11792",
@@ -1709,7 +1709,7 @@
      "name": "Ollie Gordon II",
      "pos": "RB",
      "team": "MIA",
-     "inj": "Doubtful"
+     "inj": "Out"
     },
     {
      "id": "12545",
@@ -1800,7 +1800,7 @@
      "name": "Josh Jacobs",
      "pos": "RB",
      "team": "GB",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12527",
@@ -1838,11 +1838,8 @@
      "inj": null
     },
     {
-     "id": "8228",
-     "name": "Jaylen Warren",
-     "pos": "RB",
-     "team": "PIT",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "12185",
@@ -1907,6 +1904,13 @@
      "name": "Treylon Burks",
      "pos": "WR",
      "team": "WAS",
+     "inj": null
+    },
+    {
+     "id": "8228",
+     "name": "Jaylen Warren",
+     "pos": "RB",
+     "team": "PIT",
      "inj": null
     },
     {
