@@ -492,6 +492,19 @@ if(HOLI){let n=0;const bulb=(x,y,z,s,tw)=>BULBS.push({x,y,z,s,tw,i:n,c:BCOL[n++%
   // tree lights spiral up around the tiers (on the square edges of each tier)
   for(let k=0;k<54;k++){const f=k/54,y=.8+f*5.1,ti=Math.min(4,Math.floor((y-.7)/1.05)),hw=TT[ti]/2+.06,a=f*Math.PI*9,cx=Math.cos(a),cz=Math.sin(a),m=Math.max(Math.abs(cx),Math.abs(cz));
     bulb(XT+cx/m*hw,y,ZT+cz/m*hw,.15,1)}}
+// ---- winter: a chunky voxel snowman on the lawn right of the plaza, in a DYNASTY beanie and scarf (same ?snow switch) ----
+const SMX=9,SMZ=8.4;
+if(WINTER){const W='#f4f8ff',W2='#e3eaf5',COAL='#1b1f27',STK='#6b4423',sm=(y,s,h)=>{v(SMX,y,SMZ,s,h,s,W);v(SMX,y+h*.15,SMZ,s*1.14,h*.7,s*.8,W2);v(SMX,y+h*.15,SMZ,s*.8,h*.7,s*1.14,W2)};
+  v(SMX,.02,SMZ,2.1,.06,2.1,W2);                             // packed snow around his feet
+  sm(0,1.3,1.1);sm(1.1,1,.85);sm(1.95,.74,.68);              // three stacked snowballs, each rounded with a wider cross
+  [-.15,.15].forEach(dx=>v(SMX+dx,2.36,SMZ+.43,.1,.1,.04,COAL));   // coal eyes
+  v(SMX,2.2,SMZ+.52,.11,.11,.32,ORNG);v(SMX,2.22,SMZ+.7,.07,.07,.08,ORNG);   // carrot nose
+  [-.1,-.03,.04,.1].forEach((dx,i)=>v(SMX+dx*1.6,2.06+Math.abs(dx)*.5,SMZ+.43,.07,.05,.04,COAL));   // little coal smile
+  [1.25,1.52,1.78].forEach(y=>v(SMX,y,SMZ+.58,.11,.11,.06,COAL));   // buttons
+  v(SMX,1.93,SMZ,.92,.16,.92,NAVY);v(SMX+.24,1.5,SMZ+.61,.18,.5,.06,NAVY);v(SMX+.24,1.54,SMZ+.64,.19,.08,.02,ORNG);v(SMX+.24,1.74,SMZ+.64,.19,.08,.02,ORNG);   // team scarf
+  v(SMX,2.63,SMZ,.8,.13,.8,ORNG);v(SMX,2.76,SMZ,.72,.26,.72,NAVY);v(SMX,3.02,SMZ,.24,.2,.24,ORNG);   // beanie with a pom
+  [-1,1].forEach(s=>{v(SMX+s*.88,1.56,SMZ,.62,.08,.08,STK);v(SMX+s*1.15,1.6,SMZ,.08,.36,.08,STK);v(SMX+s*1.02,1.64,SMZ,.06,.06,.2,STK)});   // stick arms
+  v(SMX+1.1,0,SMZ-.75,.5,.4,.5,W);v(SMX+1.1,.38,SMZ-.75,.36,.1,.36,W2)}   // a spare snowball
 // ---- winter: snow on the roofs, ledges, hedges, parked cars and in patches on the lawn (same ?snow switch) ----
 if(WINTER){const SNW='#f2f6fc',SN2='#e6edf7';
   // office tower roof, around the crest (crest stays visible), with a couple of soft drifts, and caps on the rooftop units
@@ -515,7 +528,7 @@ if(WINTER){const SNW='#f2f6fc',SN2='#e6edf7';
   PCARS.forEach(([x,z],i)=>{v(x,1.35,z+(z>-5?-.2:.2),1.3,.07,1.6,SNW);v(x,.85,z+(z>-5?1.15:-1.15),1.5,.05,.7,SN2)});
   // patches on the lawn, kept off the roads, paths, fields, plaza, parking, dome, holiday tree and the buildings
   const clear=(x,z)=>(Math.abs(x)<17.5&&z>-19&&z<5)||Math.hypot(x,z-PZ)<PR+.6||(Math.abs(x)<2&&z<16)||(z>14.8&&z<22.5)||(x>-72&&x<-18&&z>-9.5&&z<7.5)||
-    (Math.abs(x-DX)<DL/2+1.5&&Math.abs(z-DZ)<DW+1.5)||(x>20&&x<48&&z>-18&&z<2)||(x>31&&x<37&&z<17)||(x>12&&z>5.5&&z<10.5)||Math.hypot(x-XT,z-ZT)<2.6||x>47||Math.abs(x+16.5)<.8&&Math.abs(z-4)<.8;
+    (Math.abs(x-DX)<DL/2+1.5&&Math.abs(z-DZ)<DW+1.5)||(x>20&&x<48&&z>-18&&z<2)||(x>31&&x<37&&z<17)||(x>12&&z>5.5&&z<10.5)||Math.hypot(x-XT,z-ZT)<2.6||Math.hypot(x-SMX,z-SMZ)<2.2||x>47||Math.abs(x+16.5)<.8&&Math.abs(z-4)<.8;
   let sr=11;const sn=()=>(sr=(sr*16807)%2147483647)/2147483647;
   for(let k=0,n=0;k<900&&n<150;k++){const x=-85+sn()*130,z=-45+sn()*70;if(clear(x,z))continue;n++;
     const w=.7+sn()*1.8,d=.6+sn()*1.4;v(x,.02,z,w,.03,d,SN2);v(x+(sn()-.5)*w*.6,.02,z+(sn()-.5)*d*.6,w*.7,.035,d*.8,SN2);v(x+(sn()-.5)*w*.3,.03,z+(sn()-.5)*d*.3,w*.45,.04,d*.45,SNW)}}
@@ -770,6 +783,7 @@ const COL=[[-14.4,14.4,-8.5,-7.9],[-14.45,-13.95,-8.2,2.6],[13.95,14.45,-8.2,2.6
  [-30-3.1,-30+3.1,-7.7,-6.7],[-16.7,-16.3,3.8,4.2]];
 TREES.forEach(([x,z])=>COL.push([x-.4,x+.4,z-.4,z+.4]));
 if(HOLI)COL.push([XT-1.95,XT+1.95,ZT-1.95,ZT+1.95]);   // the holiday tree + presents
+if(WINTER)COL.push([SMX-.75,SMX+.75,SMZ-.75,SMZ+.75],[SMX+.8,SMX+1.4,SMZ-1.05,SMZ-.45]);   // the snowman + his spare snowball
 // the pro facility: office tower, atrium glass (doors open), lobby desk + planter, plaza planters, hedges, practice dome, windscreens, parked cars, light poles
 COL.push([-16.2,16.2,-18.2,-8.7],[1.6,2.4,3.2,4.6],[-2.5,-1.7,3.5,4.3],[-13,-4.5,3.05,4.4],[4.5,13,3.05,4.4],[DX-DL/2-.2,DX+DL/2+.2,DZ-DW-.2,DZ+DW+.2],[-70,-50,-8.5,-8.3],[-40,-20,-8.5,-8.3],
  ...[[-4.1,PZ-3.2],[4.1,PZ-3.2],[-4.1,PZ+3.2],[4.1,PZ+3.2]].map(([x,z])=>[x-.6,x+.6,z-.6,z+.6]),...PCARS.map(([x,z])=>[x-.8,x+.8,z-1.55,z+1.55]),...PLIGHT.map(([x,z])=>[x-.3,x+.3,z-.3,z+.3]));
