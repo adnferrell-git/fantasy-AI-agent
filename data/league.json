@@ -1838,8 +1838,11 @@
      "inj": null
     },
     {
-     "id": "0",
-     "name": "0"
+     "id": "8228",
+     "name": "Jaylen Warren",
+     "pos": "RB",
+     "team": "PIT",
+     "inj": null
     },
     {
      "id": "12185",
@@ -1904,13 +1907,6 @@
      "name": "Treylon Burks",
      "pos": "WR",
      "team": "WAS",
-     "inj": null
-    },
-    {
-     "id": "8228",
-     "name": "Jaylen Warren",
-     "pos": "RB",
-     "team": "PIT",
      "inj": null
     },
     {
