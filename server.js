@@ -45,6 +45,16 @@ const sbCache = {};
 const POSAVG = { QB: 17, RB: 11, WR: 11, TE: 8, K: 8, DEF: 7 };
 // Normal CDF (Abramowitz-Stegun erf), for the win chance.
 const phi = z => { const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2), e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2); return z >= 0 ? (1 + e) / 2 : (1 - e) / 2; };
+// Playoff brackets (winners + losers/consolation), kept 10 minutes. Empty lists if Sleeper doesn't answer.
+let brCache = { at: 0, id: '', W: [], L: [] };
+async function brackets() {
+  if (brCache.id === LG.id && Date.now() - brCache.at < 6e5) return brCache;
+  try {
+    const [W, L] = await Promise.all([get(`/league/${LG.id}/winners_bracket`), get(`/league/${LG.id}/losers_bracket`).catch(() => [])]);
+    brCache = { at: Date.now(), id: LG.id, W: Array.isArray(W) ? W : [], L: Array.isArray(L) ? L : [] };
+  } catch { brCache = { at: Date.now() - 5e5, id: LG.id, W: [], L: [] }; }
+  return brCache;
+}
 async function scoreboard(week) {
   if (!LG) return { error: 'Still loading the league. Try again in a minute.' };
   const cur = LG.week, wk = Math.min(Math.max(+week || cur, 1), cur), past = wk < cur;
@@ -85,7 +95,7 @@ async function scoreboard(week) {
     const sd = Math.sqrt(a.vr + b.vr);
     const win = sd < 0.5 ? (a.proj > b.proj ? 1 : a.proj < b.proj ? 0 : 0.5) : phi((a.proj - b.proj) / sd);
     delete a.vr; delete b.vr;
-    return { a, b, win: Math.round(win * 100), mine: a.mine, live: !past && (a.live || b.live) };
+    return { a, b, win: Math.round(win * 100), mine: a.mine, live: !past && (a.live || b.live), ra: x.roster_id, rb: y.roster_id };
   }).sort((p, q) => q.mine - p.mine);
   const scored = games.some(x => x.a.pts + x.b.pts > 0);
   // 'live' only while a starter's game is on right now. Between game windows (Thursday night to Sunday, or Sunday
@@ -98,8 +108,28 @@ async function scoreboard(week) {
   const standings = LG.rosters.map(r => { const st = r.settings || {}; return { owner: LG.owner[r.roster_id], mine: r.owner_id === LG.uid, w: st.wins || 0, l: st.losses || 0, t: st.ties || 0,
     pf: Math.round(((st.fpts || 0) + (st.fpts_decimal || 0) / 100) * 10) / 10 }; }).sort((p, q) => q.w - p.w || p.l - q.l || q.pf - p.pf);
   // Playoff picture: how many teams get in, when it starts, and which round this week is (rounds are 1 week unless set otherwise).
-  const po = LG.po || {}, round = po.start && wk >= po.start ? (po.oneWeek ? wk - po.start + 1 : Math.floor((wk - po.start) / 2) + 1) : 0;
+  const po = LG.po || {};
+  let round = po.start && wk >= po.start ? (po.oneWeek ? wk - po.start + 1 : Math.floor((wk - po.start) / 2) + 1) : 0;
   const playoffs = po.start ? { start: po.start, teams: po.teams, round } : null;
+  if (round) {
+    // Sleeper's brackets say which games are for the title and which are consolation; label each tile with it.
+    const br = await brackets(), W = br.W, maxR = W.length ? Math.max(...W.map(e => +e.r || 0)) : 0;
+    if (po.type === 1 && maxR) round = playoffs.round = Math.min(wk - po.start + 1, maxR); // only the final is 2 weeks
+    const rName = r => r === maxR ? 'Championship' : r === maxR - 1 ? 'Semifinal' : r === maxR - 2 ? 'Quarterfinal' : 'Round ' + r;
+    const same = (e, p, q) => (e.t1 === p && e.t2 === q) || (e.t1 === q && e.t2 === p);
+    const find = (list, p, q) => list.find(e => +e.r === round && same(e, p, q)) || list.find(e => same(e, p, q));
+    games.forEach(x => {
+      const e = find(W, x.ra, x.rb), l = !e && find(br.L, x.ra, x.rb);
+      if (e) { const pn = +e.p || 0; x.tag = pn > 1 ? { kind: 'place', text: `${pn === 3 ? '3rd' : pn + 'th'} place game` } : { kind: 'title', text: pn === 1 ? 'Championship' : rName(+e.r) }; }
+      else if (l) x.tag = { kind: 'cons', text: 'Consolation' };
+    });
+    if (maxR && round <= maxR) playoffs.name = round === maxR ? 'Championship' : /final$/.test(rName(round)) ? rName(round) + 's' : rName(round);
+    // Top seeds that skip this round: placed straight into next round's games (no game feeding that spot).
+    const byes = [];
+    W.filter(e => +e.r === round + 1).forEach(e => [['t1', 't1_from'], ['t2', 't2_from']].forEach(([t, f]) => { if (e[t] != null && !e[f]) byes.push(LG.owner[e[t]] || 'Team ' + e[t]); }));
+    if (byes.length && W.some(e => +e.r === round)) playoffs.byes = byes;
+  }
+  games.forEach(x => { delete x.ra; delete x.rb; });
   const data = { week: wk, current: cur, status, playoffs, next: next ? new Date(next).toISOString() : null, games, standings, updated: new Date().toISOString() };
   sbCache[wk] = { at: Date.now(), past, data };
   return data;
@@ -211,7 +241,7 @@ async function refresh() {
   const owner = {}; rosters.forEach(r => owner[r.roster_id] = name[r.owner_id] || 'Team ' + r.roster_id);
   const ls0 = lg.settings || {};
   LG = { id, season: st.season, week: wk, uid: u.user_id, users, rosters, owner,
-    po: { start: +ls0.playoff_week_start || 0, teams: +ls0.playoff_teams || 0, oneWeek: !+ls0.playoff_round_type } };
+    po: { start: +ls0.playoff_week_start || 0, teams: +ls0.playoff_teams || 0, oneWeek: !+ls0.playoff_round_type, type: +ls0.playoff_round_type || 0 } };
   // Sleeper marks an empty starting spot as '0' (someone was dropped or traded and nobody was moved in).
   // Keep it as a named empty slot so the page and the staff see the hole instead of a player called "0".
   const SLOTS = (lg.roster_positions || []).filter(x => x !== 'BN' && x !== 'IR' && x !== 'TAXI');

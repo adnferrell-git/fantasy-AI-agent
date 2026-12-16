@@ -153,13 +153,19 @@ nav{margin-bottom:18px}
 .wpl{display:flex;justify-content:space-between;font-size:11px;color:var(--mu)}.wpl .st{font-family:'Press Start 2P',ui-monospace,monospace;font-size:8px;align-self:center}
 .wpl .st.live{color:var(--rd)}.wpl .st.live:before{content:"●";margin-right:5px;animation:p 1.2s infinite}.wpl .st.fin{color:var(--wa)}
 .wtag{font-family:'Press Start 2P',ui-monospace,monospace;font-size:8px;padding:3px 5px;border-radius:2px;margin-left:6px;vertical-align:middle}.wtag.w{background:#1d4a2e;color:var(--ac)}.wtag.l{background:#3a1717;color:var(--rd)}
-@media(min-width:760px){.sbt.mine{display:grid;grid-template-columns:1fr minmax(220px,1.1fr) 1fr;grid-template-areas:"a bar b" "a lbl b";column-gap:26px;padding:16px 20px}
- .sbt.mine>.sbs:first-child{grid-area:a}.sbt.mine>.wp{grid-area:bar;align-self:end;height:12px}.sbt.mine>.wpl{grid-area:lbl;align-self:start;font-size:13px}
+@media(min-width:760px){.sbt.mine{display:grid;grid-template-columns:1fr minmax(220px,1.1fr) 1fr;grid-template-areas:"a bar b" "a lbl b";}
+ .sbt.mine.tagged{grid-template-areas:"tag tag tag" "a bar b" "a lbl b"}.sbt.mine>.sbtag{grid-area:tag;text-align:center}
+ .sbt.mine{column-gap:26px;padding:16px 20px}
+ .sbt.mine>.sbs:first-child,.sbt.mine>.sbtag+.sbs{grid-area:a}.sbt.mine>.wp{grid-area:bar;align-self:end;height:12px}.sbt.mine>.wpl{grid-area:lbl;align-self:start;font-size:13px}
  .sbt.mine>.sbs:last-child{grid-area:b;flex-direction:row-reverse;text-align:right}.sbt.mine>.sbs:last-child .pt{text-align:left}}
 .stcard{max-width:620px}#stand{width:100%;border-collapse:collapse;font-size:13px}#stand th{font-weight:400;color:var(--mu);font-size:11px;text-align:right;padding:2px 6px}#stand th:nth-child(2){text-align:left}
 #stand td{padding:4px 6px;border-top:1px solid var(--line);text-align:right}#stand td:nth-child(1){color:var(--mu);width:28px}#stand td:nth-child(2){text-align:left}#stand tr.me td:nth-child(2){color:var(--ac);font-weight:600}
 #stand tr.cut td{border-top:2px dashed var(--wa)}#stand .gb{font-size:11px;color:var(--mu);font-weight:400;margin-left:6px}#stand tr.in td:nth-child(1){color:var(--wa)}#stand .pt{font-size:10px;font-weight:600;letter-spacing:.5px;padding:1px 6px;border-radius:99px;margin-left:6px;vertical-align:1px}#stand .pt.x{background:#163a2c;color:var(--ac)}#stand .pt.e{background:#2a2f3d;color:var(--mu)}#stand tr.out td{color:var(--mu)}
 #stnote{font-size:12px;margin:-4px 0 10px}#stnote b{color:var(--wa);font-weight:600}
+.sbtag{font-family:'Press Start 2P',ui-monospace,monospace;font-size:9px;letter-spacing:.5px;text-transform:uppercase;margin:-2px 0 9px;color:var(--mu)}
+.sbtag.title{color:#ffd23f}.sbtag.place{color:#9fb3d9}.sbtag.cons{color:#7d8bab}
+.sbt.tagged:has(.sbtag.title){border-color:#ffd23f55}.sbt.mine.tagged:has(.sbtag.title){border-color:var(--ac)}
+.sbbye{grid-column:1/-1;font-size:13px;color:var(--mu);padding:2px 4px}.sbbye b{color:var(--tx)}
 .sbnone{display:block!important;text-align:center;padding:18px 16px!important;color:var(--mu);font-size:14px}.sbnone b{display:block;color:var(--tx);font-size:16px;margin-bottom:4px}
 </style></head><body>
 <div id="greet"><div class="box"><div class="big bob">🧑‍🏫</div><h2>Assistant Coach</h2>
@@ -1259,15 +1265,18 @@ function renderSB(){const d=SBD,el=$('#sb');if(!d)return;if(d.error){el.textCont
   const fin=d.status==='final';
   const nk=d.next?new Date(d.next).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'}):'';
   const po=d.playoffs||null,rd=po&&po.round||0;
-  $('#sbstat').textContent=`Week ${d.week}${rd?' · Playoffs round '+rd:''} · ${fin?'final scores':d.status==='live'?'games live · auto-refreshing':d.status==='between'?'no games on right now'+(nk?' · next kickoff '+nk:''):'kickoff soon'+(nk?' · '+nk:'')}`;
+  $('#sbstat').textContent=`Week ${d.week}${rd?' · Playoffs · '+(po.name||'round '+rd):''} · ${fin?'final scores':d.status==='live'?'games live · auto-refreshing':d.status==='between'?'no games on right now'+(nk?' · next kickoff '+nk:''):'kickoff soon'+(nk?' · '+nk:'')}`;
   el.classList.remove('mu');
   el.innerHTML=d.games.map(g=>{const tie=g.a.pts===g.b.pts,aw=fin&&!tie&&g.a.pts>g.b.pts,bw=fin&&!tie&&g.b.pts>g.a.pts;
     const tot=g.a.pts+g.b.pts,share=fin?(tot?Math.round(g.a.pts/tot*100):50):g.win;
     const st=fin?'<span class="st fin">FINAL</span>':(g.live!=null?g.live:d.status==='live')?'<span class="st live">LIVE</span>':'<span class="st">WIN CHANCE</span>';
-    return `<div class="sbt ${g.mine?'mine':''}">${sbSide(g.a,fin,aw)}<div class="wp" title="${fin?'Share of points':'Win chance from live points + projections'}"><i style="width:${share}%"></i></div>
+    const tg=g.tag?`<div class="sbtag ${esc(g.tag.kind)}">${g.tag.kind==='title'?'🏆 ':''}${esc(g.tag.text)}</div>`:'';
+    return `<div class="sbt ${g.mine?'mine':''} ${g.tag?'tagged':''}">${tg}${sbSide(g.a,fin,aw)}<div class="wp" title="${fin?'Share of points':'Win chance from live points + projections'}"><i style="width:${share}%"></i></div>
       <div class="wpl"><span>${fin?f1(g.a.pts):g.win+'%'}</span>${st}<span>${fin?f1(g.b.pts):(100-g.win)+'%'}</span></div>${sbSide(g.b,fin,bw)}</div>`}).join('')||'<div class="mu">No matchups this week.</div>';
   // no tile for Aiden (playoff bye, knocked out, or a week off): say so instead of leaving him out silently
   if(d.games.length&&!d.games.some(g=>g.mine))el.insertAdjacentHTML('afterbegin',`<div class="sbt mine sbnone"><b>No game for you in Week ${d.week}</b>${rd?'You\'re not in a playoff matchup this week. Here\'s the rest of the bracket.':'You don\'t have a matchup this week. Here\'s the rest of the league.'}</div>`);
+  // top seeds sitting out this round (straight into the next one)
+  if(po&&po.byes&&po.byes.length)el.insertAdjacentHTML('beforeend',`<div class="sbbye">🛋️ <b>Bye${po.byes.length>1?'s':''} this round:</b> ${po.byes.map(esc).join(', ')} · straight to the next round</div>`);
   // playoff line: dashed line under the last seed that gets in; before the playoffs, how far back Aiden is
   const ss=d.standings||[],nT=po&&po.teams&&ss.length>po.teams?po.teams:0,last=nT?ss[nT-1]:null,left=po&&!rd?Math.max(po.start-d.current,0):0;
   $('#stnote').innerHTML=nT?(rd?`Playoffs · top <b>${nT}</b> made it`:`Top <b>${nT}</b> make the playoffs · starts Week ${po.start}${left?` · ${left} regular-season week${left>1?'s':''} left`:''}`):'';
