@@ -20,7 +20,7 @@
      "name": "Jahmyr Gibbs",
      "pos": "RB",
      "team": "DET",
-     "inj": "Out"
+     "inj": "Questionable"
     },
     {
      "id": "9753",
@@ -127,7 +127,7 @@
      "name": "Chris Godwin Jr.",
      "pos": "WR",
      "team": "TB",
-     "inj": "Out"
+     "inj": "Questionable"
     },
     {
      "id": "7600",
@@ -397,7 +397,7 @@
      "name": "Tre' Harris",
      "pos": "WR",
      "team": "LAC",
-     "inj": "Out"
+     "inj": "Questionable"
     },
     {
      "id": "12536",
@@ -567,7 +567,7 @@
      "name": "Chris Rodriguez Jr.",
      "pos": "RB",
      "team": "JAX",
-     "inj": "Out"
+     "inj": null
     },
     {
      "id": "11564",
@@ -602,7 +602,7 @@
      "name": "Antonio Williams",
      "pos": "WR",
      "team": "WAS",
-     "inj": "Out"
+     "inj": "Questionable"
     },
     {
      "id": "4177",
@@ -751,7 +751,7 @@
      "name": "Seth McGowan",
      "pos": "RB",
      "team": "IND",
-     "inj": "Out"
+     "inj": "Questionable"
     },
     {
      "id": "7588",
@@ -779,7 +779,7 @@
      "name": "Rashid Shaheed",
      "pos": "WR",
      "team": "SEA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9482",
@@ -995,10 +995,10 @@
      "inj": null
     },
     {
-     "id": "5846",
-     "name": "DK Metcalf",
+     "id": "12492",
+     "name": "Pat Bryant",
      "pos": "WR",
-     "team": "PIT",
+     "team": "DEN",
      "inj": null
     },
     {
@@ -1016,24 +1016,24 @@
      "inj": null
     },
     {
-     "id": "12492",
-     "name": "Pat Bryant",
+     "id": "5846",
+     "name": "DK Metcalf",
      "pos": "WR",
-     "team": "DEN",
+     "team": "PIT",
      "inj": null
     },
     {
-     "id": "6083",
-     "name": "Matt Gay",
+     "id": "1433",
+     "name": "Brandon McManus",
      "pos": "K",
-     "team": "LV",
+     "team": "LAR",
      "inj": null
     },
     {
-     "id": "WAS",
-     "name": "Washington Commanders",
+     "id": "KC",
+     "name": "Kansas City Chiefs",
      "pos": "DEF",
-     "team": "WAS",
+     "team": "KC",
      "inj": null
     }
    ],
@@ -1057,20 +1057,13 @@
      "name": "Quinshon Judkins",
      "pos": "RB",
      "team": "CLE",
-     "inj": "Out"
+     "inj": "Questionable"
     },
     {
      "id": "13670",
      "name": "Harrison Wallace III",
      "pos": "WR",
      "team": "ARI",
-     "inj": null
-    },
-    {
-     "id": "1433",
-     "name": "Brandon McManus",
-     "pos": "K",
-     "team": "LAR",
      "inj": null
     },
     {
@@ -1086,6 +1079,13 @@
      "pos": "WR",
      "team": "NE",
      "inj": "IR"
+    },
+    {
+     "id": "6083",
+     "name": "Matt Gay",
+     "pos": "K",
+     "team": "LV",
+     "inj": null
     },
     {
      "id": "6803",
@@ -1109,17 +1109,17 @@
      "inj": null
     },
     {
-     "id": "KC",
-     "name": "Kansas City Chiefs",
-     "pos": "DEF",
-     "team": "KC",
-     "inj": null
-    },
-    {
      "id": "NYJ",
      "name": "New York Jets",
      "pos": "DEF",
      "team": "NYJ",
+     "inj": null
+    },
+    {
+     "id": "WAS",
+     "name": "Washington Commanders",
+     "pos": "DEF",
+     "team": "WAS",
      "inj": null
     }
    ]
@@ -1183,7 +1183,7 @@
      "name": "D'Andre Swift",
      "pos": "RB",
      "team": "CHI",
-     "inj": "Out"
+     "inj": null
     },
     {
      "id": "11786",
@@ -1206,20 +1206,6 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "team": "SEA",
-     "inj": null
-    },
-    {
-     "id": "11557",
-     "name": "Joe Milton",
-     "pos": "QB",
-     "team": "PHI",
-     "inj": null
-    },
-    {
-     "id": "11631",
-     "name": "Brian Thomas Jr.",
-     "pos": "WR",
-     "team": "JAX",
      "inj": null
     },
     {
@@ -1248,7 +1234,7 @@
      "name": "Darren Waller",
      "pos": "TE",
      "team": "CAR",
-     "inj": "Out"
+     "inj": "Questionable"
     },
     {
      "id": "3271",
@@ -1258,11 +1244,25 @@
      "inj": null
     },
     {
+     "id": "4972",
+     "name": "Mason Rudolph",
+     "pos": "QB",
+     "team": "PIT",
+     "inj": null
+    },
+    {
      "id": "6011",
      "name": "Gardner Minshew II",
      "pos": "QB",
      "team": "ARI",
      "inj": "IR"
+    },
+    {
+     "id": "6797",
+     "name": "Justin Herbert",
+     "pos": "QB",
+     "team": "LAC",
+     "inj": null
     },
     {
      "id": "7021",
@@ -1633,31 +1633,24 @@
      "inj": null
     },
     {
-     "id": "4147",
-     "name": "Samaje Perine",
+     "id": "12495",
+     "name": "Ollie Gordon II",
      "pos": "RB",
-     "team": "CIN",
-     "inj": null
+     "team": "MIA",
+     "inj": "Doubtful"
     },
     {
-     "id": "8180",
-     "name": "Jalen Nailor",
+     "id": "6786",
+     "name": "CeeDee Lamb",
      "pos": "WR",
-     "team": "LV",
-     "inj": null
+     "team": "DAL",
+     "inj": "Questionable"
     },
     {
      "id": "7547",
      "name": "Amon-Ra St. Brown",
      "pos": "WR",
      "team": "DET",
-     "inj": null
-    },
-    {
-     "id": "3214",
-     "name": "Hunter Henry",
-     "pos": "TE",
-     "team": "NE",
      "inj": null
     },
     {
@@ -1668,11 +1661,18 @@
      "inj": null
     },
     {
+     "id": "4147",
+     "name": "Samaje Perine",
+     "pos": "RB",
+     "team": "CIN",
+     "inj": null
+    },
+    {
      "id": "13346",
      "name": "Denzel Boston",
      "pos": "WR",
      "team": "CLE",
-     "inj": "Out"
+     "inj": "Questionable"
     },
     {
      "id": "11792",
@@ -1705,18 +1705,18 @@
      "inj": null
     },
     {
-     "id": "12495",
-     "name": "Ollie Gordon II",
-     "pos": "RB",
-     "team": "MIA",
-     "inj": "Out"
-    },
-    {
      "id": "12545",
      "name": "Tyler Shough",
      "pos": "QB",
      "team": "NO",
      "inj": "Out"
+    },
+    {
+     "id": "12787",
+     "name": "Josh Williams",
+     "pos": "RB",
+     "team": "TB",
+     "inj": null
     },
     {
      "id": "13286",
@@ -1733,6 +1733,13 @@
      "inj": null
     },
     {
+     "id": "3214",
+     "name": "Hunter Henry",
+     "pos": "TE",
+     "team": "NE",
+     "inj": null
+    },
+    {
      "id": "4454",
      "name": "Kendrick Bourne",
      "pos": "WR",
@@ -1745,13 +1752,6 @@
      "pos": "WR",
      "team": "WAS",
      "inj": "IR"
-    },
-    {
-     "id": "6786",
-     "name": "CeeDee Lamb",
-     "pos": "WR",
-     "team": "DAL",
-     "inj": "Questionable"
     },
     {
      "id": "7812",
@@ -1842,7 +1842,7 @@
      "name": "Parker Washington",
      "pos": "WR",
      "team": "JAX",
-     "inj": "Out"
+     "inj": "Questionable"
     },
     {
      "id": "12185",
