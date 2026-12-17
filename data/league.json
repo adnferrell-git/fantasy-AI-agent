@@ -27,7 +27,7 @@
      "name": "Zach Charbonnet",
      "pos": "RB",
      "team": "SEA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12501",
@@ -141,7 +141,7 @@
      "name": "Isiah Pacheco",
      "pos": "RB",
      "team": "DET",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "CIN",
@@ -169,7 +169,7 @@
      "name": "Tony Pollard",
      "pos": "RB",
      "team": "TEN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "9224",
@@ -190,7 +190,7 @@
      "name": "Christian Watson",
      "pos": "WR",
      "team": "GB",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5001",
@@ -248,7 +248,7 @@
      "name": "Adonai Mitchell",
      "pos": "WR",
      "team": "NYJ",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12469",
@@ -418,7 +418,7 @@
      "name": "Alvin Kamara",
      "pos": "RB",
      "team": "NO",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "5045",
@@ -672,7 +672,7 @@
      "name": "Rhamondre Stevenson",
      "pos": "RB",
      "team": "NE",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "6801",
@@ -765,7 +765,7 @@
      "name": "Rachaad White",
      "pos": "RB",
      "team": "WAS",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8676",
@@ -956,7 +956,7 @@
      "name": "Patrick Mahomes",
      "pos": "QB",
      "team": "KC",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8150",
@@ -1077,7 +1077,7 @@
      "name": "Brandon Aiyuk",
      "pos": "WR",
      "team": "WAS",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9493",
@@ -1226,7 +1226,7 @@
      "name": "Darren Waller",
      "pos": "TE",
      "team": "CAR",
-     "inj": "Questionable"
+     "inj": "Doubtful"
     },
     {
      "id": "3271",
@@ -1331,7 +1331,7 @@
      "name": "Caleb Douglas",
      "pos": "WR",
      "team": "MIA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "11533",
@@ -1608,7 +1608,7 @@
      "name": "Joe Burrow",
      "pos": "QB",
      "team": "CIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12787",
@@ -1650,7 +1650,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "team": "CIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13346",
@@ -1827,7 +1827,7 @@
      "name": "Parker Washington",
      "pos": "WR",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12185",
@@ -1899,7 +1899,7 @@
      "name": "DeMario Douglas",
      "pos": "WR",
      "team": "NE",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9506",
