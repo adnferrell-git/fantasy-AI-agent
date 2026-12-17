@@ -44,10 +44,10 @@
      "inj": null
     },
     {
-     "id": "12506",
-     "name": "Harold Fannin Jr.",
+     "id": "5844",
+     "name": "T.J. Hockenson",
      "pos": "TE",
-     "team": "CLE",
+     "team": "MIN",
      "inj": "Questionable"
     },
     {
@@ -95,6 +95,13 @@
      "inj": null
     },
     {
+     "id": "12506",
+     "name": "Harold Fannin Jr.",
+     "pos": "TE",
+     "team": "CLE",
+     "inj": "Questionable"
+    },
+    {
      "id": "12522",
      "name": "Cam Ward",
      "pos": "QB",
@@ -123,13 +130,6 @@
      "inj": null
     },
     {
-     "id": "5844",
-     "name": "T.J. Hockenson",
-     "pos": "TE",
-     "team": "MIN",
-     "inj": "Questionable"
-    },
-    {
      "id": "7600",
      "name": "Pat Freiermuth",
      "pos": "TE",
@@ -144,10 +144,10 @@
      "inj": null
     },
     {
-     "id": "CHI",
-     "name": "Chicago Bears",
+     "id": "CIN",
+     "name": "Cincinnati Bengals",
      "pos": "DEF",
-     "team": "CHI",
+     "team": "CIN",
      "inj": null
     }
    ]
@@ -190,7 +190,7 @@
      "name": "Christian Watson",
      "pos": "WR",
      "team": "GB",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "5001",
@@ -661,10 +661,10 @@
      "inj": null
     },
     {
-     "id": "13414",
-     "name": "Kaelon Black",
+     "id": "7588",
+     "name": "Javonte Williams",
      "pos": "RB",
-     "team": "SF",
+     "team": "DAL",
      "inj": null
     },
     {
@@ -675,10 +675,10 @@
      "inj": null
     },
     {
-     "id": "11635",
-     "name": "Ladd McConkey",
+     "id": "6801",
+     "name": "Tee Higgins",
      "pos": "WR",
-     "team": "LAC",
+     "team": "CIN",
      "inj": null
     },
     {
@@ -703,10 +703,10 @@
      "inj": null
     },
     {
-     "id": "6801",
-     "name": "Tee Higgins",
+     "id": "11635",
+     "name": "Ladd McConkey",
      "pos": "WR",
-     "team": "CIN",
+     "team": "LAC",
      "inj": null
     },
     {
@@ -747,24 +747,17 @@
      "inj": null
     },
     {
-     "id": "13424",
-     "name": "Seth McGowan",
+     "id": "13414",
+     "name": "Kaelon Black",
      "pos": "RB",
-     "team": "IND",
-     "inj": "Questionable"
-    },
-    {
-     "id": "7588",
-     "name": "Javonte Williams",
-     "pos": "RB",
-     "team": "DAL",
+     "team": "SF",
      "inj": null
     },
     {
      "id": "8116",
      "name": "Pierre Strong Jr.",
      "pos": "RB",
-     "team": "FA",
+     "team": "PIT",
      "inj": null
     },
     {
@@ -1434,10 +1427,10 @@
      "inj": "Questionable"
     },
     {
-     "id": "CLE",
-     "name": "Cleveland Browns",
+     "id": "NO",
+     "name": "New Orleans Saints",
      "pos": "DEF",
-     "team": "CLE",
+     "team": "NO",
      "inj": null
     }
    ]
