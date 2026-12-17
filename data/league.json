@@ -48,7 +48,7 @@
      "name": "Harold Fannin Jr.",
      "pos": "TE",
      "team": "CLE",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13345",
@@ -69,7 +69,7 @@
      "name": "Chris Boswell",
      "pos": "K",
      "team": "PIT",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "PIT",
@@ -120,14 +120,14 @@
      "name": "Chris Godwin Jr.",
      "pos": "WR",
      "team": "TB",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5844",
      "name": "T.J. Hockenson",
      "pos": "TE",
      "team": "MIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "7600",
@@ -169,7 +169,7 @@
      "name": "Tony Pollard",
      "pos": "RB",
      "team": "TEN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9224",
@@ -248,7 +248,7 @@
      "name": "Adonai Mitchell",
      "pos": "WR",
      "team": "NYJ",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12469",
@@ -262,7 +262,7 @@
      "name": "Konata Mumpfield",
      "pos": "WR",
      "team": "LAR",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13294",
@@ -332,7 +332,7 @@
      "name": "Bhayshul Tuten",
      "pos": "RB",
      "team": "JAX",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12534",
@@ -560,7 +560,7 @@
      "name": "Xavier Hutchinson",
      "pos": "WR",
      "team": "HOU",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "10219",
@@ -630,7 +630,7 @@
      "name": "Tucker Kraft",
      "pos": "TE",
      "team": "GB",
-     "inj": "Out"
+     "inj": "IR"
     },
     {
      "id": "9486",
@@ -758,13 +758,13 @@
      "name": "Javonte Williams",
      "pos": "RB",
      "team": "DAL",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8116",
      "name": "Pierre Strong Jr.",
      "pos": "RB",
-     "team": "GB",
+     "team": "FA",
      "inj": null
     },
     {
@@ -772,14 +772,14 @@
      "name": "Rachaad White",
      "pos": "RB",
      "team": "WAS",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8676",
      "name": "Rashid Shaheed",
      "pos": "WR",
      "team": "SEA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "9482",
@@ -793,7 +793,7 @@
      "name": "Tank Dell",
      "pos": "WR",
      "team": "HOU",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "LAR",
@@ -849,7 +849,7 @@
      "name": "Brock Bowers",
      "pos": "TE",
      "team": "LV",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12533",
@@ -970,7 +970,7 @@
      "name": "Kyren Williams",
      "pos": "RB",
      "team": "LAR",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12472",
@@ -1005,7 +1005,7 @@
      "name": "Kyle Pitts Sr.",
      "pos": "TE",
      "team": "ATL",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "5846",
@@ -1310,7 +1310,7 @@
      "name": "Zay Flowers",
      "pos": "WR",
      "team": "BAL",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12519",
@@ -1431,7 +1431,7 @@
      "name": "Greg Dulcich",
      "pos": "TE",
      "team": "MIA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "CLE",
@@ -1629,14 +1629,14 @@
      "name": "Ollie Gordon II",
      "pos": "RB",
      "team": "MIA",
-     "inj": "Doubtful"
+     "inj": "Questionable"
     },
     {
      "id": "6786",
      "name": "CeeDee Lamb",
      "pos": "WR",
      "team": "DAL",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "7547",
@@ -1694,7 +1694,7 @@
      "name": "Bucky Irving",
      "pos": "RB",
      "team": "TB",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "1166",
@@ -1792,7 +1792,7 @@
      "name": "Josh Jacobs",
      "pos": "RB",
      "team": "GB",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12527",
