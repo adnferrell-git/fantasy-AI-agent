@@ -262,7 +262,7 @@
      "name": "Konata Mumpfield",
      "pos": "WR",
      "team": "LAR",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "13294",
@@ -349,10 +349,10 @@
      "inj": null
     },
     {
-     "id": "10213",
-     "name": "Tre Tucker",
+     "id": "8137",
+     "name": "George Pickens",
      "pos": "WR",
-     "team": "LV",
+     "team": "DAL",
      "inj": null
     },
     {
@@ -393,11 +393,18 @@
    ],
    "bench": [
     {
+     "id": "10213",
+     "name": "Tre Tucker",
+     "pos": "WR",
+     "team": "LV",
+     "inj": null
+    },
+    {
      "id": "12509",
      "name": "Tre' Harris",
      "pos": "WR",
      "team": "LAC",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "12536",
@@ -446,13 +453,6 @@
      "name": "Jahan Dotson",
      "pos": "WR",
      "team": "ATL",
-     "inj": null
-    },
-    {
-     "id": "8137",
-     "name": "George Pickens",
-     "pos": "WR",
-     "team": "DAL",
      "inj": null
     },
     {
@@ -828,7 +828,7 @@
      "name": "Mike Evans",
      "pos": "WR",
      "team": "SF",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8144",
@@ -907,7 +907,7 @@
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
      "team": "SF",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "6130",
@@ -963,7 +963,7 @@
      "name": "Kyren Williams",
      "pos": "RB",
      "team": "LAR",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12472",
