@@ -14,6 +14,7 @@ function load() { try { return { ...blank(), ...JSON.parse(fs.readFileSync(FILE,
 // Keep the report the owner saw before kickoff. Reports made after his first game kicks off don't count.
 function saveHistory(S, b) {
   if (!S || !S.league || !b || b.error) return false;
+  if (S.over) return false; // season over: the last week's pre-game report stays as it was
   if (S.lock && new Date(S.lock.at) <= Date.now()) return false;
   fs.mkdirSync(HIST, { recursive: true });
   const keep = { made: new Date().toISOString(), season: String(S.league.season), week: S.league.week,
@@ -33,7 +34,7 @@ async function review(core, { key, model, log = console.log } = {}) {
   let files = [];
   try { files = fs.readdirSync(HIST).filter(f => /^week-\d+-\d+\.json$/.test(f)); } catch { return L; }
   const season = String(LG.season), todo = files.map(f => { const [s, w] = f.match(/\d+/g); return { f, s, w: +w, id: `${s}-${w}` }; })
-    .filter(x => !L.graded.includes(x.id) && (x.s < season || (x.s === season && x.w < LG.week))).sort((a, b) => a.s.localeCompare(b.s) || a.w - b.w);
+    .filter(x => !L.graded.includes(x.id) && (x.s < season || (x.s === season && (x.w < LG.week || (LG.over && x.w === LG.week))))).sort((a, b) => a.s.localeCompare(b.s) || a.w - b.w);
   if (!todo.length) return L;
 
   // name -> Sleeper id (players on an NFL team first)

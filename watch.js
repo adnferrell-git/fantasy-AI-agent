@@ -33,6 +33,28 @@ async function loadPlayers() {
   return p;
 }
 
+// The fantasy season has an end: the last playoff week from the league settings (6 teams from Week 15 = Week 17).
+// After it Sleeper's NFL week moves on (18, then starts over at 1 in the NFL playoffs and 0 in the offseason).
+// Returns { last, over, off }: over = nothing left to play in this league; off = NFL offseason (also once the league
+// is renewed for next year, when its lineups don't count yet). Same rule in server.js.
+function seasonEnd(lg, st) {
+  const s = lg.settings || {}, start = +s.playoff_week_start || 0, n = +s.playoff_teams || 0, type = +s.playoff_round_type || 0;
+  const rounds = n > 1 ? Math.ceil(Math.log2(n)) : 0; // round type 1 = 2-week final, 2 = every round is 2 weeks
+  const last = start && rounds ? Math.min(start + (type === 2 ? rounds * 2 : rounds + (type === 1 ? 1 : 0)) - 1, 18) : 18;
+  const t = st.season_type || 'regular';
+  return { last, off: t === 'off', over: lg.status === 'complete' || (+s.last_scored_leg > 0 && (t === 'post' || t === 'off')) || (t === 'regular' && +st.week > last) };
+}
+// This season's THE DYNASTY; in the offseason, until it's renewed on Sleeper, last season's.
+async function findLeague(u, st) {
+  const named = l => l.name.toLowerCase() === LEAGUE_NAME.toLowerCase();
+  const ls = await get(`/user/${u.user_id}/leagues/nfl/${st.season}`) || [];
+  const now = ls.find(named); if (now) return now;
+  const old = await get(`/user/${u.user_id}/leagues/nfl/${st.previous_season || st.season - 1}`).catch(() => null) || [];
+  const lg = old.find(named) || ls[0] || old[0];
+  if (!lg) throw new Error('no Sleeper league found for ' + USERNAME);
+  return lg;
+}
+
 async function main() {
   const players = await loadPlayers();
   const pl = id => {
@@ -41,12 +63,12 @@ async function main() {
   };
 
   const u = await get('/user/' + USERNAME), st = await get('/state/nfl');
-  const ls = await get(`/user/${u.user_id}/leagues/nfl/${st.season}`);
-  const lg = ls.find(l => l.name.toLowerCase() === LEAGUE_NAME.toLowerCase()) || ls[0];
-  const id = lg.league_id, wk = Math.max(+st.week || 1, 1);
+  const lg = await findLeague(u, st), season = lg.season || st.season;
+  const { last, over, off } = seasonEnd(lg, st), nflWk = Math.max(+st.week || 1, 1);
+  const id = lg.league_id, wk = over ? last : nflWk;
   const [users, rosters] = await Promise.all([get(`/league/${id}/users`), get(`/league/${id}/rosters`)]);
   // Check this week and last week, so moves made right as the week flips aren't missed.
-  const weeks = [...new Set([Math.max(wk - 1, 1), wk])];
+  const weeks = [...new Set([Math.max(wk - 1, 1), wk, nflWk])];
   const txs = (await Promise.all(weeks.map(w => get(`/league/${id}/transactions/${w}`).catch(() => [])))).flat();
 
   const name = {}; users.forEach(x => name[x.user_id] = x.display_name);
@@ -63,6 +85,8 @@ async function main() {
   for (const t of fresh) {
     seen.add(t.transaction_id);
     if (firstRun) continue; // first run just learns the history, no spam
+    // Old news: when Sleeper's week starts over after the season, Week 1's moves come back around.
+    if (Date.now() - (t.status_updated || t.created) > 14 * 864e5) continue;
     if (t.type === 'trade') {
       const sides = {};
       const side = rid => (sides[rid] = sides[rid] || []);
@@ -82,8 +106,8 @@ async function main() {
   // Playoff week with no opponent for you (out of the playoffs, or a bye): your lineup doesn't score,
   // so an injured starter is just news, not a "swap him out" ping. Same rule as noGame in server.js.
   const poStart = +(lg.settings || {}).playoff_week_start || 0;
-  let noGame = false;
-  if (mine && poStart && wk >= poStart) {
+  let noGame = over || off; // season over: no lineup to fix until next season
+  if (!noGame && mine && poStart && wk >= poStart) {
     const mu = await get(`/league/${id}/matchups/${wk}`).catch(() => []);
     const my = mu.find(m => m.roster_id === mine.roster_id);
     noGame = mu.length > 0 && !(my && my.matchup_id != null && mu.some(m => m !== my && m.matchup_id === my.matchup_id));
@@ -109,12 +133,12 @@ async function main() {
         benchInj[pid] = p.inj;
         if (firstRun || seedBench) continue;
         await post(starters.has(pid)
-          ? `🩹 ${p.name} (${p.pos}, ${p.team}) is ${p.inj}. No game for you in Week ${wk}, so no swap needed.`
+          ? `🩹 ${p.name} (${p.pos}, ${p.team}) is ${p.inj}. ${over || off ? 'The season is over, so no swap needed' : `No game for you in Week ${wk}, so no swap needed`}.`
           : `🩹 Bench player ${p.name} (${p.pos}, ${p.team}) is ${p.inj}.`);
         continue;
       }
       // Starters: once per status per week, since the lineup needs fixing again each week.
-      const key = `${st.season}-${wk}-${pid}-${p.inj}`;
+      const key = `${season}-${wk}-${pid}-${p.inj}`;
       benchInj[pid] = p.inj; // already told: moving him to the bench won't ping again
       if (alerted.has(key)) continue;
       alerted.add(key);
@@ -125,14 +149,14 @@ async function main() {
 
   // 3) Save a snapshot for the dashboard, and what we've already posted.
   writeJSON(LEAGUE_FILE, {
-    season: st.season, week: wk, league: lg.name,
+    season, week: wk, league: lg.name,
     teams: rosters.map(r => ({
       owner: tm(r.roster_id), mine: r.owner_id === u.user_id, record: `${r.settings.wins}-${r.settings.losses}`,
       starters: (r.starters || []).map(pl), bench: (r.players || []).filter(x => !(r.starters || []).includes(x)).map(pl)
     }))
   });
   writeJSON(STATE_FILE, { seenTx: [...seen].slice(-2000), alerted: [...alerted].slice(-2000), benchInj });
-  console.log(`checked week ${wk}: ${fresh.length} new moves${noGame ? ' (no game for you this week)' : ''}${firstRun ? ' (first run, learned history quietly)' : ''}`);
+  console.log(`checked week ${wk}: ${fresh.length} new moves${over || off ? ' (season over)' : noGame ? ' (no game for you this week)' : ''}${firstRun ? ' (first run, learned history quietly)' : ''}`);
 }
 
 main().catch(e => { console.error('watch failed:', e.message); process.exit(1); });
