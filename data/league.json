@@ -1278,11 +1278,11 @@
    "record": "8-6",
    "starters": [
     {
-     "id": "7523",
-     "name": "Trevor Lawrence",
+     "id": "12524",
+     "name": "Shedeur Sanders",
      "pos": "QB",
-     "team": "JAX",
-     "inj": "Questionable"
+     "team": "CLE",
+     "inj": null
     },
     {
      "id": "8151",
@@ -1327,10 +1327,10 @@
      "inj": null
     },
     {
-     "id": "13296",
-     "name": "Caleb Douglas",
-     "pos": "WR",
-     "team": "MIA",
+     "id": "7694",
+     "name": "Tommy Tremble",
+     "pos": "TE",
+     "team": "CAR",
      "inj": null
     },
     {
@@ -1378,10 +1378,10 @@
      "inj": "IR"
     },
     {
-     "id": "12524",
-     "name": "Shedeur Sanders",
-     "pos": "QB",
-     "team": "CLE",
+     "id": "13296",
+     "name": "Caleb Douglas",
+     "pos": "WR",
+     "team": "MIA",
      "inj": null
     },
     {
@@ -1406,11 +1406,11 @@
      "inj": null
     },
     {
-     "id": "7694",
-     "name": "Tommy Tremble",
-     "pos": "TE",
-     "team": "CAR",
-     "inj": null
+     "id": "7523",
+     "name": "Trevor Lawrence",
+     "pos": "QB",
+     "team": "JAX",
+     "inj": "Questionable"
     },
     {
      "id": "8142",
