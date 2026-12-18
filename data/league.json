@@ -65,11 +65,11 @@
      "inj": null
     },
     {
-     "id": "1945",
-     "name": "Chris Boswell",
+     "id": "1264",
+     "name": "Justin Tucker",
      "pos": "K",
-     "team": "PIT",
-     "inj": "Questionable"
+     "team": "KC",
+     "inj": null
     },
     {
      "id": "PIT",
@@ -109,11 +109,11 @@
      "inj": null
     },
     {
-     "id": "1264",
-     "name": "Justin Tucker",
+     "id": "1945",
+     "name": "Chris Boswell",
      "pos": "K",
-     "team": "KC",
-     "inj": null
+     "team": "PIT",
+     "inj": "Questionable"
     },
     {
      "id": "3198",
@@ -1178,10 +1178,10 @@
      "inj": null
     },
     {
-     "id": "IND",
-     "name": "Indianapolis Colts",
+     "id": "TEN",
+     "name": "Tennessee Titans",
      "pos": "DEF",
-     "team": "IND",
+     "team": "TEN",
      "inj": null
     }
    ],
