@@ -460,7 +460,7 @@
      "name": "Malik Willis",
      "pos": "QB",
      "team": "MIA",
-     "inj": "IR"
+     "inj": null
     },
     {
      "id": "8210",
@@ -672,7 +672,7 @@
      "name": "Rhamondre Stevenson",
      "pos": "RB",
      "team": "NE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "6801",
