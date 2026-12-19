@@ -27,7 +27,7 @@
      "name": "Zach Charbonnet",
      "pos": "RB",
      "team": "SEA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12501",
@@ -460,7 +460,7 @@
      "name": "Malik Willis",
      "pos": "QB",
      "team": "MIA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8210",
@@ -1208,13 +1208,6 @@
      "inj": null
     },
     {
-     "id": "12711",
-     "name": "Tyler Loop",
-     "pos": "K",
-     "team": "BAL",
-     "inj": "IR"
-    },
-    {
      "id": "13394",
      "name": "Josh Cameron",
      "pos": "WR",
@@ -1739,17 +1732,17 @@
      "inj": "IR"
     },
     {
-     "id": "7812",
-     "name": "Simi Fehoko",
-     "pos": "WR",
-     "team": "ARI",
-     "inj": null
-    },
-    {
      "id": "7839",
      "name": "Evan McPherson",
      "pos": "K",
      "team": "CIN",
+     "inj": null
+    },
+    {
+     "id": "8154",
+     "name": "Brian Robinson Jr.",
+     "pos": "RB",
+     "team": "ATL",
      "inj": null
     },
     {
@@ -1774,10 +1767,10 @@
    "record": "6-8",
    "starters": [
     {
-     "id": "6804",
-     "name": "Jordan Love",
+     "id": "11560",
+     "name": "Caleb Williams",
      "pos": "QB",
-     "team": "GB",
+     "team": "CHI",
      "inj": null
     },
     {
@@ -1846,13 +1839,6 @@
    ],
    "bench": [
     {
-     "id": "11560",
-     "name": "Caleb Williams",
-     "pos": "QB",
-     "team": "CHI",
-     "inj": null
-    },
-    {
      "id": "13274",
      "name": "Germie Bernard",
      "pos": "WR",
@@ -1885,6 +1871,13 @@
      "name": "Sam Darnold",
      "pos": "QB",
      "team": "SEA",
+     "inj": null
+    },
+    {
+     "id": "6804",
+     "name": "Jordan Love",
+     "pos": "QB",
+     "team": "GB",
      "inj": null
     },
     {
