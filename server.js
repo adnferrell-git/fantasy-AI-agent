@@ -42,6 +42,8 @@ async function ping(msg) { if (!WEBHOOK || !SERVER) return; try { await fetch(WE
 // ===== Scoreboard: every matchup for a week, with projections and a win chance =====
 let LG = null;
 const sbCache = {};
+// Ruled out: these starters won't score, so they get no projection (Questionable and Doubtful can still play).
+const RULED_OUT = ['Out', 'IR', 'PUP', 'Sus'];
 const POSAVG = { QB: 17, RB: 11, WR: 11, TE: 8, K: 8, DEF: 7 };
 // Normal CDF (Abramowitz-Stegun erf), for the win chance.
 const phi = z => { const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2), e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2); return z >= 0 ? (1 + e) / 2 : (1 - e) / 2; };
@@ -79,7 +81,7 @@ async function scoreboard(week) {
       const s0 = statsFor({ ...p, opp: oppMap[p.team] }) || {}, avg = s0.avg != null ? +s0.avg : (POSAVG[p.pos] || 8);
       const bye = p.team && Object.keys(kickMap).length && !k;
       let rest = 0;
-      if (bye) rest = 0;
+      if (bye || (RULED_OUT.includes(p.inj) && !sp)) rest = 0; // points already = he's playing, the status is just old
       else if (!ks || now < ks) rest = avg;
       else if (now < ks + GAME) { rest = avg * (1 - (now - ks) / GAME); live = true; }
       rest = Math.max(rest, 0); proj += sp + rest; left += rest; vr += (0.55 * rest) ** 2;
@@ -220,9 +222,33 @@ function bestFreeAgents(rostered, n = 15) {
   return out.sort((a, b) => b.score - a.score).slice(0, n).map(({ score, ...p }) => p);
 }
 
+// Sleeper's full player list (names, teams, injury status). Sleeper asks for at most one download a day, so the copy
+// on disk is used until it's a day old. If Sleeper doesn't answer, the old copy is better than none (tried again in 10 min).
+const DAY = 864e5;
+let playersAt = 0;
 async function loadPlayers() {
-  try { if (Date.now() - fs.statSync('players.json').mtimeMs < 864e5) return JSON.parse(fs.readFileSync('players.json')); } catch {}
-  const p = await get('/players/nfl'); fs.writeFileSync('players.json', JSON.stringify(p)); return p;
+  let old = null, at = 0;
+  try { at = fs.statSync('players.json').mtimeMs; old = JSON.parse(fs.readFileSync('players.json', 'utf8')); } catch {}
+  if (old && Date.now() - at < DAY) { playersAt = at; return old; }
+  try {
+    const p = await get('/players/nfl');
+    if (!p || !Object.keys(p).length) throw new Error('empty player list');
+    playersAt = Date.now();
+    try { fs.writeFileSync('players.json', JSON.stringify(p)); } catch (e) { console.error('could not save players.json:', e.message); }
+    return p;
+  } catch (e) {
+    if (!old) throw e;
+    console.error('player list not updated, using the last copy:', e.message);
+    playersAt = Date.now() - DAY + 6e5;
+    return old;
+  }
+}
+// The app stays open on the PC for days, so the list is loaded again once it's a day old. Without this, injuries
+// (and new teams) stayed stuck at whatever they were when the server started.
+async function keepPlayersFresh() {
+  if (Date.now() - playersAt < DAY) return;
+  try { players = await loadPlayers(); nameIdx = allNames = null; }
+  catch (e) { console.error('player list not updated:', e.message); playersAt = Date.now() - DAY + 6e5; } // keep the one in memory
 }
 const pl = id => {
   const p = players[id];
@@ -527,7 +553,7 @@ http.createServer(async (req, res) => {
 
 (async () => {
   players = await loadPlayers();
-  const go = () => refresh().catch(e => console.error('refresh failed:', e.message));
+  const go = () => keepPlayersFresh().then(refresh).catch(e => console.error('refresh failed:', e.message));
   await go(); setInterval(go, 6e4);
 })();
 }
