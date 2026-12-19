@@ -20,7 +20,7 @@
      "name": "Jahmyr Gibbs",
      "pos": "RB",
      "team": "DET",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "9753",
@@ -99,7 +99,7 @@
      "name": "Harold Fannin Jr.",
      "pos": "TE",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12522",
@@ -141,7 +141,7 @@
      "name": "Isiah Pacheco",
      "pos": "RB",
      "team": "DET",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "CIN",
@@ -332,7 +332,7 @@
      "name": "Bhayshul Tuten",
      "pos": "RB",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12534",
@@ -425,7 +425,7 @@
      "name": "Alvin Kamara",
      "pos": "RB",
      "team": "NO",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5045",
@@ -560,7 +560,7 @@
      "name": "Xavier Hutchinson",
      "pos": "WR",
      "team": "HOU",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "10219",
@@ -786,7 +786,7 @@
      "name": "Tank Dell",
      "pos": "WR",
      "team": "HOU",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "LAR",
@@ -828,7 +828,7 @@
      "name": "Mike Evans",
      "pos": "WR",
      "team": "SF",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "8144",
@@ -842,7 +842,7 @@
      "name": "Brock Bowers",
      "pos": "TE",
      "team": "LV",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12533",
@@ -907,7 +907,7 @@
      "name": "Deebo Samuel Sr.",
      "pos": "WR",
      "team": "SF",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "6130",
@@ -998,7 +998,7 @@
      "name": "Kyle Pitts Sr.",
      "pos": "TE",
      "team": "ATL",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5846",
@@ -1042,7 +1042,7 @@
      "name": "Quinshon Judkins",
      "pos": "RB",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "13670",
@@ -1077,7 +1077,7 @@
      "name": "Brandon Aiyuk",
      "pos": "WR",
      "team": "WAS",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "9493",
@@ -1303,7 +1303,7 @@
      "name": "Zay Flowers",
      "pos": "WR",
      "team": "BAL",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12519",
@@ -1410,7 +1410,7 @@
      "name": "Trevor Lawrence",
      "pos": "QB",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "8142",
@@ -1424,7 +1424,7 @@
      "name": "Greg Dulcich",
      "pos": "TE",
      "team": "MIA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "NO",
@@ -1608,7 +1608,7 @@
      "name": "Joe Burrow",
      "pos": "QB",
      "team": "CIN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12787",
@@ -1687,7 +1687,7 @@
      "name": "Bucky Irving",
      "pos": "RB",
      "team": "TB",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "1166",
@@ -1785,7 +1785,7 @@
      "name": "Josh Jacobs",
      "pos": "RB",
      "team": "GB",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12527",
