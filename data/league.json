@@ -27,7 +27,7 @@
      "name": "Zach Charbonnet",
      "pos": "RB",
      "team": "SEA",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "12501",
@@ -1459,7 +1459,7 @@
      "name": "DeVonta Smith",
      "pos": "WR",
      "team": "PHI",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12514",
@@ -1487,7 +1487,7 @@
      "name": "Saquon Barkley",
      "pos": "RB",
      "team": "PHI",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "13545",
@@ -1524,7 +1524,7 @@
      "name": "Will Shipley",
      "pos": "RB",
      "team": "PHI",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13285",
@@ -1767,10 +1767,10 @@
    "record": "6-8",
    "starters": [
     {
-     "id": "11560",
-     "name": "Caleb Williams",
+     "id": "6804",
+     "name": "Jordan Love",
      "pos": "QB",
-     "team": "CHI",
+     "team": "GB",
      "inj": null
     },
     {
@@ -1839,6 +1839,13 @@
    ],
    "bench": [
     {
+     "id": "11560",
+     "name": "Caleb Williams",
+     "pos": "QB",
+     "team": "CHI",
+     "inj": null
+    },
+    {
      "id": "13274",
      "name": "Germie Bernard",
      "pos": "WR",
@@ -1871,13 +1878,6 @@
      "name": "Sam Darnold",
      "pos": "QB",
      "team": "SEA",
-     "inj": null
-    },
-    {
-     "id": "6804",
-     "name": "Jordan Love",
-     "pos": "QB",
-     "team": "GB",
      "inj": null
     },
     {
