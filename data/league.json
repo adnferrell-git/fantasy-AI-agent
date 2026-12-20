@@ -512,10 +512,10 @@
      "inj": null
     },
     {
-     "id": "13281",
-     "name": "Jordyn Tyson",
+     "id": "10218",
+     "name": "Xavier Hutchinson",
      "pos": "WR",
-     "team": "NO",
+     "team": "HOU",
      "inj": null
     },
     {
@@ -556,13 +556,6 @@
    ],
    "bench": [
     {
-     "id": "10218",
-     "name": "Xavier Hutchinson",
-     "pos": "WR",
-     "team": "HOU",
-     "inj": null
-    },
-    {
      "id": "10219",
      "name": "Chris Rodriguez Jr.",
      "pos": "RB",
@@ -589,6 +582,13 @@
      "pos": "TE",
      "team": "CHI",
      "inj": "Out"
+    },
+    {
+     "id": "13281",
+     "name": "Jordyn Tyson",
+     "pos": "WR",
+     "team": "NO",
+     "inj": null
     },
     {
      "id": "13287",
@@ -1320,10 +1320,10 @@
      "inj": null
     },
     {
-     "id": "7694",
-     "name": "Tommy Tremble",
-     "pos": "TE",
-     "team": "CAR",
+     "id": "13296",
+     "name": "Caleb Douglas",
+     "pos": "WR",
+     "team": "MIA",
      "inj": null
     },
     {
@@ -1371,13 +1371,6 @@
      "inj": "IR"
     },
     {
-     "id": "13296",
-     "name": "Caleb Douglas",
-     "pos": "WR",
-     "team": "MIA",
-     "inj": null
-    },
-    {
      "id": "13311",
      "name": "Chris Bell",
      "pos": "WR",
@@ -1404,6 +1397,13 @@
      "pos": "QB",
      "team": "JAX",
      "inj": "Out"
+    },
+    {
+     "id": "7694",
+     "name": "Tommy Tremble",
+     "pos": "TE",
+     "team": "CAR",
+     "inj": null
     },
     {
      "id": "8142",
