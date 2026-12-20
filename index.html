@@ -689,8 +689,12 @@ function person(c,t){
   const hy=hip+.8;
   part(0,hy,0,0,.62,.62,.62,c.skin);
   part(-.14,hy,0,.3,.1,.12,.02,'#111',.315);part(.14,hy,0,.3,.1,.12,.02,'#111',.315);
-  part(0,hy,0,.6,.66,.14,.66,c.cap||c.hair);
-  if(c.cap)part(0,hy,0,.6,.66,.06,.34,c.cap,.46);
+  part(0,hy,0,.6,.66,.14,.66,(!c.santa&&c.cap)||c.hair);
+  if(c.cap&&!c.santa)part(0,hy,0,.6,.66,.06,.34,c.cap,.46);
+  // santa hat: white fur band, red steps leaning back and to the side, and a pom that bobs with him
+  if(c.santa){const j=walk?Math.sin(t*9+ph)*.05:Math.sin(t*2+ph)*.015,hat=(x,y,z,w,h,d,cl)=>draw(mul(base,mul(T(x,hy+y,z),boxM(0,0,0,w,h,d))),cl);
+    hat(0,.58,0,.78,.17,.78,'#f7f9fd');hat(0,.75,-.02,.64,.16,.64,'#d62839');hat(.07,.91,-.05,.46,.12,.46,'#d62839');hat(.2,.98,-.08,.32,.12,.3,'#c1202f');
+    hat(.39,.9+j,-.1,.2,.24,.22,'#c1202f');hat(.43,.72+j,-.1,.24,.22,.24,'#f7f9fd')}
   if(c.helmet){part(0,hy,0,-.04,.7,.72,.7,c.helmet);part(0,hy,0,.2,.5,.08,.1,'#dddddd',.38)}
 }
 // path walker
@@ -705,6 +709,8 @@ const scout={x:sc-.9,z:-4.6,y:F,yaw:Math.PI,sit:1,shirt:'#6c3483',pants:'#2c3e50
 const analyst={x:an,z:-5.7,y:F,yaw:Math.PI,sit:1,shirt:'#27ae60',pants:'#34495e',skin:SKIN[2],hair:'#111',anim:'type',ph:2};
 const mgr={walk:1,y:F,shirt:'#ecf0f1',pants:'#1c2833',skin:SKIN[0],hair:'#3e2723',anim:'phone',ph:3,r:path([[mg-2.3,-3.3],[mg+1.4,-3.3]]),sp:1.6};
 const intern={walk:1,y:F,shirt:'#ffd23f',pants:'#34495e',skin:SKIN[2],hair:'#222',anim:'coffee',ph:5,r:path([[-12.6,.8],[12.6,.8]]),sp:2.2};
+// the staff wears santa hats while the holiday lights are up (same dates and ?lights switch)
+if(HOLI)[coach,scout,analyst,mgr,intern].forEach(c=>{c.santa=1});
 // fireflies out on the lawn: only from dusk to dawn, and never inside the office building or atrium
 const ffSpot=()=>{let x,z;do{x=(Math.random()-.5)*90;z=-18+Math.random()*28}while(Math.abs(x)<17&&z<6.5);return{x,z}};
 const parts=Array.from({length:30},()=>({...ffSpot(),y:Math.random()*10,v:.3+Math.random()*.6}));
@@ -899,7 +905,7 @@ function liveGame(t,now,VP,w,h){
 }
 const SBF=()=>FP.on||Math.hypot(cam.t[0]-SX,cam.t[2]-SZ)<60;
 // ---- markers over the staff: "!" when they have something for you, a green arrow over whoever owns the task you clicked in the to-do list ----
-function npcMarks(t){const sel=TASKS.find(x=>x.id===FP.target);NPC.forEach(n=>{const open=TASKS.some(x=>x.k===n.k&&!x.done),hy=(n.p.sit?2.1:2.45)+(n.p.y||0)+Math.sin(t*3)*.08;
+function npcMarks(t){const sel=TASKS.find(x=>x.id===FP.target);NPC.forEach(n=>{const open=TASKS.some(x=>x.k===n.k&&!x.done),hy=(n.p.santa?(n.p.sit?2.7:2.73):n.p.sit?2.1:2.45)+(n.p.y||0)+Math.sin(t*3)*.08;
   if(sel&&!sel.done&&sel.k===n.k&&FP.on){box(n.p.x,hy+.45,n.p.z,.18,.4,.18,'#5ef38c',1);box(n.p.x,hy+.25,n.p.z,.42,.14,.42,'#5ef38c',1);box(n.p.x,hy+.12,n.p.z,.22,.12,.22,'#5ef38c',1)}
   else if(open){box(n.p.x,hy+.35,n.p.z,.16,.42,.16,'#ffd23f',1);box(n.p.x,hy+.1,n.p.z,.16,.14,.16,'#ffd23f',1)}})}
 // ---- game UI (built once) ----
