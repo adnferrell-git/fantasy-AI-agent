@@ -48,7 +48,7 @@
      "name": "T.J. Hockenson",
      "pos": "TE",
      "team": "MIN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "13345",
@@ -113,7 +113,7 @@
      "name": "Chris Boswell",
      "pos": "K",
      "team": "PIT",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "3198",
@@ -176,7 +176,7 @@
      "name": "Chase Brown",
      "pos": "RB",
      "team": "CIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9488",
@@ -360,7 +360,7 @@
      "name": "Tyler Warren",
      "pos": "TE",
      "team": "IND",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "5947",
@@ -446,7 +446,7 @@
      "name": "Justice Hill",
      "pos": "RB",
      "team": "BAL",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8119",
@@ -460,7 +460,7 @@
      "name": "Malik Willis",
      "pos": "QB",
      "team": "MIA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8210",
@@ -602,7 +602,7 @@
      "name": "Antonio Williams",
      "pos": "WR",
      "team": "WAS",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "4177",
@@ -814,7 +814,7 @@
      "name": "Bijan Robinson",
      "pos": "RB",
      "team": "ATL",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12507",
@@ -849,7 +849,7 @@
      "name": "Jacory Croskey-Merritt",
      "pos": "RB",
      "team": "WAS",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "4983",
@@ -879,7 +879,7 @@
      "name": "Jayden Daniels",
      "pos": "QB",
      "team": "WAS",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12481",
@@ -1161,7 +1161,7 @@
      "name": "Drake London",
      "pos": "WR",
      "team": "ATL",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "6790",
@@ -1198,7 +1198,7 @@
      "name": "Kedon Slovis",
      "pos": "QB",
      "team": "ARI",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "12520",
@@ -1219,7 +1219,7 @@
      "name": "Darren Waller",
      "pos": "TE",
      "team": "CAR",
-     "inj": "Doubtful"
+     "inj": "Out"
     },
     {
      "id": "3271",
@@ -1354,7 +1354,7 @@
      "name": "Jaylen Wright",
      "pos": "RB",
      "team": "MIA",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "11834",
@@ -1615,7 +1615,7 @@
      "name": "Ollie Gordon II",
      "pos": "RB",
      "team": "MIA",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "6786",
@@ -1629,7 +1629,7 @@
      "name": "Amon-Ra St. Brown",
      "pos": "WR",
      "team": "DET",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "9480",
@@ -1643,14 +1643,14 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "team": "CIN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "13346",
      "name": "Denzel Boston",
      "pos": "WR",
      "team": "CLE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "11792",
@@ -1778,7 +1778,7 @@
      "name": "Josh Jacobs",
      "pos": "RB",
      "team": "GB",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12527",
@@ -1792,7 +1792,7 @@
      "name": "Carnell Tate",
      "pos": "WR",
      "team": "TEN",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "7569",
