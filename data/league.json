@@ -672,11 +672,8 @@
      "inj": null
     },
     {
-     "id": "7611",
-     "name": "Rhamondre Stevenson",
-     "pos": "RB",
-     "team": "NE",
-     "inj": null
+     "id": "0",
+     "name": "0"
     },
     {
      "id": "6801",
@@ -755,6 +752,13 @@
      "name": "Kaelon Black",
      "pos": "RB",
      "team": "SF",
+     "inj": null
+    },
+    {
+     "id": "7611",
+     "name": "Rhamondre Stevenson",
+     "pos": "RB",
+     "team": "NE",
      "inj": null
     },
     {
