@@ -9,19 +9,32 @@ const RAWKEY = process.env.ANTHROPIC_API_KEY || '', KEY = (RAWKEY.match(/sk-ant-
 const B = 'https://api.sleeper.app/v1';
 const get = async p => { const r = await fetch(B + p); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
 let players = {}, S = null, brief = null, briefAt = 0;
+// This week's NFL games from ESPN: who plays whom, kickoff times, and each game's real clock.
+// gameMap[team] = { state: 'pre' | 'in' | 'post', left: share of the game still to play, 1 to 0 }.
 let byeCache = { key: '', set: new Set() };
-let oppMap = {}, kickMap = {};
+let oppMap = {}, kickMap = {}, gameMap = {}, gamesAt = 0, gamesTry = 0;
+const teamAbbr = t => t.team.abbreviation === 'WSH' ? 'WAS' : t.team.abbreviation;
+function gameClock(s) {
+  const state = (s && s.type && s.type.state) || '';
+  if (state !== 'in') return { state, left: state === 'post' ? 0 : 1 };
+  const q = +s.period || 1, clock = Math.min(Math.max(+s.clock || 0, 0), 900);
+  return { state, left: q > 4 ? 0.05 : ((4 - q) * 900 + clock) / 3600 }; // overtime: a drive or two left
+}
 async function byeSet(season, wk) {
-  const key = season + '-' + wk;
-  if (byeCache.key === key) return byeCache.set;
+  const key = season + '-' + wk, now = Date.now();
+  // The same week is loaded again too: every refresh while a game is on (or about to start), otherwise every 10 minutes,
+  // so the clocks are real and a moved kickoff (flexed or postponed game) shows up.
+  const on = Object.keys(kickMap).some(t => now > new Date(kickMap[t]).getTime() - 12e4 && (gameMap[t] || {}).state !== 'post');
+  if (byeCache.key === key && now - gamesTry < (on ? 45e3 : 6e5)) return byeCache.set;
+  gamesTry = now;
   try {
     if (wk >= 1 && wk <= 18) {
       const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${wk}`);
       const j = await r.json(), playing = new Set();
-      const opp = {}, kick = {};
-      (j.events || []).forEach(e => (e.competitions || []).forEach(c => { const ab = (c.competitors || []).map(t => (t.team.abbreviation === 'WSH' ? 'WAS' : t.team.abbreviation)); ab.forEach(x => { playing.add(x); kick[x] = e.date; }); if (ab.length === 2) { opp[ab[0]] = ab[1]; opp[ab[1]] = ab[0]; } }));
+      const opp = {}, kick = {}, game = {};
+      (j.events || []).forEach(e => (e.competitions || []).forEach(c => { const ab = (c.competitors || []).map(teamAbbr), gc = gameClock(c.status || e.status); ab.forEach(x => { playing.add(x); kick[x] = e.date; if (gc.state) game[x] = gc; }); if (ab.length === 2) { opp[ab[0]] = ab[1]; opp[ab[1]] = ab[0]; } }));
       if (playing.size >= 20) {
-        oppMap = opp; kickMap = kick;
+        oppMap = opp; kickMap = kick; gameMap = game; gamesAt = Date.now();
         const set = new Set();
         Object.values(players).forEach(p => { if (p.team && !playing.has(p.team)) set.add(p.team); });
         byeCache = { key, set };
@@ -29,7 +42,24 @@ async function byeSet(season, wk) {
       }
     }
   } catch {}
+  if (byeCache.key === key) return byeCache.set; // ESPN didn't answer: keep this week's last copy
+  oppMap = {}; kickMap = {}; gameMap = {}; // a new week with no schedule yet: last week's kickoffs would be wrong
   return new Set();
+}
+// How much of a team's game is still to play (1 = all of it, 0 = over) and whether it's on right now.
+// ESPN's clock when it's fresh. Without it, guess from the kickoff time (a game takes about 3h15).
+const GAME_MS = 3.25 * 36e5;
+function gameLeft(team, now = Date.now()) {
+  const k = team && kickMap[team], g = gameMap[team];
+  if (!k) return { left: 1, live: false };
+  if (g && g.state === 'post') return { left: 0, live: false };
+  const since = now - new Date(k).getTime();
+  if (g && now - gamesAt < 3e5) {
+    if (g.state === 'in') return { left: g.left, live: true };
+    return { left: 1, live: since >= 0 && since < 9e5 }; // past kickoff but not started on ESPN yet: about to, or delayed
+  }
+  if (since < 0) return { left: 1, live: false };
+  return since < GAME_MS ? { left: 1 - since / GAME_MS, live: true } : { left: 0, live: false };
 }
 // Which positions can fill a starting slot (for empty slots).
 const FLEXPOS = { FLEX: ['RB', 'WR', 'TE'], SUPER_FLEX: ['QB', 'RB', 'WR', 'TE'], REC_FLEX: ['WR', 'TE'], WRRB_FLEX: ['WR', 'RB'] };
@@ -67,7 +97,7 @@ async function scoreboard(week) {
   const mu = await get(`/league/${LG.id}/matchups/${wk}`);
   const user = {}; LG.users.forEach(x => user[x.user_id] = x);
   const ros = {}; LG.rosters.forEach(r => ros[r.roster_id] = r);
-  const now = Date.now(), GAME = 3.25 * 36e5;
+  const now = Date.now();
   let anyLive = false, anyLeft = false;
   const side = m => {
     const r = ros[m.roster_id] || {}, us = user[r.owner_id] || {}, md = us.metadata || {};
@@ -77,13 +107,12 @@ async function scoreboard(week) {
     (m.starters || []).forEach((id, i) => {
       const sp = +((m.starters_points || [])[i]) || 0;
       if (past || !id || id === '0') { proj += sp; return; }
-      const p = pl(id), k = p.team && kickMap[p.team], ks = k ? new Date(k).getTime() : 0;
+      const p = pl(id), k = p.team && kickMap[p.team], gl = gameLeft(p.team, now);
       const s0 = statsFor({ ...p, opp: oppMap[p.team] }) || {}, avg = s0.avg != null ? +s0.avg : (POSAVG[p.pos] || 8);
       const bye = p.team && Object.keys(kickMap).length && !k;
       let rest = 0;
       if (bye || (RULED_OUT.includes(p.inj) && !sp)) rest = 0; // points already = he's playing, the status is just old
-      else if (!ks || now < ks) rest = avg;
-      else if (now < ks + GAME) { rest = avg * (1 - (now - ks) / GAME); live = true; }
+      else { rest = avg * gl.left; if (gl.live) live = true; }
       rest = Math.max(rest, 0); proj += sp + rest; left += rest; vr += (0.55 * rest) ** 2;
     });
     if (live) anyLive = true; if (left > 0.5) anyLeft = true;
@@ -97,7 +126,8 @@ async function scoreboard(week) {
     const sd = Math.sqrt(a.vr + b.vr);
     const win = sd < 0.5 ? (a.proj > b.proj ? 1 : a.proj < b.proj ? 0 : 0.5) : phi((a.proj - b.proj) / sd);
     delete a.vr; delete b.vr;
-    return { a, b, win: Math.round(win * 100), mine: a.mine, live: !past && (a.live || b.live), ra: x.roster_id, rb: y.roster_id };
+    let pct = Math.round(win * 100); if (!past && (a.live || b.live)) pct = Math.min(Math.max(pct, 1), 99); // never 0 or 100 while it's still being played
+    return { a, b, win: pct, mine: a.mine, live: !past && (a.live || b.live), ra: x.roster_id, rb: y.roster_id };
   }).sort((p, q) => q.mine - p.mine);
   const scored = games.some(x => x.a.pts + x.b.pts > 0);
   // 'live' only while a starter's game is on right now. Between game windows (Thursday night to Sunday, or Sunday
