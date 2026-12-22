@@ -500,6 +500,20 @@ if(HOLI){let n=0;const bulb=(x,y,z,s,tw)=>BULBS.push({x,y,z,s,tw,i:n,c:BCOL[n++%
   // tree lights spiral up around the tiers (on the square edges of each tier)
   for(let k=0;k<54;k++){const f=k/54,y=.8+f*5.1,ti=Math.min(4,Math.floor((y-.7)/1.05)),hw=TT[ti]/2+.06,a=f*Math.PI*9,cx=Math.cos(a),cz=Math.sin(a),m=Math.max(Math.abs(cx),Math.abs(cz));
     bulb(XT+cx/m*hw,y,ZT+cz/m*hw,.15,1)}}
+// ---- holiday wreaths (same dates and ?lights switch): a big one over the atrium's front doors, smaller ones on the hallway pillars ----
+// a ring of chunky evergreen voxels facing the front (+z), a lighter inner ring, red berries, a red bow with tails, snow on top in winter
+if(HOLI){const wreath=(cx,cy,z,R)=>{const s=R*.42,n=16;
+  for(let k=0;k<n;k++){const a=k/n*Math.PI*2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+    v(x,y-s/2,z,s,s,s*.7,k%2?'#1f6b33':'#25773a');                                            // outer ring
+    if(k%2===0)v(cx+R*.72*Math.cos(a+.2),cy+R*.72*Math.sin(a+.2)-s*.3,z+s*.2,s*.6,s*.6,s*.5,'#2f8a40');   // inner ring
+    if(k%4===1&&Math.sin(a)>-.5)v(x,y-s*.14,z+s*.42,s*.28,s*.28,s*.12,'#e0283a',.6);              // berries
+    if(WINTER&&Math.sin(a)>.55)v(x,y+s*.42,z,s*.9,s*.16,s*.62,'#f4f8ff')}                      // snow on the top of the ring
+  const by=cy-R,b=s*.5;
+  v(cx,by-b*.55,z+s*.4,b*.9,b*1.1,b*.5,'#c8102e',.15);                                         // bow knot
+  [-1,1].forEach(d=>{v(cx+d*b*1.05,by-b*.5,z+s*.38,b*1.3,b,b*.4,'#e0283a',.15);                 // bow loops
+    v(cx+d*b*.55,by-b*2.5,z+s*.36,b*.45,b*1.9,b*.3,'#c8102e',.15)})};                           // tails
+  wreath(0,3.85,AZ+AR+.2,.62);                                                                  // on the steel fin over the front doors
+  [-7,7].forEach(x=>wreath(x,F+2.45,2.75,.38))}                                                 // on the hallway's front pillars
 // ---- winter: a chunky voxel snowman on the lawn right of the plaza, in a DYNASTY beanie and scarf (same ?snow switch) ----
 const SMX=9,SMZ=8.4;
 if(WINTER){const W='#f4f8ff',W2='#e3eaf5',COAL='#1b1f27',STK='#6b4423',sm=(y,s,h)=>{v(SMX,y,SMZ,s,h,s,W);v(SMX,y+h*.15,SMZ,s*1.14,h*.7,s*.8,W2);v(SMX,y+h*.15,SMZ,s*.8,h*.7,s*1.14,W2)};
