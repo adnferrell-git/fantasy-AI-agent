@@ -23,11 +23,11 @@
      "inj": null
     },
     {
-     "id": "9753",
-     "name": "Zach Charbonnet",
+     "id": "3198",
+     "name": "Derrick Henry",
      "pos": "RB",
-     "team": "SEA",
-     "inj": "Out"
+     "team": "BAL",
+     "inj": null
     },
     {
      "id": "12501",
@@ -65,14 +65,17 @@
      "inj": null
     },
     {
-     "id": "0",
-     "name": "0"
+     "id": "1945",
+     "name": "Chris Boswell",
+     "pos": "K",
+     "team": "PIT",
+     "inj": "Out"
     },
     {
-     "id": "PIT",
-     "name": "Pittsburgh Steelers",
+     "id": "CIN",
+     "name": "Cincinnati Bengals",
      "pos": "DEF",
-     "team": "PIT",
+     "team": "CIN",
      "inj": null
     }
    ],
@@ -113,27 +116,6 @@
      "inj": null
     },
     {
-     "id": "1945",
-     "name": "Chris Boswell",
-     "pos": "K",
-     "team": "PIT",
-     "inj": "Out"
-    },
-    {
-     "id": "3198",
-     "name": "Derrick Henry",
-     "pos": "RB",
-     "team": "BAL",
-     "inj": null
-    },
-    {
-     "id": "4037",
-     "name": "Chris Godwin Jr.",
-     "pos": "WR",
-     "team": "TB",
-     "inj": null
-    },
-    {
      "id": "7600",
      "name": "Pat Freiermuth",
      "pos": "TE",
@@ -141,17 +123,31 @@
      "inj": null
     },
     {
-     "id": "CIN",
-     "name": "Cincinnati Bengals",
-     "pos": "DEF",
-     "team": "CIN",
+     "id": "9501",
+     "name": "DeMario Douglas",
+     "pos": "WR",
+     "team": "NE",
      "inj": null
+    },
+    {
+     "id": "9753",
+     "name": "Zach Charbonnet",
+     "pos": "RB",
+     "team": "SEA",
+     "inj": "Out"
     },
     {
      "id": "CLE",
      "name": "Cleveland Browns",
      "pos": "DEF",
      "team": "CLE",
+     "inj": null
+    },
+    {
+     "id": "PIT",
+     "name": "Pittsburgh Steelers",
+     "pos": "DEF",
+     "team": "PIT",
      "inj": null
     }
    ]
@@ -176,11 +172,11 @@
      "inj": null
     },
     {
-     "id": "9224",
-     "name": "Chase Brown",
+     "id": "11576",
+     "name": "Braelon Allen",
      "pos": "RB",
-     "team": "CIN",
-     "inj": "Questionable"
+     "team": "NYJ",
+     "inj": null
     },
     {
      "id": "9488",
@@ -204,11 +200,11 @@
      "inj": null
     },
     {
-     "id": "10229",
-     "name": "Rashee Rice",
-     "pos": "WR",
-     "team": "KC",
-     "inj": null
+     "id": "9224",
+     "name": "Chase Brown",
+     "pos": "RB",
+     "team": "CIN",
+     "inj": "Questionable"
     },
     {
      "id": "8134",
@@ -234,10 +230,10 @@
    ],
    "bench": [
     {
-     "id": "11576",
-     "name": "Braelon Allen",
-     "pos": "RB",
-     "team": "NYJ",
+     "id": "10229",
+     "name": "Rashee Rice",
+     "pos": "WR",
+     "team": "KC",
      "inj": null
     },
     {
@@ -1186,10 +1182,10 @@
      "inj": null
     },
     {
-     "id": "TEN",
-     "name": "Tennessee Titans",
+     "id": "CAR",
+     "name": "Carolina Panthers",
      "pos": "DEF",
-     "team": "TEN",
+     "team": "CAR",
      "inj": null
     }
    ],
