@@ -190,7 +190,7 @@
      "name": "Christian Watson",
      "pos": "WR",
      "team": "GB",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "5001",
@@ -1081,7 +1081,7 @@
      "name": "Brandon Aiyuk",
      "pos": "WR",
      "team": "WAS",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9493",
@@ -1605,7 +1605,7 @@
      "name": "Joe Burrow",
      "pos": "QB",
      "team": "CIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12787",
