@@ -1,6 +1,6 @@
 {
  "season": "2026",
- "week": 15,
+ "week": 16,
  "league": "The dynasty",
  "teams": [
   {
@@ -141,17 +141,17 @@
      "inj": null
     },
     {
-     "id": "8205",
-     "name": "Isiah Pacheco",
-     "pos": "RB",
-     "team": "DET",
-     "inj": "Out"
-    },
-    {
      "id": "CIN",
      "name": "Cincinnati Bengals",
      "pos": "DEF",
      "team": "CIN",
+     "inj": null
+    },
+    {
+     "id": "CLE",
+     "name": "Cleveland Browns",
+     "pos": "DEF",
+     "team": "CLE",
      "inj": null
     }
    ]
@@ -520,7 +520,7 @@
      "name": "Xavier Hutchinson",
      "pos": "WR",
      "team": "HOU",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8130",
@@ -715,7 +715,7 @@
      "name": "Drew Stevens",
      "pos": "K",
      "team": "WAS",
-     "inj": null
+     "inj": "IR"
     },
     {
      "id": "NYG",
@@ -763,7 +763,7 @@
     },
     {
      "id": "8116",
-     "name": "Pierre Strong Jr.",
+     "name": "Pierre Strong",
      "pos": "RB",
      "team": "PIT",
      "inj": null
@@ -794,7 +794,7 @@
      "name": "Tank Dell",
      "pos": "WR",
      "team": "HOU",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "LAR",
@@ -1202,13 +1202,6 @@
      "inj": null
     },
     {
-     "id": "11648",
-     "name": "Kedon Slovis",
-     "pos": "QB",
-     "team": "ARI",
-     "inj": "Out"
-    },
-    {
      "id": "12520",
      "name": "Xavier Restrepo",
      "pos": "WR",
@@ -1248,6 +1241,13 @@
      "name": "Justin Herbert",
      "pos": "QB",
      "team": "LAC",
+     "inj": null
+    },
+    {
+     "id": "7002",
+     "name": "Juwan Johnson",
+     "pos": "TE",
+     "team": "NO",
      "inj": null
     },
     {
@@ -1535,6 +1535,13 @@
      "inj": "Questionable"
     },
     {
+     "id": "11579",
+     "name": "Audric Estime",
+     "pos": "RB",
+     "team": "NO",
+     "inj": null
+    },
+    {
      "id": "13285",
      "name": "Malachi Fields",
      "pos": "WR",
@@ -1581,13 +1588,6 @@
      "name": "Baker Mayfield",
      "pos": "QB",
      "team": "TB",
-     "inj": null
-    },
-    {
-     "id": "5906",
-     "name": "Dawson Knox",
-     "pos": "TE",
-     "team": "BUF",
      "inj": null
     },
     {
@@ -1854,6 +1854,20 @@
      "inj": null
     },
     {
+     "id": "12502",
+     "name": "Gunnar Helm",
+     "pos": "TE",
+     "team": "TEN",
+     "inj": null
+    },
+    {
+     "id": "12511",
+     "name": "Will Howard",
+     "pos": "QB",
+     "team": "PIT",
+     "inj": null
+    },
+    {
      "id": "13274",
      "name": "Germie Bernard",
      "pos": "WR",
@@ -1882,18 +1896,11 @@
      "inj": null
     },
     {
-     "id": "4943",
-     "name": "Sam Darnold",
-     "pos": "QB",
-     "team": "SEA",
-     "inj": null
-    },
-    {
      "id": "8135",
      "name": "Treylon Burks",
      "pos": "WR",
      "team": "WAS",
-     "inj": null
+     "inj": "Doubtful"
     },
     {
      "id": "8228",
@@ -1901,13 +1908,6 @@
      "pos": "RB",
      "team": "PIT",
      "inj": null
-    },
-    {
-     "id": "9501",
-     "name": "DeMario Douglas",
-     "pos": "WR",
-     "team": "NE",
-     "inj": "Questionable"
     },
     {
      "id": "JAX",
