@@ -48,7 +48,7 @@
      "name": "T.J. Hockenson",
      "pos": "TE",
      "team": "MIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13345",
@@ -602,7 +602,7 @@
      "name": "Antonio Williams",
      "pos": "WR",
      "team": "WAS",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "4177",
@@ -1577,7 +1577,7 @@
      "name": "Aaron Jones Sr.",
      "pos": "RB",
      "team": "MIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "4892",
@@ -1647,7 +1647,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "team": "CIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13346",
@@ -1882,7 +1882,7 @@
      "name": "Stefon Diggs",
      "pos": "WR",
      "team": "WAS",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "2747",
