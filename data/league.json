@@ -9,10 +9,10 @@
    "record": "12-2",
    "starters": [
     {
-     "id": "8183",
-     "name": "Brock Purdy",
+     "id": "12522",
+     "name": "Cam Ward",
      "pos": "QB",
-     "team": "SF",
+     "team": "TEN",
      "inj": null
     },
     {
@@ -44,11 +44,11 @@
      "inj": null
     },
     {
-     "id": "5844",
-     "name": "T.J. Hockenson",
+     "id": "12506",
+     "name": "Harold Fannin Jr.",
      "pos": "TE",
-     "team": "MIN",
-     "inj": "Questionable"
+     "team": "CLE",
+     "inj": null
     },
     {
      "id": "13345",
@@ -58,11 +58,11 @@
      "inj": null
     },
     {
-     "id": "13298",
-     "name": "KC Concepcion Jr.",
-     "pos": "WR",
-     "team": "CLE",
-     "inj": null
+     "id": "5844",
+     "name": "T.J. Hockenson",
+     "pos": "TE",
+     "team": "MIN",
+     "inj": "Questionable"
     },
     {
      "id": "1945",
@@ -72,10 +72,10 @@
      "inj": "Out"
     },
     {
-     "id": "CIN",
-     "name": "Cincinnati Bengals",
+     "id": "CLE",
+     "name": "Cleveland Browns",
      "pos": "DEF",
-     "team": "CIN",
+     "team": "CLE",
      "inj": null
     }
    ],
@@ -95,20 +95,6 @@
      "inj": null
     },
     {
-     "id": "12506",
-     "name": "Harold Fannin Jr.",
-     "pos": "TE",
-     "team": "CLE",
-     "inj": null
-    },
-    {
-     "id": "12522",
-     "name": "Cam Ward",
-     "pos": "QB",
-     "team": "TEN",
-     "inj": null
-    },
-    {
      "id": "1264",
      "name": "Justin Tucker",
      "pos": "K",
@@ -116,10 +102,24 @@
      "inj": null
     },
     {
+     "id": "13298",
+     "name": "KC Concepcion Jr.",
+     "pos": "WR",
+     "team": "CLE",
+     "inj": null
+    },
+    {
      "id": "7600",
      "name": "Pat Freiermuth",
      "pos": "TE",
      "team": "PIT",
+     "inj": null
+    },
+    {
+     "id": "8183",
+     "name": "Brock Purdy",
+     "pos": "QB",
+     "team": "SF",
      "inj": null
     },
     {
@@ -137,10 +137,10 @@
      "inj": "Out"
     },
     {
-     "id": "CLE",
-     "name": "Cleveland Browns",
+     "id": "CIN",
+     "name": "Cincinnati Bengals",
      "pos": "DEF",
-     "team": "CLE",
+     "team": "CIN",
      "inj": null
     },
     {
@@ -158,10 +158,10 @@
    "record": "8-6",
    "starters": [
     {
-     "id": "9229",
-     "name": "Anthony Richardson Sr.",
+     "id": "3294",
+     "name": "Dak Prescott",
      "pos": "QB",
-     "team": "IND",
+     "team": "DAL",
      "inj": null
     },
     {
@@ -293,13 +293,6 @@
      "inj": "IR"
     },
     {
-     "id": "3294",
-     "name": "Dak Prescott",
-     "pos": "QB",
-     "team": "DAL",
-     "inj": null
-    },
-    {
      "id": "4017",
      "name": "Deshaun Watson",
      "pos": "QB",
@@ -312,6 +305,13 @@
      "pos": "QB",
      "team": "BAL",
      "inj": "IR"
+    },
+    {
+     "id": "9229",
+     "name": "Anthony Richardson Sr.",
+     "pos": "QB",
+     "team": "IND",
+     "inj": null
     }
    ]
   },
@@ -849,11 +849,11 @@
      "inj": null
     },
     {
-     "id": "12533",
-     "name": "Jacory Croskey-Merritt",
+     "id": "12481",
+     "name": "Cam Skattebo",
      "pos": "RB",
-     "team": "WAS",
-     "inj": "Questionable"
+     "team": "NYG",
+     "inj": null
     },
     {
      "id": "4983",
@@ -863,10 +863,10 @@
      "inj": null
     },
     {
-     "id": "5119",
-     "name": "Jason Sanders",
+     "id": "6650",
+     "name": "Chase McLaughlin",
      "pos": "K",
-     "team": "NYJ",
+     "team": "TB",
      "inj": null
     },
     {
@@ -886,13 +886,6 @@
      "inj": "Questionable"
     },
     {
-     "id": "12481",
-     "name": "Cam Skattebo",
-     "pos": "RB",
-     "team": "NYG",
-     "inj": null
-    },
-    {
      "id": "12499",
      "name": "Elic Ayomanor",
      "pos": "WR",
@@ -900,10 +893,24 @@
      "inj": null
     },
     {
+     "id": "12533",
+     "name": "Jacory Croskey-Merritt",
+     "pos": "RB",
+     "team": "WAS",
+     "inj": "Questionable"
+    },
+    {
      "id": "5012",
      "name": "Mark Andrews",
      "pos": "TE",
      "team": "BAL",
+     "inj": null
+    },
+    {
+     "id": "5119",
+     "name": "Jason Sanders",
+     "pos": "K",
+     "team": "NYJ",
      "inj": null
     },
     {
@@ -918,13 +925,6 @@
      "name": "Devin Singletary",
      "pos": "RB",
      "team": "NYG",
-     "inj": null
-    },
-    {
-     "id": "6650",
-     "name": "Chase McLaughlin",
-     "pos": "K",
-     "team": "TB",
      "inj": null
     },
     {
@@ -1154,10 +1154,10 @@
      "inj": null
     },
     {
-     "id": "8111",
-     "name": "Cade Otton",
+     "id": "7002",
+     "name": "Juwan Johnson",
      "pos": "TE",
-     "team": "TB",
+     "team": "NO",
      "inj": null
     },
     {
@@ -1240,13 +1240,6 @@
      "inj": null
     },
     {
-     "id": "7002",
-     "name": "Juwan Johnson",
-     "pos": "TE",
-     "team": "NO",
-     "inj": null
-    },
-    {
      "id": "7021",
      "name": "Rico Dowdle",
      "pos": "RB",
@@ -1258,6 +1251,13 @@
      "name": "Tyler Bass",
      "pos": "K",
      "team": "BUF",
+     "inj": null
+    },
+    {
+     "id": "8111",
+     "name": "Cade Otton",
+     "pos": "TE",
+     "team": "TB",
      "inj": null
     },
     {
@@ -1487,11 +1487,11 @@
      "inj": null
     },
     {
-     "id": "4866",
-     "name": "Saquon Barkley",
-     "pos": "RB",
-     "team": "PHI",
-     "inj": "Out"
+     "id": "13317",
+     "name": "Ted Hurst III",
+     "pos": "WR",
+     "team": "TB",
+     "inj": null
     },
     {
      "id": "13545",
@@ -1545,13 +1545,6 @@
      "inj": null
     },
     {
-     "id": "13317",
-     "name": "Ted Hurst III",
-     "pos": "WR",
-     "team": "TB",
-     "inj": null
-    },
-    {
      "id": "3155",
      "name": "Laquon Treadwell",
      "pos": "WR",
@@ -1578,6 +1571,13 @@
      "pos": "RB",
      "team": "MIN",
      "inj": "Questionable"
+    },
+    {
+     "id": "4866",
+     "name": "Saquon Barkley",
+     "pos": "RB",
+     "team": "PHI",
+     "inj": "Out"
     },
     {
      "id": "4892",
@@ -1608,11 +1608,11 @@
      "inj": "Questionable"
     },
     {
-     "id": "12787",
-     "name": "Josh Williams",
+     "id": "11584",
+     "name": "Bucky Irving",
      "pos": "RB",
      "team": "TB",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "12495",
@@ -1650,10 +1650,10 @@
      "inj": "Questionable"
     },
     {
-     "id": "13346",
-     "name": "Denzel Boston",
-     "pos": "WR",
-     "team": "CLE",
+     "id": "3214",
+     "name": "Hunter Henry",
+     "pos": "TE",
+     "team": "NE",
      "inj": null
     },
     {
@@ -1680,13 +1680,6 @@
      "inj": null
     },
     {
-     "id": "11584",
-     "name": "Bucky Irving",
-     "pos": "RB",
-     "team": "TB",
-     "inj": "Out"
-    },
-    {
      "id": "1166",
      "name": "Kirk Cousins",
      "pos": "QB",
@@ -1701,6 +1694,13 @@
      "inj": "Out"
     },
     {
+     "id": "12787",
+     "name": "Josh Williams",
+     "pos": "RB",
+     "team": "TB",
+     "inj": null
+    },
+    {
      "id": "13305",
      "name": "Mike Washington Jr.",
      "pos": "RB",
@@ -1708,17 +1708,17 @@
      "inj": null
     },
     {
+     "id": "13346",
+     "name": "Denzel Boston",
+     "pos": "WR",
+     "team": "CLE",
+     "inj": null
+    },
+    {
      "id": "13405",
      "name": "Kaytron Allen",
      "pos": "RB",
      "team": "MIA",
-     "inj": null
-    },
-    {
-     "id": "3214",
-     "name": "Hunter Henry",
-     "pos": "TE",
-     "team": "NE",
      "inj": null
     },
     {
@@ -1778,11 +1778,11 @@
      "inj": null
     },
     {
-     "id": "5850",
-     "name": "Josh Jacobs",
+     "id": "8228",
+     "name": "Jaylen Warren",
      "pos": "RB",
-     "team": "GB",
-     "inj": "Questionable"
+     "team": "PIT",
+     "inj": null
     },
     {
      "id": "12527",
@@ -1827,10 +1827,10 @@
      "inj": null
     },
     {
-     "id": "12185",
-     "name": "Spencer Shrader",
+     "id": "2747",
+     "name": "Jason Myers",
      "pos": "K",
-     "team": "IND",
+     "team": "SEA",
      "inj": null
     },
     {
@@ -1847,6 +1847,13 @@
      "name": "Caleb Williams",
      "pos": "QB",
      "team": "CHI",
+     "inj": null
+    },
+    {
+     "id": "12185",
+     "name": "Spencer Shrader",
+     "pos": "K",
+     "team": "IND",
      "inj": null
     },
     {
@@ -1885,11 +1892,11 @@
      "inj": "Questionable"
     },
     {
-     "id": "2747",
-     "name": "Jason Myers",
-     "pos": "K",
-     "team": "SEA",
-     "inj": null
+     "id": "5850",
+     "name": "Josh Jacobs",
+     "pos": "RB",
+     "team": "GB",
+     "inj": "Questionable"
     },
     {
      "id": "8135",
@@ -1897,13 +1904,6 @@
      "pos": "WR",
      "team": "WAS",
      "inj": "Doubtful"
-    },
-    {
-     "id": "8228",
-     "name": "Jaylen Warren",
-     "pos": "RB",
-     "team": "PIT",
-     "inj": null
     },
     {
      "id": "JAX",
