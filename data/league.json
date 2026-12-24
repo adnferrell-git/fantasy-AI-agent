@@ -512,11 +512,11 @@
      "inj": null
     },
     {
-     "id": "10218",
-     "name": "Xavier Hutchinson",
+     "id": "9756",
+     "name": "Jordan Addison",
      "pos": "WR",
-     "team": "HOU",
-     "inj": "Questionable"
+     "team": "MIN",
+     "inj": null
     },
     {
      "id": "8130",
@@ -533,11 +533,11 @@
      "inj": null
     },
     {
-     "id": "9756",
-     "name": "Jordan Addison",
-     "pos": "WR",
-     "team": "MIN",
-     "inj": null
+     "id": "13287",
+     "name": "Jeremiyah Love",
+     "pos": "RB",
+     "team": "ARI",
+     "inj": "IR"
     },
     {
      "id": "12961",
@@ -555,6 +555,13 @@
     }
    ],
    "bench": [
+    {
+     "id": "10218",
+     "name": "Xavier Hutchinson",
+     "pos": "WR",
+     "team": "HOU",
+     "inj": "Questionable"
+    },
     {
      "id": "10219",
      "name": "Chris Rodriguez Jr.",
@@ -589,13 +596,6 @@
      "pos": "WR",
      "team": "NO",
      "inj": null
-    },
-    {
-     "id": "13287",
-     "name": "Jeremiyah Love",
-     "pos": "RB",
-     "team": "ARI",
-     "inj": "IR"
     },
     {
      "id": "13301",
