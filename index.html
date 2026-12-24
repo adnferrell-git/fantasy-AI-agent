@@ -1066,6 +1066,24 @@ function drawSteam(t){if(!STEAM.length||(FP.on&&FP.lv))return;
   STEAM.forEach(s=>{for(let i=0;i<5;i++){const u=(t*s.sp+s.ph+i/5)%1,a=.62*(1-u)*Math.min(1,u*8),sz=.42+u*1.15;
     if(a<.02)continue;gl.uniform1f(U.uA,a);
     box(s.x+.25+u*1.6+Math.sin(t*1.3+i*2+s.ph*9)*.12,11.72+u*3.4,s.z+Math.sin(t*.9+i)*.1,sz,sz*.8,sz,'#eef3fa')}})}
+// ---- New Year's: fireworks over the campus on Dec 31 and Jan 1 (?fireworks=1 to preview, ?fireworks=0 or ?lights=0 off) ----
+// four launch spots take turns, left over the practice field and right over the side lawn: a rocket climbs with a spark trail,
+// flashes, then bursts into a ball of chunky glowing voxels (team orange and navy-blue in the mix) that spreads, droops and fades
+const FWORK=(q=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();return q==='1'||(q!=='0'&&QS.get('lights')!=='0'&&((m===11&&dd===31)||(m===0&&dd===1)))})(QS.get('fireworks'));
+const FWC=[[1,.48,.18],[.3,.6,1],[1,.85,.3],[.35,1,.55],[1,.25,.32],[.8,.45,1],[1,1,1]],fwr=(n,k)=>{const s=Math.sin(n*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
+const FWD=[...Array(26)].map((_,i)=>{const y=1-2*(i+.5)/26,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]});   // even directions on a sphere
+function drawFireworks(t){if(!FWORK||(FP.on&&FP.lv))return;
+  for(let j=0;j<4;j++){const P=3.3+j*.4,q=t+j*1.37,n=Math.floor(q/P),u=(q%P)/P,side=j%2?1:-1;
+    const x=side*(15+fwr(n,j)*10),z=2+fwr(n,j+5)*9,top=8.5+fwr(n,j+9)*3,c=FWC[Math.floor(fwr(n,j+13)*7)],c2=FWC[Math.floor(fwr(n,j+17)*7)],R=2.4+fwr(n,j+21)*1.4;
+    if(u<.3){const k=u/.3,y=top*(1-(1-k)*(1-k));   // the rocket climbs, slowing near the top
+      gl.uniform1f(U.uA,1);box(x,y,z,.2,.34,.2,[1,.92,.7],1);
+      for(let i=1;i<6;i++){gl.uniform1f(U.uA,.75*(1-i/6));box(x+Math.sin(t*30+i)*.05,y-i*.42,z,.12,.12,.12,[1,.7,.3],1)}continue}
+    const k=(u-.3)/.7,r=R*(1-Math.pow(1-k,3)),g=2.2*k*k,a=Math.pow(1-k,1.4);
+    if(k<.1){gl.uniform1f(U.uA,1-k*10);const f=.8+k*5;box(x,top-f/2,z,f,f,f,[1,1,.92],1)}   // the flash
+    FWD.forEach((d,i)=>{const cc=i%3?c:c2,tw=.7+.3*Math.sin(t*22+i*1.9),s=.38*(1-k*.45);
+      gl.uniform1f(U.uA,a*tw);box(x+d[0]*r,top+d[1]*r-g-s/2,z+d[2]*r,s,s,s,cc,1);
+      gl.uniform1f(U.uA,a*.45);box(x+d[0]*r*.72,top+d[1]*r*.72-g*.8-s*.3,z+d[2]*r*.72,s*.6,s*.6,s*.6,cc,1)})}   // a short tail behind each spark
+  gl.uniform1f(U.uA,.2)}
 function project(VP,p,w,h){const x=VP[0]*p[0]+VP[4]*p[1]+VP[8]*p[2]+VP[12],y=VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13],q=VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15];
   if(q<=0)return null;return[(x/q*.5+.5)*w,(1-(y/q*.5+.5))*h,q]}
 // visibility too, because the blinking alarm label's CSS animation overrides an inline opacity of 0
@@ -1144,7 +1162,7 @@ function frame(now){
   ATR.forEach(a=>{const y0=a.door?2.95:.06;draw(mul(T(a.mx,y0,a.mz),mul(Ry(a.ang),boxM(0,0,0,a.len,AH-y0,.05))),'#9fd8ff',.25)});   // atrium glass
   for(let z=0;z<AR;z+=.85){const m=Math.min(AR-.01,z+.425),hw=Math.sqrt(AR*AR-m*m);box(0,AH+.3,AZ+z+.425,2*hw,.04,.85,'#bfe6ff',.3)}   // atrium glass roof
   ROOMS.forEach(r=>{(FP.on?[-2.35,2.35]:[-2.35,0,2.35]).forEach(o=>box(r.cx+o,F+.25,-1,2.2,3.1,.05,r===hot||r===focused?r.acc:'#9fd8ff',.25))});
-  drawSteam(t);
+  drawSteam(t);drawFireworks(t);
   gl.uniform1f(U.uA,1);gl.depthMask(true);gl.disable(gl.BLEND);
   // game HUD: who you can talk to
   if(FP.on){const pr=$u('.fpprompt'),txt=FP.near&&!FP.talk?(FP.near.elev?`<b>E</b> ${FP.near.label}`:`<b>E</b> TALK TO ${FP.near.who.toUpperCase()}`):'';if(pr.innerHTML!==txt)pr.innerHTML=txt;pr.style.display=txt?'':'none'}
