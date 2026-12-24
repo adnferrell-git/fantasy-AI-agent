@@ -190,7 +190,7 @@
      "name": "Christian Watson",
      "pos": "WR",
      "team": "GB",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "5001",
@@ -595,7 +595,7 @@
      "name": "Jordyn Tyson",
      "pos": "WR",
      "team": "NO",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "13301",
@@ -1275,10 +1275,10 @@
    "record": "8-6",
    "starters": [
     {
-     "id": "12524",
-     "name": "Shedeur Sanders",
+     "id": "7523",
+     "name": "Trevor Lawrence",
      "pos": "QB",
-     "team": "CLE",
+     "team": "JAX",
      "inj": null
     },
     {
@@ -1338,10 +1338,10 @@
      "inj": null
     },
     {
-     "id": "SF",
-     "name": "San Francisco 49ers",
+     "id": "NO",
+     "name": "New Orleans Saints",
      "pos": "DEF",
-     "team": "SF",
+     "team": "NO",
      "inj": null
     }
    ],
@@ -1375,6 +1375,13 @@
      "inj": "IR"
     },
     {
+     "id": "12524",
+     "name": "Shedeur Sanders",
+     "pos": "QB",
+     "team": "CLE",
+     "inj": null
+    },
+    {
      "id": "13311",
      "name": "Chris Bell",
      "pos": "WR",
@@ -1394,13 +1401,6 @@
      "pos": "RB",
      "team": "WAS",
      "inj": null
-    },
-    {
-     "id": "7523",
-     "name": "Trevor Lawrence",
-     "pos": "QB",
-     "team": "JAX",
-     "inj": "Questionable"
     },
     {
      "id": "7694",
@@ -1424,10 +1424,10 @@
      "inj": null
     },
     {
-     "id": "NO",
-     "name": "New Orleans Saints",
+     "id": "SF",
+     "name": "San Francisco 49ers",
      "pos": "DEF",
-     "team": "NO",
+     "team": "SF",
      "inj": null
     }
    ]
@@ -1608,11 +1608,11 @@
      "inj": "Questionable"
     },
     {
-     "id": "11584",
-     "name": "Bucky Irving",
+     "id": "13305",
+     "name": "Mike Washington Jr.",
      "pos": "RB",
-     "team": "TB",
-     "inj": "Doubtful"
+     "team": "LV",
+     "inj": null
     },
     {
      "id": "12495",
@@ -1664,10 +1664,10 @@
      "inj": null
     },
     {
-     "id": "PHI",
-     "name": "Philadelphia Eagles",
+     "id": "BAL",
+     "name": "Baltimore Ravens",
      "pos": "DEF",
-     "team": "PHI",
+     "team": "BAL",
      "inj": null
     }
    ],
@@ -1678,6 +1678,13 @@
      "pos": "K",
      "team": "DET",
      "inj": null
+    },
+    {
+     "id": "11584",
+     "name": "Bucky Irving",
+     "pos": "RB",
+     "team": "TB",
+     "inj": "Doubtful"
     },
     {
      "id": "1166",
@@ -1698,13 +1705,6 @@
      "name": "Josh Williams",
      "pos": "RB",
      "team": "TB",
-     "inj": null
-    },
-    {
-     "id": "13305",
-     "name": "Mike Washington Jr.",
-     "pos": "RB",
-     "team": "LV",
      "inj": null
     },
     {
@@ -1757,10 +1757,10 @@
      "inj": "IR"
     },
     {
-     "id": "BAL",
-     "name": "Baltimore Ravens",
+     "id": "PHI",
+     "name": "Philadelphia Eagles",
      "pos": "DEF",
-     "team": "BAL",
+     "team": "PHI",
      "inj": null
     }
    ]
@@ -1778,10 +1778,10 @@
      "inj": null
     },
     {
-     "id": "8228",
-     "name": "Jaylen Warren",
+     "id": "5850",
+     "name": "Josh Jacobs",
      "pos": "RB",
-     "team": "PIT",
+     "team": "GB",
      "inj": null
     },
     {
@@ -1892,18 +1892,18 @@
      "inj": "Questionable"
     },
     {
-     "id": "5850",
-     "name": "Josh Jacobs",
-     "pos": "RB",
-     "team": "GB",
-     "inj": "Questionable"
-    },
-    {
      "id": "8135",
      "name": "Treylon Burks",
      "pos": "WR",
      "team": "WAS",
-     "inj": "Doubtful"
+     "inj": "Out"
+    },
+    {
+     "id": "8228",
+     "name": "Jaylen Warren",
+     "pos": "RB",
+     "team": "PIT",
+     "inj": null
     },
     {
      "id": "JAX",
