@@ -654,10 +654,10 @@
    "record": "4-10",
    "starters": [
     {
-     "id": "421",
-     "name": "Matthew Stafford",
+     "id": "13269",
+     "name": "Fernando Mendoza",
      "pos": "QB",
-     "team": "LAR",
+     "team": "LV",
      "inj": null
     },
     {
@@ -668,8 +668,11 @@
      "inj": null
     },
     {
-     "id": "0",
-     "name": "0"
+     "id": "7611",
+     "name": "Rhamondre Stevenson",
+     "pos": "RB",
+     "team": "NE",
+     "inj": "Questionable"
     },
     {
      "id": "6801",
@@ -707,17 +710,17 @@
      "inj": null
     },
     {
-     "id": "13968",
-     "name": "Drew Stevens",
+     "id": "11653",
+     "name": "Charlie Smyth",
      "pos": "K",
-     "team": "WAS",
-     "inj": "IR"
+     "team": "NO",
+     "inj": null
     },
     {
-     "id": "NYG",
-     "name": "New York Giants",
+     "id": "LAR",
+     "name": "Los Angeles Rams",
      "pos": "DEF",
-     "team": "NYG",
+     "team": "LAR",
      "inj": null
     }
    ],
@@ -727,13 +730,6 @@
      "name": "Ryan Flournoy",
      "pos": "WR",
      "team": "DAL",
-     "inj": null
-    },
-    {
-     "id": "13269",
-     "name": "Fernando Mendoza",
-     "pos": "QB",
-     "team": "LV",
      "inj": null
     },
     {
@@ -751,11 +747,11 @@
      "inj": null
     },
     {
-     "id": "7611",
-     "name": "Rhamondre Stevenson",
-     "pos": "RB",
-     "team": "NE",
-     "inj": "Questionable"
+     "id": "421",
+     "name": "Matthew Stafford",
+     "pos": "QB",
+     "team": "LAR",
+     "inj": null
     },
     {
      "id": "8116",
@@ -793,10 +789,10 @@
      "inj": "Out"
     },
     {
-     "id": "LAR",
-     "name": "Los Angeles Rams",
+     "id": "NYG",
+     "name": "New York Giants",
      "pos": "DEF",
-     "team": "LAR",
+     "team": "NYG",
      "inj": null
     }
    ]
@@ -1629,11 +1625,11 @@
      "inj": null
     },
     {
-     "id": "7547",
-     "name": "Amon-Ra St. Brown",
+     "id": "13346",
+     "name": "Denzel Boston",
      "pos": "WR",
-     "team": "DET",
-     "inj": "Questionable"
+     "team": "CLE",
+     "inj": null
     },
     {
      "id": "9480",
@@ -1708,13 +1704,6 @@
      "inj": null
     },
     {
-     "id": "13346",
-     "name": "Denzel Boston",
-     "pos": "WR",
-     "team": "CLE",
-     "inj": null
-    },
-    {
      "id": "13405",
      "name": "Kaytron Allen",
      "pos": "RB",
@@ -1734,6 +1723,13 @@
      "pos": "WR",
      "team": "WAS",
      "inj": "IR"
+    },
+    {
+     "id": "7547",
+     "name": "Amon-Ra St. Brown",
+     "pos": "WR",
+     "team": "DET",
+     "inj": "Questionable"
     },
     {
      "id": "7839",
@@ -1792,11 +1788,11 @@
      "inj": null
     },
     {
-     "id": "13279",
-     "name": "Carnell Tate",
+     "id": "9487",
+     "name": "Parker Washington",
      "pos": "WR",
-     "team": "TEN",
-     "inj": "Questionable"
+     "team": "JAX",
+     "inj": null
     },
     {
      "id": "7569",
@@ -1820,10 +1816,10 @@
      "inj": null
     },
     {
-     "id": "9487",
-     "name": "Parker Washington",
-     "pos": "WR",
-     "team": "JAX",
+     "id": "12502",
+     "name": "Gunnar Helm",
+     "pos": "TE",
+     "team": "TEN",
      "inj": null
     },
     {
@@ -1857,13 +1853,6 @@
      "inj": null
     },
     {
-     "id": "12502",
-     "name": "Gunnar Helm",
-     "pos": "TE",
-     "team": "TEN",
-     "inj": null
-    },
-    {
      "id": "12511",
      "name": "Will Howard",
      "pos": "QB",
@@ -1876,6 +1865,13 @@
      "pos": "WR",
      "team": "PIT",
      "inj": null
+    },
+    {
+     "id": "13279",
+     "name": "Carnell Tate",
+     "pos": "WR",
+     "team": "TEN",
+     "inj": "Questionable"
     },
     {
      "id": "13322",
