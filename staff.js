@@ -48,6 +48,8 @@ const list = (title, rows) => rows && rows.length ? `\n**${title}**\n` + rows.jo
   catch (e) { console.error('film room failed (report still goes out):', e.message); }
   const b = await core.makeBrief();
   if (b.error) throw new Error(b.error);
+  // Past the trade deadline no offer can go out, even if the model wrote some anyway.
+  if (S.trade && S.trade.closed) b.trades = [];
   fs.mkdirSync('data', { recursive: true });
   fs.writeFileSync('data/brief.json', JSON.stringify({ made: new Date().toISOString(), week: S.league.week, ...b }, null, 1));
   writeStatus({ ok: true });
@@ -59,9 +61,10 @@ const list = (title, rows) => rows && rows.length ? `\n**${title}**\n` + rows.jo
     + list('🕵️ Scout: waivers', [...(b.waivers || []).map(w => `• Add **${w.add}**, drop ${w.drop} (${w.confidence || '?'}): ${w.why}`),
                                  ...(b.drops || []).map(d => `• Drop **${d.player}** → ${d.add ? `add **${d.add}**` : d.for_trade ? `room for the trade to ${d.for_trade}` : 'make room'}: ${d.why}`)])
     + list('🤓 Analyst: trades to send', (b.trades || []).slice(0, 3).map(x => `• To **${x.to}**: get ${(x.get || []).join(', ')} for ${(x.give || []).join(', ')} (${x.confidence || '?'})${x.their_need ? `\n   Fills their need: ${x.their_need}` : ''}${x.value_check ? ` · value ${x.value_check}` : ''}\n   ${x.why}${x.opener ? `\n   Opener: ${x.opener}` : ''}${x.text ? `\n   📱 Text: "${x.text}"` : ''}`));
+  const locked = S.trade && S.trade.closed ? `\n\n🔒 Trades are locked (the deadline was Week ${S.trade.deadline}). They open again after the season.` : '';
   const film = graded && graded.newItems && graded.newItems.length ? `\n\n📼 **Film room:** the staff graded ${graded.newItems.length} of its past calls (${Object.entries(graded.record).map(([k, r]) => `${k} ${r.right}/${r.calls} right`).join(' · ')}).`
     + list('What they learned', (graded.lessons || []).slice(0, 4).map(l => '• ' + l)) : '';
-  await post(msg + film);
+  await post(msg + locked + film);
   console.log('staff report done');
 })().catch(async e => {
   console.error('staff failed:', e.message);
