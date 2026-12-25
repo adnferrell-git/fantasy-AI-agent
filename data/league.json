@@ -69,7 +69,7 @@
      "name": "Chris Boswell",
      "pos": "K",
      "team": "PIT",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "CLE",
@@ -127,14 +127,14 @@
      "name": "DeMario Douglas",
      "pos": "WR",
      "team": "NE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "9753",
      "name": "Zach Charbonnet",
      "pos": "RB",
      "team": "SEA",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "CIN",
@@ -509,7 +509,7 @@
      "name": "Jalen Coker",
      "pos": "WR",
      "team": "CAR",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9756",
@@ -537,7 +537,7 @@
      "name": "Jeremiyah Love",
      "pos": "RB",
      "team": "ARI",
-     "inj": "IR"
+     "inj": "Questionable"
     },
     {
      "id": "12961",
@@ -567,7 +567,7 @@
      "name": "Chris Rodriguez Jr.",
      "pos": "RB",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "11564",
@@ -602,7 +602,7 @@
      "name": "Antonio Williams",
      "pos": "WR",
      "team": "WAS",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "4177",
@@ -790,7 +790,7 @@
      "name": "Tank Dell",
      "pos": "WR",
      "team": "HOU",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "LAR",
@@ -846,7 +846,7 @@
      "name": "Brock Bowers",
      "pos": "TE",
      "team": "LV",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12481",
@@ -1570,7 +1570,7 @@
      "name": "Aaron Jones Sr.",
      "pos": "RB",
      "team": "MIN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "4866",
@@ -1605,7 +1605,7 @@
      "name": "Joe Burrow",
      "pos": "QB",
      "team": "CIN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "13305",
@@ -1647,7 +1647,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "team": "CIN",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "3214",
@@ -1889,7 +1889,7 @@
      "name": "Stefon Diggs",
      "pos": "WR",
      "team": "WAS",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "8135",
