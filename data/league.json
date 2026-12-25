@@ -810,11 +810,11 @@
      "inj": null
     },
     {
-     "id": "9509",
-     "name": "Bijan Robinson",
+     "id": "12481",
+     "name": "Cam Skattebo",
      "pos": "RB",
-     "team": "ATL",
-     "inj": "Questionable"
+     "team": "NYG",
+     "inj": null
     },
     {
      "id": "12507",
@@ -824,11 +824,11 @@
      "inj": null
     },
     {
-     "id": "2216",
-     "name": "Mike Evans",
+     "id": "9500",
+     "name": "Josh Downs",
      "pos": "WR",
-     "team": "SF",
-     "inj": "Questionable"
+     "team": "KC",
+     "inj": null
     },
     {
      "id": "8144",
@@ -845,10 +845,10 @@
      "inj": null
     },
     {
-     "id": "12481",
-     "name": "Cam Skattebo",
-     "pos": "RB",
-     "team": "NYG",
+     "id": "12499",
+     "name": "Elic Ayomanor",
+     "pos": "WR",
+     "team": "TEN",
      "inj": null
     },
     {
@@ -882,18 +882,18 @@
      "inj": null
     },
     {
-     "id": "12499",
-     "name": "Elic Ayomanor",
-     "pos": "WR",
-     "team": "TEN",
-     "inj": null
-    },
-    {
      "id": "12533",
      "name": "Jacory Croskey-Merritt",
      "pos": "RB",
      "team": "WAS",
      "inj": null
+    },
+    {
+     "id": "2216",
+     "name": "Mike Evans",
+     "pos": "WR",
+     "team": "SF",
+     "inj": "Questionable"
     },
     {
      "id": "5012",
@@ -931,11 +931,11 @@
      "inj": null
     },
     {
-     "id": "9500",
-     "name": "Josh Downs",
-     "pos": "WR",
-     "team": "KC",
-     "inj": null
+     "id": "9509",
+     "name": "Bijan Robinson",
+     "pos": "RB",
+     "team": "ATL",
+     "inj": "Questionable"
     },
     {
      "id": "9511",
@@ -1157,11 +1157,11 @@
      "inj": null
     },
     {
-     "id": "8112",
-     "name": "Drake London",
-     "pos": "WR",
-     "team": "ATL",
-     "inj": "Questionable"
+     "id": "11435",
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "team": "SEA",
+     "inj": null
     },
     {
      "id": "6790",
@@ -1186,13 +1186,6 @@
     }
    ],
    "bench": [
-    {
-     "id": "11435",
-     "name": "Emanuel Wilson",
-     "pos": "RB",
-     "team": "SEA",
-     "inj": null
-    },
     {
      "id": "12520",
      "name": "Xavier Restrepo",
@@ -1255,6 +1248,13 @@
      "pos": "TE",
      "team": "TB",
      "inj": null
+    },
+    {
+     "id": "8112",
+     "name": "Drake London",
+     "pos": "WR",
+     "team": "ATL",
+     "inj": "Questionable"
     },
     {
      "id": "BUF",
