@@ -200,11 +200,11 @@
      "inj": null
     },
     {
-     "id": "9224",
-     "name": "Chase Brown",
-     "pos": "RB",
-     "team": "CIN",
-     "inj": "Questionable"
+     "id": "1479",
+     "name": "Keenan Allen",
+     "pos": "WR",
+     "team": "SF",
+     "inj": null
     },
     {
      "id": "8134",
@@ -279,13 +279,6 @@
      "inj": null
     },
     {
-     "id": "1479",
-     "name": "Keenan Allen",
-     "pos": "WR",
-     "team": "SF",
-     "inj": null
-    },
-    {
      "id": "2133",
      "name": "Davante Adams",
      "pos": "WR",
@@ -305,6 +298,13 @@
      "pos": "QB",
      "team": "BAL",
      "inj": "IR"
+    },
+    {
+     "id": "9224",
+     "name": "Chase Brown",
+     "pos": "RB",
+     "team": "CIN",
+     "inj": "Questionable"
     },
     {
      "id": "9229",
