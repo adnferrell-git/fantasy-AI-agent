@@ -1062,6 +1062,20 @@ function drawSleigh(t){if(!SLEIGH||(FP.on&&FP.lv))return;
   // a little glow under Rudolph's nose at night, and the gold sparkle trail behind the sleigh
   if(LIGHT.night>.3)box(X+8.6,Y+.92,Z,.22,.22,.22,[1,.35,.3],LIGHT.night*.8);
   for(let i=0;i<10;i++){const k=1-i/10,sz=.1+.16*k*(.6+.4*Math.sin(t*12+i*1.7));box(X-1.6-i*.75,Y+.1+Math.sin(t*5+i)*.22,Z+Math.cos(t*4+i*2)*.25,sz,sz,sz,i%3?[1,.86,.35]:[1,1,.9],1)}}
+// ---- daytime: a V of chunky voxel geese flies over the campus every 40 seconds (?geese=0 off, ?geese=1 any hour) ----
+// right to left over the lawn in front of the offices, wings flapping on their own beats; they stay home at night and in the stadium suites
+const GEESE_Q=new URLSearchParams(location.search).get('geese');
+const GOOSE_V=[[0,0],[1.7,-1.3],[1.7,1.3],[3.4,-2.6],[3.4,2.6],[5.1,-3.9],[5.1,3.9]];
+function drawGeese(t){if(GEESE_Q==='0'||(FP.on&&FP.lv)||(GEESE_Q!=='1'&&LIGHT.night>.45))return;
+  const u=((t+32)%40)/24;if(u>=1)return;   // first pass 8 seconds after the page opens
+  const X0=56-u*112,Z0=3+u*2.5,Y0=13.4+Math.sin(u*Math.PI)*1.2;
+  const S=1.35;   // a touch bigger than life so they read from the home camera
+  GOOSE_V.forEach(([bk,sd],i)=>{const x=X0+bk*S,z=Z0+sd*S,f=Math.sin(t*6.5+i*1.3),y=Y0+Math.sin(t*1.6+i*.8)*.12-f*.06,BR='#7b6a58',DK='#1c1c1c',
+      b=(dx,dy,dz,w,h,d,c)=>box(x+dx*S,y+dy*S,z+dz*S,w*S,h*S,d*S,c);
+    b(0,0,0,1.05,.38,.44,BR);b(.05,-.06,0,.7,.1,.38,'#e8e2d6');b(.62,.06,0,.28,.26,.34,'#f1ede4');   // body, pale belly, white tail
+    b(-.62,.2,0,.32,.14,.14,DK);b(-.82,.26,0,.14,.3,.14,DK);b(-1.02,.46,0,.3,.2,.2,DK);   // black neck and head
+    b(-1.24,.48,0,.14,.08,.1,'#3a3a3a');[-.105,.105].forEach(o=>b(-.98,.44,o,.14,.1,.02,'#f4f4f4'));   // beak, white chin strap
+    [-1,1].forEach(s=>{b(-.05,.3+f*.1,s*.45,.56,.08,.5,BR);b(.05,.3+f*.34,s*.94,.46,.07,.5,'#5e5040')})})}   // wings: inner and outer feathers
 // ---- winter: chunky steam puffs rising off the four rooftop units on the office tower (same ?snow switch) ----
 // drawn in the see-through pass: each puff grows, drifts a little with the wind and fades out as it rises
 const STEAM=WINTER?[[-12.5,-16],[12.5,-16],[-12.5,-11],[12.5,-11]].map(([x,z],j)=>({x,z,ph:j*.37,sp:.26+j*.03})):[];
@@ -1147,6 +1161,7 @@ function frame(now){
   parts.forEach(p=>{p.y+=dt*p.v;if(p.y>11){p.y=0}if(ff>0){const s=.1*ff;box(p.x+Math.sin(t+p.z)*.3,p.y,p.z,s,s,s,'#fff3b0',ff*(.6+.4*Math.sin(t*3+p.x)))}});
   drawSnow(t,dt);
   drawSleigh(t);
+  drawGeese(t);
   // holiday lights: the roofline strings chase (every third bulb bright, stepping along), the tree twinkles, the gold topper spins
   if(BULBS.length){const st=Math.floor(t*2.5);BULBS.forEach(b=>{const k=b.tw?.4+.6*Math.max(0,Math.sin(t*2.2+b.ph*3)):(b.i+st)%3===0?1:.42;
       box(b.x,b.y,b.z,b.s,b.s,b.s,[b.c[0]*k,b.c[1]*k,b.c[2]*k],1)});
