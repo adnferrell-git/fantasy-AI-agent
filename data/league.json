@@ -363,10 +363,10 @@
      "inj": null
     },
     {
-     "id": "5947",
-     "name": "Jakobi Meyers",
+     "id": "8119",
+     "name": "Jahan Dotson",
      "pos": "WR",
-     "team": "JAX",
+     "team": "ATL",
      "inj": null
     },
     {
@@ -414,10 +414,10 @@
      "inj": "IR"
     },
     {
-     "id": "1373",
-     "name": "Geno Smith",
-     "pos": "QB",
-     "team": "NYJ",
+     "id": "13320",
+     "name": "Zachariah Branch",
+     "pos": "WR",
+     "team": "ATL",
      "inj": null
     },
     {
@@ -442,17 +442,17 @@
      "inj": "IR"
     },
     {
+     "id": "5947",
+     "name": "Jakobi Meyers",
+     "pos": "WR",
+     "team": "JAX",
+     "inj": null
+    },
+    {
      "id": "5995",
      "name": "Justice Hill",
      "pos": "RB",
      "team": "BAL",
-     "inj": null
-    },
-    {
-     "id": "8119",
-     "name": "Jahan Dotson",
-     "pos": "WR",
-     "team": "ATL",
      "inj": null
     },
     {
