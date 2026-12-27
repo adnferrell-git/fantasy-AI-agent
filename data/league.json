@@ -69,7 +69,7 @@
      "name": "Chris Boswell",
      "pos": "K",
      "team": "PIT",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "CLE",
@@ -113,7 +113,7 @@
      "name": "Pat Freiermuth",
      "pos": "TE",
      "team": "PIT",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "8183",
@@ -304,14 +304,14 @@
      "name": "Chase Brown",
      "pos": "RB",
      "team": "CIN",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "9229",
      "name": "Anthony Richardson Sr.",
      "pos": "QB",
      "team": "IND",
-     "inj": null
+     "inj": "Questionable"
     }
    ]
   },
@@ -856,7 +856,7 @@
      "name": "DJ Moore",
      "pos": "WR",
      "team": "BUF",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "6650",
@@ -1077,7 +1077,7 @@
      "name": "Brandon Aiyuk",
      "pos": "WR",
      "team": "WAS",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "9493",
@@ -1473,7 +1473,7 @@
      "name": "Dalton Kincaid",
      "pos": "TE",
      "team": "BUF",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "7526",
@@ -1809,10 +1809,10 @@
      "inj": null
     },
     {
-     "id": "9506",
-     "name": "Sean Tucker",
+     "id": "8228",
+     "name": "Jaylen Warren",
      "pos": "RB",
-     "team": "TB",
+     "team": "PIT",
      "inj": null
     },
     {
@@ -1895,10 +1895,10 @@
      "inj": "Out"
     },
     {
-     "id": "8228",
-     "name": "Jaylen Warren",
+     "id": "9506",
+     "name": "Sean Tucker",
      "pos": "RB",
-     "team": "PIT",
+     "team": "TB",
      "inj": null
     },
     {
