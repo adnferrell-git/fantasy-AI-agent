@@ -1008,17 +1008,17 @@
      "inj": null
     },
     {
-     "id": "1433",
-     "name": "Brandon McManus",
+     "id": "6083",
+     "name": "Matt Gay",
      "pos": "K",
-     "team": "LAR",
+     "team": "LV",
      "inj": null
     },
     {
-     "id": "KC",
-     "name": "Kansas City Chiefs",
+     "id": "WAS",
+     "name": "Washington Commanders",
      "pos": "DEF",
-     "team": "KC",
+     "team": "WAS",
      "inj": null
     }
    ],
@@ -1052,6 +1052,13 @@
      "inj": null
     },
     {
+     "id": "1433",
+     "name": "Brandon McManus",
+     "pos": "K",
+     "team": "LAR",
+     "inj": null
+    },
+    {
      "id": "4993",
      "name": "Mike Gesicki",
      "pos": "TE",
@@ -1064,13 +1071,6 @@
      "pos": "WR",
      "team": "NE",
      "inj": "IR"
-    },
-    {
-     "id": "6083",
-     "name": "Matt Gay",
-     "pos": "K",
-     "team": "LV",
-     "inj": null
     },
     {
      "id": "6803",
@@ -1094,17 +1094,17 @@
      "inj": null
     },
     {
+     "id": "KC",
+     "name": "Kansas City Chiefs",
+     "pos": "DEF",
+     "team": "KC",
+     "inj": null
+    },
+    {
      "id": "NYJ",
      "name": "New York Jets",
      "pos": "DEF",
      "team": "NYJ",
-     "inj": null
-    },
-    {
-     "id": "WAS",
-     "name": "Washington Commanders",
-     "pos": "DEF",
-     "team": "WAS",
      "inj": null
     }
    ]
@@ -1604,10 +1604,10 @@
      "inj": null
     },
     {
-     "id": "13305",
-     "name": "Mike Washington Jr.",
+     "id": "8154",
+     "name": "Brian Robinson Jr.",
      "pos": "RB",
-     "team": "LV",
+     "team": "ATL",
      "inj": null
     },
     {
@@ -1704,6 +1704,13 @@
      "inj": null
     },
     {
+     "id": "13305",
+     "name": "Mike Washington Jr.",
+     "pos": "RB",
+     "team": "LV",
+     "inj": null
+    },
+    {
      "id": "13346",
      "name": "Denzel Boston",
      "pos": "WR",
@@ -1736,13 +1743,6 @@
      "name": "Evan McPherson",
      "pos": "K",
      "team": "CIN",
-     "inj": null
-    },
-    {
-     "id": "8154",
-     "name": "Brian Robinson Jr.",
-     "pos": "RB",
-     "team": "ATL",
      "inj": null
     },
     {
