@@ -346,7 +346,7 @@
      "name": "Garrett Wilson",
      "pos": "WR",
      "team": "NYJ",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8137",
@@ -509,7 +509,7 @@
      "name": "Jalen Coker",
      "pos": "WR",
      "team": "CAR",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "9756",
@@ -672,7 +672,7 @@
      "name": "Rhamondre Stevenson",
      "pos": "RB",
      "team": "NE",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "6801",
@@ -1205,7 +1205,7 @@
      "name": "Darren Waller",
      "pos": "TE",
      "team": "CAR",
-     "inj": "Doubtful"
+     "inj": "Out"
     },
     {
      "id": "3271",
@@ -1625,11 +1625,11 @@
      "inj": null
     },
     {
-     "id": "7547",
-     "name": "Amon-Ra St. Brown",
+     "id": "13346",
+     "name": "Denzel Boston",
      "pos": "WR",
-     "team": "DET",
-     "inj": "Questionable"
+     "team": "CLE",
+     "inj": null
     },
     {
      "id": "9480",
@@ -1711,13 +1711,6 @@
      "inj": null
     },
     {
-     "id": "13346",
-     "name": "Denzel Boston",
-     "pos": "WR",
-     "team": "CLE",
-     "inj": null
-    },
-    {
      "id": "13405",
      "name": "Kaytron Allen",
      "pos": "RB",
@@ -1737,6 +1730,13 @@
      "pos": "WR",
      "team": "WAS",
      "inj": "IR"
+    },
+    {
+     "id": "7547",
+     "name": "Amon-Ra St. Brown",
+     "pos": "WR",
+     "team": "DET",
+     "inj": "Questionable"
     },
     {
      "id": "7839",
