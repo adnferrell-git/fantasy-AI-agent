@@ -344,6 +344,13 @@ async function refresh() {
   const myR = rosters.find(r => r.owner_id === u.user_id), myM = myR && mu.find(m => m.roster_id === myR.roster_id);
   const noGame = over || off || !!(LG.po.start && wk >= LG.po.start && myR && mu.length &&
     !(myM && myM.matchup_id != null && mu.some(m => m !== myM && m.matchup_id === myM.matchup_id)));
+  // League champion: the title game (p 1 in Sleeper's winners bracket) once it has a winner. The HQ puts a trophy on the plaza.
+  // Sleeper keeps last season's bracket, so it stays through the offseason until the league is renewed.
+  let champ = null;
+  if (LG.po.start && wk >= LG.po.start) {
+    const e = (await brackets()).W.find(x => +x.p === 1 && x.w);
+    if (e) { const r = rosters.find(x => x.roster_id === +e.w); champ = { owner: owner[e.w] || 'Team ' + e.w, runnerUp: e.l ? owner[e.l] || null : null, mine: !!r && r.owner_id === u.user_id }; }
+  }
   const games = Object.values(g).filter(x => x.length === 2).map(([a, b]) => ({ a: a.o, ap: a.p, b: b.o, bp: b.p }));
   // Sleeper's trade deadline (settings.trade_deadline, a week; 99 or none = no deadline). Once the week is past it,
   // trades are locked until the season is over (dynasty leagues trade again in the offseason), so no offers to send.
@@ -390,7 +397,7 @@ async function refresh() {
   const scout = await trendingFreeAgents(rostered);
   S = { updated: new Date().toISOString(), me: (teams.find(t => t.mine) || {}).owner,
     league: { name: lg.name, season, week: wk, positions: lg.roster_positions, slots: (lg.roster_positions || []).filter(x => x !== 'BN' && x !== 'IR' && x !== 'TAXI'), ppr: (lg.scoring_settings || {}).rec },
-    teams, games, moves, injuries, alerts, noGame, over: over || off, trade, tradeLog: tradeLog.slice(0, 60), tradeCounts, statLines, scout, lock,
+    teams, games, moves, injuries, alerts, noGame, champ, over: over || off, trade, tradeLog: tradeLog.slice(0, 60), tradeCounts, statLines, scout, lock,
     film: KNOW ? { season: KNOW.season, through_week: KNOW.through_week, made: KNOW.made } : null };
 }
 

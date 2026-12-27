@@ -50,7 +50,8 @@ nav button.on{background:var(--ac)}
 #hqlbl{position:absolute;inset:0;pointer-events:none}
 .lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:#0d1226e6;border:2px solid var(--ac);border-radius:3px;padding:5px 7px;max-width:136px;box-shadow:3px 3px 0 #000;transition:opacity .2s}
 .lbl b{display:block;font-size:7px;color:var(--ac);margin-bottom:3px;white-space:nowrap}.lbl span{font-size:10px;color:var(--mu);display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbl:hover span{white-space:normal;color:var(--tx)}
-.lbl:hover{border-color:var(--or)}#hqlbl.tight .lbl:not(.board):not(.alarm) span{display:none}#hqlbl.tight .lbl:hover span{display:block}.lbl.board{border-color:var(--or);text-align:center}.lbl.board b{color:var(--or)}
+.lbl:hover{border-color:var(--or)}#hqlbl.tight .lbl:not(.board):not(.alarm):not(.champ) span{display:none}#hqlbl.tight .lbl:hover span{display:block}.lbl.board{border-color:var(--or);text-align:center}.lbl.board b{color:var(--or)}
+.lbl.champ{border-color:#ffd23f;text-align:center;box-shadow:3px 3px 0 #000,0 0 14px #ffd23f55}.lbl.champ b{color:#ffd23f}.lbl.champ span{color:#fff3c4}
 .lbl.alarm{border-color:var(--rd);animation:p 1s infinite}.lbl.alarm b{color:var(--rd);margin:0}
 .hqbar{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .hqbar .px{font-size:10px;color:var(--or);text-shadow:2px 2px 0 #000}.hqbar button{pointer-events:auto}
@@ -755,6 +756,7 @@ const ZONES=[...ROOMS,...SPOTS];
 ROOMS.forEach(z=>{z.el=document.createElement('div');z.el.className='lbl';z.el.style.borderColor=z.acc;z.el.innerHTML=`<b style="color:${z.acc}">${z.name}</b><span></span>`;z.el.onclick=()=>focus(z);z.el.onmouseenter=()=>{hover=true;hot=z};z.el.onmouseleave=()=>{hover=false;hot=null};lblBox.appendChild(z.el)});
 const board=document.createElement('div');board.className='lbl board';board.innerHTML='<b>THE DYNASTY</b><span>WK -- · --</span>';board.onclick=()=>focus(SPOTS[1]);lblBox.appendChild(board);
 const beacon=document.createElement('div');beacon.className='lbl alarm';beacon.innerHTML='<b>🚨 INJURY ALERT</b>';beacon.style.display='none';beacon.onclick=()=>focus(ROOMS[0]);lblBox.appendChild(beacon);
+const champEl=document.createElement('div');champEl.className='lbl champ';champEl.style.display='none';champEl.onclick=()=>focus({f:{t:[0,2,10.3],r:13,el:.32,yaw:0}});lblBox.appendChild(champEl);
 function pick(e){
   if(!VIEW)return null;const b=cv.getBoundingClientRect(),nx=(e.clientX-b.left)/b.width*2-1,ny=1-(e.clientY-b.top)/b.height*2;
   const{eye,ctr,asp}=VIEW,f=norm(sub(ctr,eye)),r=norm(cross(f,[0,1,0])),u=cross(r,f),tf=Math.tan(FOV/2);
@@ -791,6 +793,7 @@ window.HQ={
   if(!s)return;const me=(s.teams||[]).find(t=>t.mine);
   const tr0=REPstate&&(REPstate.scout||[])[0],tr1=(s.scout||[])[0],wk0=REPstate&&REPstate.league&&REPstate.league.week;const ng0=!!(REPstate&&REPstate.noGame),ov0=!!(REPstate&&REPstate.over);REPstate=s;if(REP&&((tr0&&tr0.name)!==(tr1&&tr1.name)||wk0!==(s.league&&s.league.week)||ng0!==!!s.noGame||ov0!==!!s.over))paintScreens();
   if(!SBD)board.querySelector('span').textContent=s.over?'SEASON OVER':`WK ${s.league?s.league.week:'--'} · ${me?me.record:'--'}`;
+  setChamp(s.champ);
   const was=alertOn;alertOn=!!(s.alerts&&s.alerts.length);
   if(alertOn&&!was)s.alerts.forEach(a=>toast(a.empty?`🚨 Nobody is starting at ${a.pos}`:`🚨 ${a.name} is ${a.status}`,'bad'));
   if(alertOn)beacon.innerHTML=s.alerts.every(a=>a.empty)?'<b>🚨 EMPTY SLOT</b>':'<b>🚨 INJURY ALERT</b>';
@@ -1076,6 +1079,33 @@ function drawGeese(t){if(GEESE_Q==='0'||(FP.on&&FP.lv)||(GEESE_Q!=='1'&&LIGHT.ni
     b(-.62,.2,0,.32,.14,.14,DK);b(-.82,.26,0,.14,.3,.14,DK);b(-1.02,.46,0,.3,.2,.2,DK);   // black neck and head
     b(-1.24,.48,0,.14,.08,.1,'#3a3a3a');[-.105,.105].forEach(o=>b(-.98,.44,o,.14,.1,.02,'#f4f4f4'));   // beak, white chin strap
     [-1,1].forEach(s=>{b(-.05,.3+f*.1,s*.45,.56,.08,.5,BR);b(.05,.3+f*.34,s*.94,.46,.07,.5,'#5e5040')})})}   // wings: inner and outer feathers
+// ---- league champion: once THE DYNASTY's title game is final, a gold voxel trophy stands on the crest plaza under the champ's name ----
+// /api/state's champ (from Sleeper's winners bracket); it stays through the offseason until the league is renewed. ?trophy=1 preview, ?trophy=0 off
+const TROPHY_Q=new URLSearchParams(location.search).get('trophy'),TROPHY_COL=[0,0,-999,-999];COL.push(TROPHY_COL);
+let CHAMP=null,champSeen='';
+function setChamp(c){if(TROPHY_Q==='0')c=null;else if(!c&&TROPHY_Q==='1')c={owner:'TBD',preview:true};
+  const key=c?(c.owner+'|'+(c.runnerUp||'')+'|'+!!c.mine):'';CHAMP=c;
+  if(!c){TROPHY_COL[2]=TROPHY_COL[3]=-999;return}
+  Object.assign(TROPHY_COL,[-.9,.9,PZ-.9,PZ+.9]);   // solid in game mode
+  if(key===champSeen)return;
+  const e=s=>String(s==null?'':s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  champEl.innerHTML=c.preview?'<b>🏆 CHAMPION</b><span>crowned after the title game</span>':c.mine?`<b>🏆 YOU WON IT ALL</b><span>${e(c.owner)} · league champion</span>`:`<b>🏆 CHAMPION</b><span>${e(c.owner)}${c.runnerUp?' · beat '+e(c.runnerUp):''}</span>`;
+  if(!c.preview)toast(c.mine?'🏆 You won THE DYNASTY! The trophy is on the plaza.':`🏆 ${c.owner} won THE DYNASTY. The trophy is on the plaza.`);
+  if(c.mine)cheerUntil=performance.now()+6000;champSeen=key}
+function drawTrophy(t){if(!CHAMP||(FP.on&&FP.lv))return;
+  const X=0,Z=PZ,GOLD=[1,.76,.14],G2=[1,.9,.42],gw=.12+.33*LIGHT.glow;
+  // pedestal: navy steps with orange trim and a gold plaque facing the road
+  box(X,.06,Z,1.8,.28,1.8,NAVY);box(X,.34,Z,1.3,1,1.3,'#26365f');box(X,1.34,Z,1.56,.16,1.56,NAVY);box(X,1.5,Z,1.58,.05,1.58,ORNG,.4);
+  box(X,.62,Z+.66,.84,.4,.03,G2,.35);box(X,.34,Z,1.34,.06,1.34,ORNG,.3);
+  // the cup turns slowly: wooden base, gold plinth, stem, a bowl that widens up to the rim, two handles, a football on top
+  const a=t*.5,c=(lx,ly,lz,w,h,d,col,em=gw)=>draw(mul(T(X,1.55,Z),mul(Ry(a),boxM(lx,ly,lz,w,h,d))),col,em);
+  c(0,0,0,.92,.3,.92,'#3b2414',0);c(0,.3,0,.64,.08,.64,GOLD);c(0,.38,0,.48,.2,.48,GOLD);c(0,.58,0,.16,.5,.16,GOLD);c(0,1.04,0,.34,.14,.34,G2);
+  c(0,1.18,0,.54,.2,.54,GOLD);c(0,1.38,0,.76,.24,.76,GOLD);c(0,1.62,0,.92,.32,.92,GOLD);c(0,1.94,0,1.04,.1,1.04,G2);
+  [-1,1].forEach(s=>{c(s*.6,1.76,0,.26,.1,.12,GOLD);c(s*.7,1.3,0,.1,.56,.12,GOLD);c(s*.6,1.24,0,.24,.1,.12,GOLD)});
+  const fy=2.16+Math.sin(t*2)*.05;c(0,fy,0,.56,.3,.32,'#7a3e1d',0);c(0,fy+.04,0,.7,.2,.22,'#7a3e1d',0);c(0,fy+.3,0,.24,.03,.05,'#f4f4f4',0);
+  // gold sparkles drifting around it
+  for(let i=0;i<7;i++){const an=t*1.1+i*.9,r=1.05+.2*Math.sin(t+i),y=1.9+((t*.45+i/7)%1)*2.2,k=.5+.5*Math.sin(t*5+i*2.3),sz=.08+.06*k;
+    box(X+Math.cos(an)*r,y,Z+Math.sin(an)*r,sz,sz,sz,i%2?G2:[1,1,.85],.6+.4*k)}}
 // ---- winter: chunky steam puffs rising off the four rooftop units on the office tower (same ?snow switch) ----
 // drawn in the see-through pass: each puff grows, drifts a little with the wind and fades out as it rises
 const STEAM=WINTER?[[-12.5,-16],[12.5,-16],[-12.5,-11],[12.5,-11]].map(([x,z],j)=>({x,z,ph:j*.37,sp:.26+j*.03})):[];
@@ -1162,6 +1192,7 @@ function frame(now){
   drawSnow(t,dt);
   drawSleigh(t);
   drawGeese(t);
+  drawTrophy(t);
   // holiday lights: the roofline strings chase (every third bulb bright, stepping along), the tree twinkles, the gold topper spins
   if(BULBS.length){const st=Math.floor(t*2.5);BULBS.forEach(b=>{const k=b.tw?.4+.6*Math.max(0,Math.sin(t*2.2+b.ph*3)):(b.i+st)%3===0?1:.42;
       box(b.x,b.y,b.z,b.s,b.s,b.s,[b.c[0]*k,b.c[1]*k,b.c[2]*k],1)});
@@ -1189,6 +1220,7 @@ function frame(now){
   if(now-statusAt>800){statusAt=now;ROOMS.forEach(z=>{const s=document.getElementById('r-'+z.k);z.el.querySelector('span').textContent=s?s.textContent:''})}
   ROOMS.forEach(z=>place(z.el,VP,focused&&focused.k?[z.cx,F+4.1,-8.2]:z.p,w,h));
   {const a=project(VP,ROOMS[0].p,w,h),b=project(VP,ROOMS[1].p,w,h),c=project(VP,ROOMS[3].p,w,h);lblBox.classList.toggle('tight',!!(a&&b&&c)&&Math.min(Math.abs(b[0]-a[0]),Math.abs(c[0]-a[0])/3)<142)}place(board,VP,[SX,SUY+14.5+23,SZ-68],w,h);
+  champEl.style.display=CHAMP?'':'none';if(CHAMP)place(champEl,VP,[0,4.45,10.3],w,h);
   beacon.style.display=alertOn?'':'none';if(alertOn)place(beacon,VP,[HOMEPOS[0].x,F+6.4,HOMEPOS[0].z],w,h);
   requestAnimationFrame(frame);
 }
