@@ -460,7 +460,7 @@
      "name": "Malik Willis",
      "pos": "QB",
      "team": "MIA",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "8210",
@@ -1198,7 +1198,7 @@
      "name": "Josh Cameron",
      "pos": "WR",
      "team": "JAX",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "2505",
@@ -1622,7 +1622,7 @@
      "name": "CeeDee Lamb",
      "pos": "WR",
      "team": "DAL",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13346",
@@ -1643,7 +1643,7 @@
      "name": "Samaje Perine",
      "pos": "RB",
      "team": "CIN",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "3214",
@@ -1736,7 +1736,7 @@
      "name": "Amon-Ra St. Brown",
      "pos": "WR",
      "team": "DET",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "7839",
