@@ -1079,6 +1079,24 @@ function drawGeese(t){if(GEESE_Q==='0'||(FP.on&&FP.lv)||(GEESE_Q!=='1'&&LIGHT.ni
     b(-.62,.2,0,.32,.14,.14,DK);b(-.82,.26,0,.14,.3,.14,DK);b(-1.02,.46,0,.3,.2,.2,DK);   // black neck and head
     b(-1.24,.48,0,.14,.08,.1,'#3a3a3a');[-.105,.105].forEach(o=>b(-.98,.44,o,.14,.1,.02,'#f4f4f4'));   // beak, white chin strap
     [-1,1].forEach(s=>{b(-.05,.3+f*.1,s*.45,.56,.08,.5,BR);b(.05,.3+f*.34,s*.94,.46,.07,.5,'#5e5040')})})}   // wings: inner and outer feathers
+// ---- winter: a snowplow works the road in front of the campus (same ?snow switch, ?plow=0 off) ----
+// a yellow cab with an orange hopper heaped with snow drives the far lane like the cars do (same speed, so it never runs into one):
+// an angled orange blade up front throws a spray of snow off the side, salt sprinkles out the back, and the amber beacon flashes
+const PLOW_ON=WINTER&&new URLSearchParams(location.search).get('plow')!=='0';
+function drawPlow(t){if(!PLOW_ON)return;
+  const x=((t*7+200)%220+330)%220-110,z=20,Y='#ffb000',O='#ff7a2f',DK='#2b2f36',SNW='#f4f8ff',on=Math.sin(t*9)>0;
+  [-1.15,1.15].forEach(a=>[-1,1].forEach(b=>box(x+a,0,z+b*.78,.7,.7,.22,'#111')));   // wheels
+  box(x,.35,z,3.7,.3,1.6,DK);   // chassis
+  box(x+1,.6,z,1.4,1.15,1.6,Y);box(x+1.71,1.05,z,.04,.48,1.3,'#1d2a40');[-1,1].forEach(b=>box(x+1.1,1.05,z+b*.81,.9,.45,.02,'#1d2a40'));   // cab and windows
+  box(x+1,1.75,z,.5,.12,1.1,DK);box(x+1,1.87,z-.35,.26,.22,.26,on?Y:'#7a5600',on?1:0);box(x+1,1.87,z+.35,.26,.22,.26,on?'#7a5600':Y,on?0:1);   // light bar, beacons take turns
+  [-.5,.5].forEach(b=>box(x+1.72,.7,z+b,.06,.2,.3,'#fff6c4',1));box(x-1.86,.62,z,.06,.18,1.2,'#ff3030',1);   // head and tail lights
+  box(x-.7,.65,z,2,.85,1.6,O);box(x-.7,1.5,z,1.7,.22,1.3,SNW);box(x-.8,1.72,z,1,.16,.8,SNW);box(x-.7,1.1,z+.81,1.9,.1,.02,DK);box(x-.7,1.1,z-.81,1.9,.1,.02,DK);   // hopper heaped with snow
+  box(x-1.86,.3,z,.2,.25,.45,'#555b66');   // salt spinner
+  if(LIGHT.night>.3){box(x+4.4,.07,z,3.6,.01,1.2,'#4a4a42',LIGHT.night*.12);if(on)box(x+.6,.065,z,5.2,.01,2.6,'#3a3226',LIGHT.night*.1)}   // at night: headlights on the road ahead, the beacon's amber flash around it
+  for(let k=0;k<5;k++){const bx=x+2.05+k*.14,bz=z-1.05+k*.52;box(bx,.08,bz,.24,.62,.56,O);box(bx,.7,bz,.26,.06,.56,DK);box(bx+.13,.08,bz,.04,.16,.56,'#c9ced6')}   // angled blade
+  box(x+1.85,.3,z,.4,.18,.4,DK);   // blade arm
+  for(let i=0;i<16;i++){const p=(t*1.6+i/16)%1,s=.3*(1-p*.45),w=(i%3-1)*.35*p;box(x+2.7-p*1.6+w,.4+Math.sin(p*Math.PI)*1.6,z+1.4+p*2.6,s,s,s,SNW)}   // snow thrown off the blade
+  for(let i=0;i<6;i++){const p=(t*2.4+i/6)%1;box(x-2-p*.9,.32-p*.3,z+(i%3-1)*.5*p,.08,.08,.08,'#9aa3ad')}}   // salt
 // ---- the team blimp: a silver voxel airship with DYNASTY on both sides slowly circles the campus, day and night (?blimp=0 off) ----
 // one long lap every 2 minutes, out front then back past the tower (it starts in front of the atrium); at night the side banner lights up and the nav lights blink. Hidden in the stadium suites
 const BLIMP_Q=new URLSearchParams(location.search).get('blimp');
@@ -1208,6 +1226,7 @@ function frame(now){
   [[18,-1,'#e74c3c',0],[20,1,'#3a9bff',90],[18,-1,'#ffd23f',130]].forEach(([z,dir,c,off])=>{const x=((t*7*dir+off)%220+330)%220-110;
     box(x,.3,z,3.2,.7,1.6,c);box(x-.2*dir,1,z,1.7,.6,1.4,'#1d2a40');[-1,1].forEach(a=>[-1,1].forEach(b=>box(x+a,0,z+b*.75,.6,.6,.2,'#111')));
     [-.5,.5].forEach(b=>{box(x+1.62*dir,.55,z+b,.06,.22,.3,'#fff6c4',1);box(x-1.62*dir,.55,z+b,.06,.22,.3,'#ff3030',1)})});
+  drawPlow(t);
   // flag
   for(let i=0;i<6;i++){const wv=Math.sin(t*4-i*.8)*.1*i;box(-16.15+i*.5,6+wv*.3,4+wv,.5,.9,.06,i%2?'#ff7a2f':'#ffb84d')}
   // alert beacon over the Head Coach's office (it stays there on game day while he's out on the sideline)
