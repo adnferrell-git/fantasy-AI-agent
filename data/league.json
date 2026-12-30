@@ -1157,11 +1157,11 @@
      "inj": null
     },
     {
-     "id": "11435",
-     "name": "Emanuel Wilson",
-     "pos": "RB",
-     "team": "SEA",
-     "inj": null
+     "id": "8112",
+     "name": "Drake London",
+     "pos": "WR",
+     "team": "ATL",
+     "inj": "Out"
     },
     {
      "id": "6790",
@@ -1186,6 +1186,13 @@
     }
    ],
    "bench": [
+    {
+     "id": "11435",
+     "name": "Emanuel Wilson",
+     "pos": "RB",
+     "team": "SEA",
+     "inj": null
+    },
     {
      "id": "12520",
      "name": "Xavier Restrepo",
@@ -1248,13 +1255,6 @@
      "pos": "TE",
      "team": "TB",
      "inj": null
-    },
-    {
-     "id": "8112",
-     "name": "Drake London",
-     "pos": "WR",
-     "team": "ATL",
-     "inj": "Out"
     },
     {
      "id": "BUF",
@@ -1809,18 +1809,18 @@
      "inj": null
     },
     {
-     "id": "8228",
-     "name": "Jaylen Warren",
+     "id": "9506",
+     "name": "Sean Tucker",
      "pos": "RB",
-     "team": "PIT",
+     "team": "TB",
      "inj": null
     },
     {
-     "id": "12502",
-     "name": "Gunnar Helm",
-     "pos": "TE",
+     "id": "13279",
+     "name": "Carnell Tate",
+     "pos": "WR",
      "team": "TEN",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "2747",
@@ -1830,10 +1830,10 @@
      "inj": null
     },
     {
-     "id": "TB",
-     "name": "Tampa Bay Buccaneers",
+     "id": "JAX",
+     "name": "Jacksonville Jaguars",
      "pos": "DEF",
-     "team": "TB",
+     "team": "JAX",
      "inj": null
     }
    ],
@@ -1853,6 +1853,13 @@
      "inj": null
     },
     {
+     "id": "12502",
+     "name": "Gunnar Helm",
+     "pos": "TE",
+     "team": "TEN",
+     "inj": null
+    },
+    {
      "id": "12511",
      "name": "Will Howard",
      "pos": "QB",
@@ -1865,13 +1872,6 @@
      "pos": "WR",
      "team": "PIT",
      "inj": null
-    },
-    {
-     "id": "13279",
-     "name": "Carnell Tate",
-     "pos": "WR",
-     "team": "TEN",
-     "inj": "Out"
     },
     {
      "id": "13322",
@@ -1895,17 +1895,17 @@
      "inj": "Out"
     },
     {
-     "id": "9506",
-     "name": "Sean Tucker",
+     "id": "8228",
+     "name": "Jaylen Warren",
      "pos": "RB",
-     "team": "TB",
+     "team": "PIT",
      "inj": null
     },
     {
-     "id": "JAX",
-     "name": "Jacksonville Jaguars",
+     "id": "TB",
+     "name": "Tampa Bay Buccaneers",
      "pos": "DEF",
-     "team": "JAX",
+     "team": "TB",
      "inj": null
     }
    ]
