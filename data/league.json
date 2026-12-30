@@ -20,7 +20,7 @@
      "name": "Jahmyr Gibbs",
      "pos": "RB",
      "team": "DET",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "3198",
@@ -460,7 +460,7 @@
      "name": "Malik Willis",
      "pos": "QB",
      "team": "MIA",
-     "inj": "Out"
+     "inj": "IR"
     },
     {
      "id": "8210",
@@ -567,7 +567,7 @@
      "name": "Chris Rodriguez Jr.",
      "pos": "RB",
      "team": "JAX",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "11564",
@@ -779,7 +779,7 @@
      "name": "Michael Mayer",
      "pos": "TE",
      "team": "LV",
-     "inj": "Out"
+     "inj": "IR"
     },
     {
      "id": "9502",
@@ -1028,7 +1028,7 @@
      "name": "Xavier Worthy",
      "pos": "WR",
      "team": "KC",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "11637",
@@ -1885,7 +1885,7 @@
      "name": "Stefon Diggs",
      "pos": "WR",
      "team": "WAS",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "8135",
