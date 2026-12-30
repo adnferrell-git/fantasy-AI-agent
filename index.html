@@ -50,7 +50,8 @@ nav button.on{background:var(--ac)}
 #hqlbl{position:absolute;inset:0;pointer-events:none}
 .lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:#0d1226e6;border:2px solid var(--ac);border-radius:3px;padding:5px 7px;max-width:136px;box-shadow:3px 3px 0 #000;transition:opacity .2s}
 .lbl b{display:block;font-size:7px;color:var(--ac);margin-bottom:3px;white-space:nowrap}.lbl span{font-size:10px;color:var(--mu);display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbl:hover span{white-space:normal;color:var(--tx)}
-.lbl:hover{border-color:var(--or)}#hqlbl.tight .lbl:not(.board):not(.alarm):not(.champ) span{display:none}#hqlbl.tight .lbl:hover span{display:block}.lbl.board{border-color:var(--or);text-align:center}.lbl.board b{color:var(--or)}
+.lbl:hover{border-color:var(--or)}#hqlbl.tight .lbl:not(.board):not(.alarm):not(.champ):not(.ny) span{display:none}#hqlbl.tight .lbl:hover span{display:block}.lbl.board{border-color:var(--or);text-align:center}.lbl.board b{color:var(--or)}
+.lbl.ny{border-color:#ffd23f;text-align:center;box-shadow:3px 3px 0 #000,0 0 14px #ff7a2f66}.lbl.ny b{color:#ffd23f}.lbl.ny span{color:#fff3c4}.lbl.ny.cd span{color:#fff;font-size:15px;letter-spacing:1px}.lbl.ny.last span{color:#ff7a2f;font-size:20px}
 .lbl.champ{border-color:#ffd23f;text-align:center;box-shadow:3px 3px 0 #000,0 0 14px #ffd23f55}.lbl.champ b{color:#ffd23f}.lbl.champ span{color:#fff3c4}
 .lbl.alarm{border-color:var(--rd);animation:p 1s infinite}.lbl.alarm b{color:var(--rd);margin:0}
 .hqbar{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
@@ -754,6 +755,7 @@ const SPOTS=[{name:'field',f:{t:[-36,0,-8],r:34,el:.55,yaw:.35},hit:(x,z)=>(x>-7
  {name:'stadium',f:{t:[SX,4,SZ],r:150,el:.62,yaw:-.75},hit:(x,z)=>Math.abs(x-SX)<50&&z>SZ-68&&z<SZ+48}];
 const ZONES=[...ROOMS,...SPOTS];
 ROOMS.forEach(z=>{z.el=document.createElement('div');z.el.className='lbl';z.el.style.borderColor=z.acc;z.el.innerHTML=`<b style="color:${z.acc}">${z.name}</b><span></span>`;z.el.onclick=()=>focus(z);z.el.onmouseenter=()=>{hover=true;hot=z};z.el.onmouseleave=()=>{hover=false;hot=null};lblBox.appendChild(z.el)});
+const nyeEl=document.createElement('div');nyeEl.className='lbl ny';nyeEl.style.display='none';nyeEl.onclick=()=>focus({f:{t:[0,7,2],r:46,el:.22,yaw:0}});lblBox.appendChild(nyeEl);
 const board=document.createElement('div');board.className='lbl board';board.innerHTML='<b>THE DYNASTY</b><span>WK -- · --</span>';board.onclick=()=>focus(SPOTS[1]);lblBox.appendChild(board);
 const beacon=document.createElement('div');beacon.className='lbl alarm';beacon.innerHTML='<b>🚨 INJURY ALERT</b>';beacon.style.display='none';beacon.onclick=()=>focus(ROOMS[0]);lblBox.appendChild(beacon);
 const champEl=document.createElement('div');champEl.className='lbl champ';champEl.style.display='none';champEl.onclick=()=>focus({f:{t:[0,2,10.3],r:13,el:.32,yaw:0}});lblBox.appendChild(champEl);
@@ -1160,11 +1162,23 @@ function drawSteam(t){if(!STEAM.length||(FP.on&&FP.lv))return;
 // ---- New Year's: fireworks over the campus on Dec 31 and Jan 1 (?fireworks=1 to preview, ?fireworks=0 or ?lights=0 off) ----
 // four launch spots take turns, left over the practice field and right over the side lawn: a rocket climbs with a spark trail,
 // flashes, then bursts into a ball of chunky glowing voxels (team orange and navy-blue in the mix) that spreads, droops and fades
-const FWORK=(q=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();return q==='1'||(q!=='0'&&QS.get('lights')!=='0'&&((m===11&&dd===31)||(m===0&&dd===1)))})(QS.get('fireworks'));
+// the date is rechecked every few seconds, so a page left open overnight starts the show on its own. On Dec 31 a gold label over the
+// HQ counts down to midnight; at 12:00 the crowd cheers, a toast says Happy New Year and for 15 minutes the sky runs a double-speed finale
+// from eight launch spots. ?nye=SECONDS previews it with that many seconds left before midnight
+const FW_Q=QS.get('fireworks'),NYE_OFF=QS.has('nye')?(d=>new Date(d.getFullYear()+1,0,1)-d-1e3*(+QS.get('nye')||0))(new Date()):0;
+const fwNow=()=>new Date(Date.now()+NYE_OFF);
+let FWORK=false,FINALE=false,NYE=null,nyeYear=0;
+function fwCheck(){const d=fwNow(),m=d.getMonth(),dd=d.getDate(),ok=FW_Q!=='0'&&QS.get('lights')!=='0';
+  FWORK=FW_Q==='1'||(ok&&((m===11&&dd===31)||(m===0&&dd===1)));
+  FINALE=ok&&m===0&&dd===1&&d.getHours()===0&&d.getMinutes()<15;
+  NYE=ok&&m===11&&dd===31?{left:new Date(d.getFullYear()+1,0,1)-d,y:d.getFullYear()+1}:ok&&m===0&&dd===1?{left:0,y:d.getFullYear()}:null;
+  if(NYE&&NYE.left>0)nyeYear=NYE.y;
+  else if(NYE&&nyeYear===NYE.y){nyeYear=0;cheerUntil=performance.now()+15000;toast(`🎆 HAPPY NEW YEAR! Welcome to ${NYE.y}`)}}   // the page saw midnight happen
+fwCheck();setInterval(fwCheck,1000);
 const FWC=[[1,.48,.18],[.3,.6,1],[1,.85,.3],[.35,1,.55],[1,.25,.32],[.8,.45,1],[1,1,1]],fwr=(n,k)=>{const s=Math.sin(n*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
 const FWD=[...Array(26)].map((_,i)=>{const y=1-2*(i+.5)/26,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]});   // even directions on a sphere
 function drawFireworks(t){if(!FWORK||(FP.on&&FP.lv))return;
-  for(let j=0;j<4;j++){const P=3.3+j*.4,q=t+j*1.37,n=Math.floor(q/P),u=(q%P)/P,side=j%2?1:-1;
+  for(let j=0;j<(FINALE?8:4);j++){const P=(3.3+(j%4)*.4)*(FINALE?.55:1),q=t+j*1.37,n=Math.floor(q/P),u=(q%P)/P,side=j%2?1:-1;
     const x=side*(15+fwr(n,j)*10),z=2+fwr(n,j+5)*9,top=8.5+fwr(n,j+9)*3,c=FWC[Math.floor(fwr(n,j+13)*7)],c2=FWC[Math.floor(fwr(n,j+17)*7)],R=2.4+fwr(n,j+21)*1.4;
     if(u<.3){const k=u/.3,y=top*(1-(1-k)*(1-k));   // the rocket climbs, slowing near the top
       gl.uniform1f(U.uA,1);box(x,y,z,.2,.34,.2,[1,.92,.7],1);
@@ -1267,6 +1281,9 @@ function frame(now){
   ROOMS.forEach(z=>place(z.el,VP,focused&&focused.k?[z.cx,F+4.1,-8.2]:z.p,w,h));
   {const a=project(VP,ROOMS[0].p,w,h),b=project(VP,ROOMS[1].p,w,h),c=project(VP,ROOMS[3].p,w,h);lblBox.classList.toggle('tight',!!(a&&b&&c)&&Math.min(Math.abs(b[0]-a[0]),Math.abs(c[0]-a[0])/3)<142)}place(board,VP,[SX,SUY+14.5+23,SZ-68],w,h);
   champEl.style.display=CHAMP?'':'none';if(CHAMP)place(champEl,VP,[0,4.45,10.3],w,h);
+  if(NYE){const L=Math.ceil(NYE.left/1e3),hh=Math.floor(L/3600),mm=Math.floor(L%3600/60),ss=L%60,p2=v=>String(v).padStart(2,'0'),
+    txt=L>0?`<b>🎆 ${NYE.y} IN</b><span>${L<60?'0:'+p2(ss):hh+':'+p2(mm)+':'+p2(ss)}</span>`:`<b>🎆 HAPPY ${NYE.y}!</b><span>from THE DYNASTY</span>`;
+    if(nyeEl.innerHTML!==txt)nyeEl.innerHTML=txt;nyeEl.classList.toggle('cd',L>0);nyeEl.classList.toggle('last',L>0&&L<=60);nyeEl.style.display='';place(nyeEl,VP,[0,12.6,-3],w,h)}else nyeEl.style.display='none';
   beacon.style.display=alertOn?'':'none';if(alertOn)place(beacon,VP,[HOMEPOS[0].x,F+6.4,HOMEPOS[0].z],w,h);
   requestAnimationFrame(frame);
 }
