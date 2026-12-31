@@ -9,10 +9,10 @@
    "record": "12-2",
    "starters": [
     {
-     "id": "12522",
-     "name": "Cam Ward",
+     "id": "13289",
+     "name": "Drew Allar",
      "pos": "QB",
-     "team": "TEN",
+     "team": "PIT",
      "inj": null
     },
     {
@@ -23,11 +23,11 @@
      "inj": null
     },
     {
-     "id": "3198",
-     "name": "Derrick Henry",
+     "id": "9753",
+     "name": "Zach Charbonnet",
      "pos": "RB",
-     "team": "BAL",
-     "inj": null
+     "team": "SEA",
+     "inj": "Questionable"
     },
     {
      "id": "12501",
@@ -51,25 +51,25 @@
      "inj": null
     },
     {
-     "id": "13345",
-     "name": "Jonah Coleman",
-     "pos": "RB",
-     "team": "DEN",
+     "id": "13298",
+     "name": "KC Concepcion Jr.",
+     "pos": "WR",
+     "team": "CLE",
      "inj": null
     },
     {
-     "id": "5844",
-     "name": "T.J. Hockenson",
-     "pos": "TE",
-     "team": "MIN",
+     "id": "11628",
+     "name": "Marvin Harrison Jr.",
+     "pos": "WR",
+     "team": "HOU",
      "inj": null
     },
     {
-     "id": "1945",
-     "name": "Chris Boswell",
+     "id": "1264",
+     "name": "Justin Tucker",
      "pos": "K",
-     "team": "PIT",
-     "inj": "Questionable"
+     "team": "KC",
+     "inj": null
     },
     {
      "id": "CLE",
@@ -81,13 +81,6 @@
    ],
    "bench": [
     {
-     "id": "11628",
-     "name": "Marvin Harrison Jr.",
-     "pos": "WR",
-     "team": "HOU",
-     "inj": null
-    },
-    {
      "id": "11655",
      "name": "Tyrone Tracy Jr.",
      "pos": "RB",
@@ -95,17 +88,38 @@
      "inj": null
     },
     {
-     "id": "1264",
-     "name": "Justin Tucker",
-     "pos": "K",
-     "team": "KC",
+     "id": "12522",
+     "name": "Cam Ward",
+     "pos": "QB",
+     "team": "TEN",
      "inj": null
     },
     {
-     "id": "13298",
-     "name": "KC Concepcion Jr.",
-     "pos": "WR",
-     "team": "CLE",
+     "id": "13345",
+     "name": "Jonah Coleman",
+     "pos": "RB",
+     "team": "DEN",
+     "inj": null
+    },
+    {
+     "id": "1945",
+     "name": "Chris Boswell",
+     "pos": "K",
+     "team": "PIT",
+     "inj": "Questionable"
+    },
+    {
+     "id": "3198",
+     "name": "Derrick Henry",
+     "pos": "RB",
+     "team": "BAL",
+     "inj": null
+    },
+    {
+     "id": "5844",
+     "name": "T.J. Hockenson",
+     "pos": "TE",
+     "team": "MIN",
      "inj": null
     },
     {
@@ -127,20 +141,6 @@
      "name": "DeMario Douglas",
      "pos": "WR",
      "team": "NE",
-     "inj": null
-    },
-    {
-     "id": "9753",
-     "name": "Zach Charbonnet",
-     "pos": "RB",
-     "team": "SEA",
-     "inj": "Questionable"
-    },
-    {
-     "id": "CIN",
-     "name": "Cincinnati Bengals",
-     "pos": "DEF",
-     "team": "CIN",
      "inj": null
     },
     {
@@ -193,10 +193,10 @@
      "inj": null
     },
     {
-     "id": "5001",
-     "name": "Dalton Schultz",
+     "id": "11603",
+     "name": "AJ Barner",
      "pos": "TE",
-     "team": "HOU",
+     "team": "SEA",
      "inj": null
     },
     {
@@ -234,13 +234,6 @@
      "name": "Rashee Rice",
      "pos": "WR",
      "team": "KC",
-     "inj": null
-    },
-    {
-     "id": "11603",
-     "name": "AJ Barner",
-     "pos": "TE",
-     "team": "SEA",
      "inj": null
     },
     {
@@ -298,6 +291,13 @@
      "pos": "QB",
      "team": "BAL",
      "inj": "IR"
+    },
+    {
+     "id": "5001",
+     "name": "Dalton Schultz",
+     "pos": "TE",
+     "team": "HOU",
+     "inj": null
     },
     {
      "id": "9224",
