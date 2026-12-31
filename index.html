@@ -1189,6 +1189,31 @@ function drawFireworks(t){if(!FWORK||(FP.on&&FP.lv))return;
       gl.uniform1f(U.uA,a*tw);box(x+d[0]*r,top+d[1]*r-g-s/2,z+d[2]*r,s,s,s,cc,1);
       gl.uniform1f(U.uA,a*.45);box(x+d[0]*r*.72,top+d[1]*r*.72-g*.8-s*.3,z+d[2]*r*.72,s*.6,s*.6,s*.6,cc,1)})}   // a short tail behind each spark
   gl.uniform1f(U.uA,.2)}
+// ---- New Year's ball drop on top of the atrium (Dec 31 and Jan 1, same switches as the countdown; ?ball=0 off) ----
+// on the glass roof, front and center: a navy stand with the new year's numbers in chunky bulbs and a silver mast. A glittering voxel ball sits at the
+// top all day, spinning and cycling colors; in the last minute before midnight it slides down the mast, lands at 12:00 and the numbers
+// light up bright (flashing through the 15-minute finale), then stay lit for the rest of Jan 1. Hidden in the stadium suites
+const BALL_Q=QS.get('ball'),DIG3=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001001001001','111101111101111','111101111001111'];
+const BALLV=[];for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){const r=Math.hypot(i,j,k);if(r<=2.45&&r>=1.4)BALLV.push([i,j,k])}
+const BX=0,BZ=AZ+1.3,BY0=AH+.42,BALLC=[[1,1,1],[1,.85,.3],[1,.48,.18],[.3,.6,1],[.8,.45,1],[.35,1,.55]];
+function drawBallDrop(t){if(!NYE||BALL_Q==='0'||(FP.on&&FP.lv))return;
+  const left=NYE.left>0?Math.max(0,new Date(NYE.y,0,1)-fwNow()):0,lit=left<=0,nt=LIGHT.night;
+  // the stand: navy frame with orange trim, the numbers in a 3x5 bulb font facing the road
+  const FW=4.3,FH=1.9,top=BY0+FH;box(BX,BY0,BZ,FW,FH,.4,NAVY);box(BX,top,BZ,FW+.1,.1,.46,ORNG,.4);box(BX,BY0+.05,BZ,FW+.1,.1,.46,ORNG,.3);
+  const s=.25,yr=String(NYE.y).slice(-4),flash=FINALE?(Math.floor(t*4)%2?1:.55):1;
+  [...yr].forEach((ch,L)=>{const g=DIG3[+ch]||DIG3[0],x0=BX-1.875+L*1+s/2;
+    for(let r=0;r<5;r++)for(let c=0;c<3;c++){if(g[r*3+c]!=='1')continue;
+      const col=lit?(FINALE?BALLC[(L+Math.floor(t*3))%6]:[1,.85,.3]):[.78,.62,.32],em=lit?flash:.15+.45*nt;
+      box(x0+c*s,BY0+1.6-(r+1)*s+.02,BZ+.21,s*.86,s*.86,.06,col,em)}});
+  // the mast up from the stand, a cap with a red beacon at the top
+  const MH=4.2;box(BX,top+.1,BZ,.16,MH,.16,SILV);box(BX,top+.1+MH,BZ,.34,.14,.34,'#8d94a3');
+  box(BX,top+.24+MH,BZ,.14,.14,.14,[1,.2,.2],.4+.6*(Math.sin(t*4)>0?nt:0));
+  // the ball: at the top all day, slides down in the last 60 seconds, rests on the stand once it's the new year
+  const hi=top+MH-.85,lo=top+.85,y=left>6e4?hi:lo+(hi-lo)*(left/6e4);
+  const sp=lit?1.6:left<6e4?2.2:.5,M=mul(T(BX,y,BZ),Ry(t*sp)),cs=.3,glow=lit?.9:left<6e4?.75+.25*Math.sin(t*12):.3+.55*nt;
+  box(BX,y-.25,BZ,.5,.5,.5,[1,.95,.8],1);   // lit core showing through the gaps
+  BALLV.forEach(([i,j,k],n)=>{const tw=.75+.25*Math.sin(t*6+n*1.7),c=BALLC[(n+Math.floor(t*(lit?4:1.2))+(i+2)*2)%6];
+    draw(mul(M,boxM(i*cs,j*cs-cs/2,k*cs,cs*.9,cs*.9,cs*.9)),c,glow*tw)})}
 function project(VP,p,w,h){const x=VP[0]*p[0]+VP[4]*p[1]+VP[8]*p[2]+VP[12],y=VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13],q=VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15];
   if(q<=0)return null;return[(x/q*.5+.5)*w,(1-(y/q*.5+.5))*h,q]}
 // visibility too, because the blinking alarm label's CSS animation overrides an inline opacity of 0
@@ -1252,7 +1277,7 @@ function frame(now){
   drawSleigh(t);
   drawGeese(t);
   drawBlimp(t);
-  drawTrophy(t);
+  drawTrophy(t);drawBallDrop(t);
   // holiday lights: the roofline strings chase (every third bulb bright, stepping along), the tree twinkles, the gold topper spins
   if(BULBS.length){const st=Math.floor(t*2.5);BULBS.forEach(b=>{const k=b.tw?.4+.6*Math.max(0,Math.sin(t*2.2+b.ph*3)):(b.i+st)%3===0?1:.42;
       box(b.x,b.y,b.z,b.s,b.s,b.s,[b.c[0]*k,b.c[1]*k,b.c[2]*k],1)});
