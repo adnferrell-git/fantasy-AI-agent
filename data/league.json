@@ -20,7 +20,7 @@
      "name": "Jahmyr Gibbs",
      "pos": "RB",
      "team": "DET",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "9753",
@@ -581,7 +581,7 @@
      "name": "Woody Marks",
      "pos": "RB",
      "team": "HOU",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12517",
@@ -1028,7 +1028,7 @@
      "name": "Xavier Worthy",
      "pos": "WR",
      "team": "KC",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "11637",
@@ -1077,7 +1077,7 @@
      "name": "Brandon Aiyuk",
      "pos": "WR",
      "team": "WAS",
-     "inj": null
+     "inj": "Out"
     },
     {
      "id": "9493",
@@ -1122,10 +1122,10 @@
      "inj": null
     },
     {
-     "id": "4034",
-     "name": "Christian McCaffrey",
+     "id": "7021",
+     "name": "Rico Dowdle",
      "pos": "RB",
-     "team": "SF",
+     "team": "PIT",
      "inj": null
     },
     {
@@ -1191,7 +1191,7 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "team": "SEA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "12520",
@@ -1205,7 +1205,7 @@
      "name": "Josh Cameron",
      "pos": "WR",
      "team": "JAX",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "2505",
@@ -1222,6 +1222,13 @@
      "inj": null
     },
     {
+     "id": "4034",
+     "name": "Christian McCaffrey",
+     "pos": "RB",
+     "team": "SF",
+     "inj": "Doubtful"
+    },
+    {
      "id": "6011",
      "name": "Gardner Minshew II",
      "pos": "QB",
@@ -1233,13 +1240,6 @@
      "name": "Justin Herbert",
      "pos": "QB",
      "team": "LAC",
-     "inj": null
-    },
-    {
-     "id": "7021",
-     "name": "Rico Dowdle",
-     "pos": "RB",
-     "team": "PIT",
      "inj": null
     },
     {
@@ -1615,7 +1615,7 @@
      "name": "Ollie Gordon II",
      "pos": "RB",
      "team": "MIA",
-     "inj": "Questionable"
+     "inj": null
     },
     {
      "id": "6786",
@@ -1715,7 +1715,7 @@
      "name": "Denzel Boston",
      "pos": "WR",
      "team": "CLE",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "13405",
@@ -1778,7 +1778,7 @@
      "name": "Josh Jacobs",
      "pos": "RB",
      "team": "GB",
-     "inj": null
+     "inj": "Questionable"
     },
     {
      "id": "12527",
@@ -1892,7 +1892,7 @@
      "name": "Treylon Burks",
      "pos": "WR",
      "team": "WAS",
-     "inj": "Questionable"
+     "inj": "Out"
     },
     {
      "id": "8228",
