@@ -688,7 +688,7 @@ function person(c,t){
   const sw=walk?Math.sin(t*9+ph)*.7:0,bob=walk?Math.abs(Math.sin(t*9+ph))*.1:Math.sin(t*2+ph)*.02;
   const base=mul(T(c.x,y0,c.z),Ry(c.yaw)),hip=(sit?.68:.8)+bob;
   const part=(px,py,rot,oy,w,h,d,cl,oz=0)=>draw(mul(base,mul(T(px,py,0),mul(Rx(rot),boxM(0,oy,oz,w,h,d)))),cl);
-  if(!sit)box(c.x,y0+.09,c.z,1.1,.02,.9,'#1e3a1e');
+  if(!sit&&!c.noPad)box(c.x,y0+.09,c.z,1.1,.02,.9,'#1e3a1e');
   part(-.2,hip,sit?-1.5:sw,-.8,.34,.8,.36,c.pants);part(.2,hip,sit?-1.5:-sw,-.8,.34,.8,.36,c.pants);
   part(0,hip,0,0,.82,.8,.46,c.shirt);
   if(c.num)part(0,hip,0,.25,.3,.3,.02,'#ffffff',.24);
@@ -699,6 +699,7 @@ function person(c,t){
   if(c.anim==='watch'){aL=-.3;aR=-1+Math.max(0,Math.sin(t*1.7))*.5}
   if(c.anim==='throw'){const u=(t%2.4)/2.4;aR=u<.12?-2.8+u*8:-1.8+Math.min(1,(u-.12)*4)*1.4}
   if(c.anim==='coffee'){aR=-1.3}
+  if(c.anim==='leash'){aR=-.6}
   const sh=hip+.76;
   part(-.55,sh,aL,-.72,.26,.72,.3,c.shirt);part(.55,sh,aR,-.72,.26,.72,.3,c.shirt);
   part(-.55,sh,aL,-.86,.22,.16,.26,c.skin);part(.55,sh,aR,-.86,.22,.16,.26,c.skin);
@@ -1125,6 +1126,30 @@ function drawBlimp(t){if(BLIMP_Q==='0'||(FP.on&&FP.lv))return;
   const pr=t*14;[-1,1].forEach(s=>{p(-.6,-1.7,s*.7,.5,.14,.14,SV2);draw(mul(M,mul(T(-.88,-1.7,s*.7),mul(Rx(pr),Sc(.04,.9,.1)))),'#2a2f38')});
   // nav lights: red blinking on top of the tail fin, white under the gondola
   const bl=Math.sin(t*3)>.6?1:0;p(-4.4,2.28,0,.16,.16,.16,bl?[1,.15,.15]:[.35,.08,.08],bl);p(.6,-2.1,0,.12,.12,.12,[1,1,.9],(1-bl)*.9*lit)}
+// ---- out front: a fan walks a dog on a leash around the crest plaza, and a jogger in a DYNASTY hoodie laps the front lawn in the daytime (?walkers=0 off) ----
+// the dog trots a step ahead, tail wagging, in an orange collar that glows at night; in winter both wear orange beanies. Hidden in the stadium suites
+const WALK_ON=new URLSearchParams(location.search).get('walkers')!=='0';
+const dogWalker={walk:1,noPad:1,ph:1.3,shirt:WINTER?NAVY:'#3a9bff',pants:'#2b2d42',skin:SKIN[3],hair:WINTER?ORNG:'#6e2c00',anim:'leash'};
+const jogger={walk:1,noPad:1,ph:4.1,shirt:NAVY,pants:'#1b1e24',skin:SKIN[1],hair:WINTER?ORNG:'#222',num:1,r:path([[-16,14.6],[16,14.6],[16,6.2],[-16,6.2]]),sp:3.4};
+function drawWalkers(t){if(!WALK_ON||(FP.on&&FP.lv))return;
+  // the jogger: daytime and dusk only
+  if(LIGHT.night<.5){Object.assign(jogger,at(jogger.r,t*jogger.sp+40));person(jogger,t)}
+  // the dog walker: slow laps around the plaza (radius 3.6, inside the planters, clear of the trophy), the dog a little ahead and outside
+  const R=3.6,th=t*1.2/R,pos=a=>[Math.cos(a)*R,PZ+Math.sin(a)*R],[wx,wz]=pos(th),yaw=Math.atan2(-Math.sin(th),Math.cos(th));
+  Object.assign(dogWalker,{x:wx,z:wz,yaw});person(dogWalker,t);
+  const da=th+1.55/R,DR=R+.45,dx=Math.cos(da)*DR,dz=PZ+Math.sin(da)*DR,dy=Math.atan2(-Math.sin(da),Math.cos(da));
+  const D=mul(T(dx,0,dz),Ry(dy)),d=(x,y,z,w,h,k,c,e=0)=>draw(mul(D,boxM(x,y,z,w,h,k)),c,e),FUR='#d9a14a',FUR2='#b9822f';
+  const st=Math.sin(t*12),bob=Math.abs(st)*.04;
+  [[-.13,.3],[.13,-.3],[-.13,-.3],[.13,.3]].forEach(([x,z],i)=>draw(mul(D,mul(T(x,.36,z),mul(Rx((i%2?-1:1)*st*.5),boxM(0,-.36,0,.12,.36,.12)))),FUR2));   // legs, trotting
+  d(0,.32+bob,0,.38,.34,.86,FUR);                                                          // body
+  d(0,.5+bob,.5,.34,.32,.34,FUR);d(0,.52+bob,.72,.2,.16,.18,FUR2);d(0,.6+bob,.82,.08,.06,.04,'#1b1e24');   // head, snout, nose
+  [-.1,.1].forEach(x=>{d(x,.72+bob,.6,.05,.06,.02,'#1b1e24');d(x*1.7,.58+bob,.45,.08,.2,.14,FUR2)});       // eyes, floppy ears
+  d(0,.44+bob,.34,.36,.08,.1,ORNG,.15+.85*LIGHT.night);                                    // collar, lights up after dark
+  draw(mul(D,mul(T(0,.6+bob,-.43),mul(Ry(Math.sin(t*16)*.6),mul(Rx(-.7),boxM(0,0,-.13,.08,.08,.28))))),FUR);   // wagging tail
+  // the leash: from the walker's right hand to the collar, sagging a little
+  const bb=Math.abs(Math.sin(t*9+dogWalker.ph))*.1,sh=.8+bb+.76,c=Math.cos(yaw),s=Math.sin(yaw),lx=.55,lz=.86*Math.sin(.6);
+  const hx=wx+lx*c+lz*s,hy=sh-.86*Math.cos(.6),hz=wz-lx*s+lz*c,cw=mul(D,T(0,.46+bob,.34)),cx=cw[12],cy=cw[13],cz=cw[14];
+  for(let i=1;i<12;i++){const k=i/12;box(hx+(cx-hx)*k,hy+(cy-hy)*k-Math.sin(k*Math.PI)*.22,hz+(cz-hz)*k,.06,.06,.06,'#c0392b')}}
 // ---- league champion: once THE DYNASTY's title game is final, a gold voxel trophy stands on the crest plaza under the champ's name ----
 // /api/state's champ (from Sleeper's winners bracket); it stays through the offseason until the league is renewed. ?trophy=1 preview, ?trophy=0 off
 const TROPHY_Q=new URLSearchParams(location.search).get('trophy'),TROPHY_COL=[0,0,-999,-999];COL.push(TROPHY_COL);
@@ -1266,6 +1291,7 @@ function frame(now){
     box(x,.3,z,3.2,.7,1.6,c);box(x-.2*dir,1,z,1.7,.6,1.4,'#1d2a40');[-1,1].forEach(a=>[-1,1].forEach(b=>box(x+a,0,z+b*.75,.6,.6,.2,'#111')));
     [-.5,.5].forEach(b=>{box(x+1.62*dir,.55,z+b,.06,.22,.3,'#fff6c4',1);box(x-1.62*dir,.55,z+b,.06,.22,.3,'#ff3030',1)})});
   drawPlow(t);
+  drawWalkers(t);
   // flag
   for(let i=0;i<6;i++){const wv=Math.sin(t*4-i*.8)*.1*i;box(-16.15+i*.5,6+wv*.3,4+wv,.5,.9,.06,i%2?'#ff7a2f':'#ffb84d')}
   // alert beacon over the Head Coach's office (it stays there on game day while he's out on the sideline)
