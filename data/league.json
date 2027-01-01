@@ -1178,10 +1178,10 @@
      "inj": null
     },
     {
-     "id": "CAR",
-     "name": "Carolina Panthers",
+     "id": "BUF",
+     "name": "Buffalo Bills",
      "pos": "DEF",
-     "team": "CAR",
+     "team": "BUF",
      "inj": null
     }
    ],
@@ -1257,10 +1257,10 @@
      "inj": null
     },
     {
-     "id": "BUF",
-     "name": "Buffalo Bills",
+     "id": "LV",
+     "name": "Las Vegas Raiders",
      "pos": "DEF",
-     "team": "BUF",
+     "team": "LV",
      "inj": null
     }
    ]
