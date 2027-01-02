@@ -1021,13 +1021,27 @@ const SKYS={day:{top:'#2c5fb8',mid:'#5b8fd6',hor:'#a9cbee',tint:[1,1,1],glow:0},
 const QS=new URLSearchParams(location.search),hourOverride=QS.has('hour')?+QS.get('hour'):NaN;
 function dayPhase(h){const r=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a)));   // night 0..1 and dusk 0..1 for an hour of the day
   const night=h<12?1-r(5.5,7,h):r(18.6,20.2,h),dusk=h<12?Math.max(0,1-Math.abs(h-6.4)/1.1)*.7:Math.max(0,1-Math.abs(h-18.8)/1.4);return{night,dusk:Math.min(dusk,1-night*.6)}}
+// ---- the moon: a chunky pixel moon in the night sky, showing tonight's real phase (waxing lit on the right). ?moon=0 off, ?moon=DAYS (1-29) previews a moon that many days old ----
+const MOON_Q=QS.get('moon'),MOON_P=29.530589,moonAge=()=>{const q=parseFloat(MOON_Q);if(q>0&&q<MOON_P)return q;return(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5)%MOON_P+MOON_P)%MOON_P};
+let moonKey='',moonURL='',moonPos='';
+const MOON_DIR=(v=>{const l=Math.hypot(...v);return v.map(c=>c/l)})([.42,.5,-1]);   // fixed in the sky: up over the office tower, a little to the right of it
+function placeMoon(VP,eye,w,h){const s=project(VP,eye.map((c,i)=>c+MOON_DIR[i]*300),w,h),on=s&&s[0]>-60&&s[0]<w+60&&s[1]>-60&&s[1]<h+60,k=on?Math.round(s[0]-30)+','+Math.round(s[1]-30):'off';
+  if(k===moonPos)return;moonPos=k;const[x,y]=on?k.split(','):[-999,-999];wrap.style.setProperty('--mx',x+'px');wrap.style.setProperty('--my',y+'px')}
+function moonImg(age){const key=age.toFixed(1);if(key===moonKey)return moonURL;moonKey=key;
+  const N=17,B=4,c=document.createElement('canvas');c.width=c.height=N*B;const g=c.getContext('2d'),th=2*Math.PI*age/MOON_P,wax=age<MOON_P/2;
+  const CR=[[5,5],[10,4],[7,9],[11,11],[4,11],[12,7],[8,13]];   // a few darker craters, in moon pixels
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i+.5-N/2)/(N/2),y=(j+.5-N/2)/(N/2);if(x*x+y*y>1)continue;
+    const w=Math.sqrt(1-y*y),lit=wax?x>w*Math.cos(th):x<-w*Math.cos(th),cr=CR.some(([a,b])=>Math.abs(a-i)+Math.abs(b-j)<=(a===7&&b===9?1:0)),edge=x*x+y*y>.78;
+    g.fillStyle=lit?(cr?'#cfc8a8':edge?'#e9e2bd':'#fbf6dc'):(cr?'rgba(70,82,130,.38)':'rgba(92,106,160,.32)');g.fillRect(i*B,j*B,B,B)}
+  return moonURL=c.toDataURL()}
 function applySky(){const d=new Date(),h=hourOverride>=0&&hourOverride<24?hourOverride:d.getHours()+d.getMinutes()/60;
   const{night,dusk}=dayPhase(h),wd=Math.max(0,1-night-dusk),W=[[SKYS.day,wd],[SKYS.dusk,dusk],[SKYS.night,night]],tot=wd+dusk+night||1;
   const mix=f=>[0,1,2].map(i=>W.reduce((a,[o,w])=>a+f(o)[i]*w,0)/tot),hex=c=>'rgb('+c.map(v=>Math.round(v*255)).join(',')+')';
   const top=mix(o=>rgb(o.top)),mid=mix(o=>rgb(o.mid)),hor=mix(o=>rgb(o.hor));
   LIGHT.night=night;LIGHT.tint=mix(o=>o.tint);LIGHT.glow=W.reduce((a,[o,w])=>a+o.glow*w,0)/tot;SKY=hor;
   const sa=Math.max(0,night-.25)/.75,star=(x,y,a)=>`radial-gradient(1px 1px at ${x}% ${y}%,rgba(255,255,255,${(a*sa).toFixed(2)}),transparent)`;
-  wrap.style.background=(sa>0?[star(12,18,.55),star(38,9,.55),star(71,22,.4),star(88,12,.55),star(55,30,.33),star(24,6,.4),star(62,14,.3)].join(',')+',':'')+`linear-gradient(${hex(top)},${hex(mid)} 45%,${hex(hor)} 80%)`;
+  const age=moonAge(),ill=(1-Math.cos(2*Math.PI*age/MOON_P))/2,ma=Math.min(1,Math.max(0,night-.15)/.6),showMoon=MOON_Q!=='0'&&ma>.05&&ill>.03;
+  wrap.style.background=(showMoon?`url(${moonImg(age)}) left var(--mx,-999px) top var(--my,-999px)/60px 60px no-repeat,radial-gradient(circle 80px at calc(var(--mx,-999px) + 30px) calc(var(--my,-999px) + 30px),rgba(255,246,200,${(.22*ma*ill).toFixed(3)}),transparent),`:'')+(sa>0?[star(12,18,.55),star(38,9,.55),star(71,22,.4),star(88,12,.55),star(55,30,.33),star(24,6,.4),star(62,14,.3)].join(',')+',':'')+`linear-gradient(${hex(top)},${hex(mid)} 45%,${hex(hor)} 80%)`;
   wrap.dataset.sky=night>.5?'night':dusk>.4?'dusk':'day'}
 applySky();setInterval(applySky,60000);
 // ---- winter snow: light flurries over the campus in Dec, Jan and Feb (?snow=1 to preview, ?snow=0 to turn off) ----
@@ -1335,6 +1349,7 @@ function frame(now){
   if(NYE){const L=Math.ceil(NYE.left/1e3),hh=Math.floor(L/3600),mm=Math.floor(L%3600/60),ss=L%60,p2=v=>String(v).padStart(2,'0'),
     txt=L>0?`<b>🎆 ${NYE.y} IN</b><span>${L<60?'0:'+p2(ss):hh+':'+p2(mm)+':'+p2(ss)}</span>`:`<b>🎆 HAPPY ${NYE.y}!</b><span>from THE DYNASTY</span>`;
     if(nyeEl.innerHTML!==txt)nyeEl.innerHTML=txt;nyeEl.classList.toggle('cd',L>0);nyeEl.classList.toggle('last',L>0&&L<=60);nyeEl.style.display='';place(nyeEl,VP,[0,12.6,-3],w,h)}else nyeEl.style.display='none';
+  placeMoon(VP,eye,w,h);
   beacon.style.display=alertOn?'':'none';if(alertOn)place(beacon,VP,[HOMEPOS[0].x,F+6.4,HOMEPOS[0].z],w,h);
   requestAnimationFrame(frame);
 }
